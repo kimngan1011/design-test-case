@@ -22,7 +22,8 @@
 | 11  | AC 02.4    | No button shown for staff-allocated lessons (Booking Flag OFF/blank)                       |
 | 12  | AC 03.2    | Booking is ATOMIC: validate → create session → save remarks → auto-publish                 |
 | 13  | AC 03.2    | Draft lesson → auto-Published (silent, no notification) when booked                        |
-| 14  | AC 03.2    | Remarks prefixed "Booking Note: " on Attendance_Response_Remark field                      |
+| 14  | AC 03.2    | ~~Remarks prefixed "Booking Note: " on Attendance_Response_Remark field~~ **Superseded by PBT-3846 / LT-111440** |
+| 48  | AC 03.2 / PBT-3846 | Booking remark is stored unchanged in dedicated Booking Note (`予約備考`) text field, displayed in Salesforce, independent of Attendance Response, and not migrated for historical sessions |
 | 15  | AC 03.2    | LA selection priority: active → location match → earliest start → earliest created         |
 | 16  | AC 03.3    | Duplicate allocation blocked: "You have already reserved this lesson."                     |
 | 17  | AC 03.3    | Capacity full blocked: "This lesson is now full. Please choose another lesson."            |
@@ -71,6 +72,7 @@
 | AC 02.4    | 9, 10, 11          | Conditional logic, State transition                           |
 | AC 03.2    | 12                 | Data integrity, State transition                              |
 | AC 03.2    | 13                 | State transition, Conditional logic                           |
+| AC 03.2 / PBT-3846 | 48          | Data integrity, Cross-system, Regression                      |
 | AC 03.2    | 14                 | Validation logic                                              |
 | AC 03.2    | 15                 | Conditional logic (priority chain)                            |
 | AC 03.3    | 16, 17, 18, 19, 20 | Validation logic, Boundary/range logic                        |
@@ -126,7 +128,9 @@
 | AC 03.1    | Booking Confirmation Screen — all required fields shown                                        | Validation logic                       | Equivalence Partitioning         | Medium     | Standard       |
 | AC 03.2    | Booking atomic flow — happy path (validate → session → remarks → publish)                      | Data integrity, State transition       | CRUD Testing                     | Critical   | Deep           |
 | AC 03.2    | Draft → Published auto-transition on booking (silent, no notification)                         | State transition, Conditional logic    | State Transition Testing         | Critical   | Deep           |
-| AC 03.2    | Remarks saved with "Booking Note: " prefix                                                     | Validation logic                       | Equivalence Partitioning         | Medium     | Standard       |
+| AC 03.2 / PBT-3846 | Dedicated Booking Note storage, Salesforce display, preservation after attendance response, and no historical migration | Data integrity, Cross-system, Regression | CRUD Testing, Regression Analysis | High | Deep |
+| AC 03.2 + AC 04.4 | Self-booked lesson cancelled within deadline, then booked again before the booking deadline | State transition, Data integrity | State Transition Testing, CRUD Testing | High | Deep |
+| AC 03.2 + Reallocation | Student Session created through Learner App booking completes the standard staff reallocation flow to a new lesson | Cross-system, State transition, Data integrity | Scenario, CRUD Testing | High | Deep |
 | AC 03.2    | LA selection priority chain (4-level rule)                                                     | Conditional logic                      | Decision Table                   | High       | Deep           |
 | AC 03.3    | Duplicate allocation blocked (correct error message)                                           | Validation logic                       | Negative Testing                 | Critical   | Deep           |
 | AC 03.3    | Capacity full blocked                                                                          | Boundary/range logic                   | BVA, Negative Testing            | Critical   | Deep           |
@@ -210,7 +214,9 @@
 | AC 03.1 — Booking Confirmation Screen       | None                                                                                     | None    | ✅ All fields shown correctly                                     |
 | AC 03.2 — Happy path booking                | None                                                                                     | None    | ✅ Full booking flow end-to-end                                   |
 | AC 03.2 — Auto-publish Draft lesson         | None                                                                                     | None    | ✅ Draft → Published on booking + silent (no notification)        |
-| AC 03.2 — Remarks saved with prefix         | None                                                                                     | None    | ✅ With remarks / without remarks                                 |
+| AC 03.2 / PBT-3846 — Booking Note           | Cases 20884 and 20885 (superseded implementation)                                      | Partial | ✅ Update entered/empty note storage; add Salesforce display, attendance-response preservation, and no-migration coverage |
+| AC 03.2 + AC 04.4 — Rebooking after cancellation | None | None | ✅ Cancel a self-booked lesson within deadline, then book the same lesson again; exactly one new Student Session exists |
+| AC 03.2 + Reallocation — Booked student reallocated to new lesson | None | None | ✅ Booking-created Student Session can be marked absent, submitted for reallocation, and added to a new lesson as a Reallocate session |
 | AC 03.2 — LA selection priority             | Partial: `nichibei-assign-student-lesson-number.md` (manual assignment — different flow) | Partial | ✅ All 4 priority levels for app-booking LA selection             |
 | AC 03.3 — All 5 validation errors           | None                                                                                     | None    | ✅ Each error individually with exact error message               |
 | AC 03.4 — Post-booking state                | None                                                                                     | None    | ✅ Success screen + Booking List update                           |

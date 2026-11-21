@@ -13,6 +13,8 @@
 > **Amendment — LT-104541** (https://manabie.atlassian.net/browse/LT-104541, analyzed 2026-07-01): Nichibei | Change requirement — revert lesson to Draft after the last booking is cancelled. **Confirmed in-scope alongside LT-104607** (same client Fb-list batch, both targeted for July release). This **supersedes** BR-32 / the Assumption / Clarification Q6 below, which had confirmed the opposite ("stays Published, never reverts"). See new **AC 04.5**.
 >
 > **Amendment — PM update (2026-07-01):** Confirmed — the Salesforce notification to the lesson's assigned teacher is **removed entirely**, for **both** the booking (AC 03.4) and cancellation (AC 04.4) flows. This resolves the discrepancy previously tracked in Conflict & Gap Analysis (was flagged as out-of-scope for LT-104607; PM has now confirmed it as a separate, real change). US 05 is fully deprecated. See **AC 03.4 / AC 04.4** updates and rows 21, 24 (superseded) + 44–45 (new) in Business Rules.
+>
+> **Amendment — PBT-3846 / LT-111440 (2026-11-03):** Booking remarks are no longer saved in the Attendance Response field. A dedicated **Booking Note** (`予約備考`) text field on Student Session stores the booking remark, and the field is available in Salesforce. A later attendance response must not overwrite it. Historical Student Sessions are not migrated.
 
 ---
 
@@ -114,7 +116,7 @@ Steps execute **atomically**:
 
 1. Re-validate: LA active + lesson not full + within deadline + no duplicate
 2. Create Student Session with `Booking_Flag = TRUE`
-3. If remarks entered: save to `Attendance_Response_Remark` prefixed with "Booking Note: "
+3. If remarks entered: save the entered text in the dedicated **Booking Note** (`予約備考`) field on the Student Session; do not write it to the Attendance Response field
 4. If lesson status = Draft: **auto-set to Published**
 
 **LA Selection Rule (multiple active LAs):**
@@ -270,7 +272,8 @@ Fires on the same event as AC 04.4 (student self-cancels a booking via app — S
 | 11  | AC 02.4    | No button for staff-allocated (Booking Flag OFF/blank)                                      | Action button       | hidden               | [Mobile] |
 | 12  | AC 03.2    | Booking is ATOMIC: validate → create session → save remarks → auto-publish                  | Student Session     | atomic write         | [SF API] |
 | 13  | AC 03.2    | Draft lesson → auto-Published when booked                                                   | Lesson status       | auto-transition      | [SF API] |
-| 14  | AC 03.2    | Remarks prefixed "Booking Note: " on Attendance Response field                              | Attendance Response | auto-prefixed text   | [SF API] |
+| 14  | AC 03.2    | ~~Remarks prefixed "Booking Note: " on Attendance Response field~~ **Superseded by PBT-3846 / LT-111440** | Attendance Response | superseded | [SF API] |
+| 48  | AC 03.2 / PBT-3846 | Booking remark is stored unchanged in dedicated **Booking Note** (`予約備考`) text field on Student Session; it is shown in Salesforce, remains independent of Attendance Response, and historical sessions are not migrated | Booking Note | auto-saved / displayed / no migration | [Mobile] [SF] |
 | 15  | AC 03.2    | LA selection priority: active → location match → earliest start → earliest created          | LA selection        | auto-selected        | [SF API] |
 | 16  | AC 03.3    | Duplicate allocation blocked                                                                | Booking validation  | rejected             | [SF API] |
 | 17  | AC 03.3    | Capacity full → blocked                                                                     | Booking validation  | rejected             | [SF API] |

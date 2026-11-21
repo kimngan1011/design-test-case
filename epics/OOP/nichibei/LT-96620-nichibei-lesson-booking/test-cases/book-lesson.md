@@ -51,35 +51,134 @@ Student A and Student B are both assigned to a Draft lesson at Location A (Booka
 
 ---
 
-### [Nichibei] Lesson Booking – Book Lesson – Remarks saved with "Booking Note: " prefix
+### [Nichibei] Lesson Booking – Booking Note – Entered note – Saved in dedicated Student Session field
 
-**Description:** AC 03.2 — BR-14: Equivalence Partitioning: When student enters remarks, the value is saved to Attendance_Response_Remark with "Booking Note: " prefix.
+**Description:** AC 03.2 / PBT-3846 — Equivalence Partitioning — An entered booking note is stored unchanged in the dedicated Booking Note field on the Student Session.
 
 **Preconditions:**
-Student user has active LA. A bookable Published lesson exists with available capacity within deadline.
 
-| #   | Action                                                  | Expected Result                                             | Test Data                                 |
-| --- | ------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------- |
-| 1   | Open Lesson Lists, tap "Reserve" on an available lesson | Booking Confirmation Screen opens                           | —                                         |
-| 2   | Enter text in the remarks field                         | Text entered successfully                                   | remarks = "Please arrange front row seat" |
-| 3   | Tap "Confirm"                                           | Booking Success Screen shown                                | —                                         |
-| 4   | Verify Attendance_Response_Remark in Salesforce         | Field value = "Booking Note: Please arrange front row seat" | —                                         |
+- Student is logged in to the Learner App.
+- Student has an active Lesson Allocation for Location A.
+- Published Lesson A is bookable, has available capacity, and is within the booking deadline.
+
+| #   | Action | Expected Result | Test Data |
+| --- | --- | --- | --- |
+| 1 | Student opens Lesson Lists and selects **Reserve** for Published Lesson A | The Booking Confirmation Screen opens for Published Lesson A | lesson = Published Lesson A |
+| 2 | Student enters `Please arrange front row seat` in **Add a note (Optional)** | The note input shows `Please arrange front row seat` | booking_note = `Please arrange front row seat` |
+| 3 | Student selects **Confirm Reservation** | The Booking Success Screen is shown | booking_note = `Please arrange front row seat` |
+| 4 | HQ or CM Staff opens the Student Session created for Student and Published Lesson A in Salesforce | The **Booking Note** (`予約備考`) field value is exactly `Please arrange front row seat`, with no added prefix | expected_booking_note = `Please arrange front row seat` |
+
+**Severity:** major
+**Priority:** high
 
 ---
 
-### [Nichibei] Lesson Booking – Book Lesson – Booking without remarks – No prefix added
+### [Nichibei] Lesson Booking – Rebooking after cancellation – Same lesson within deadlines – New Student Session created
 
-**Description:** AC 03.2 — BR-14: Equivalence Partitioning: When student leaves remarks empty, Attendance_Response_Remark is not created with any prefix.
+**Description:** AC 03.2 + AC 04.4 — State Transition Testing — A student can book the same lesson again after cancelling their self-booked session within the applicable deadlines.
 
 **Preconditions:**
-Student user has active LA. A bookable Published lesson exists with available capacity within deadline.
 
-| #   | Action                                                  | Expected Result                                           | Test Data |
-| --- | ------------------------------------------------------- | --------------------------------------------------------- | --------- |
-| 1   | Open Lesson Lists, tap "Reserve" on an available lesson | Booking Confirmation Screen opens                         | —         |
-| 2   | Leave the remarks field empty                           | Remarks field is blank                                    | —         |
-| 3   | Tap "Confirm"                                           | Booking Success Screen shown                              | —         |
-| 4   | Verify Attendance_Response_Remark in Salesforce         | Field is empty or null; no "Booking Note: " entry created | —         |
+- Student is logged in to the Learner App.
+- Student has an active Lesson Allocation for Location A.
+- Published Lesson A is bookable, has available capacity, and has no Student Session for Student.
+- Booking deadline is `2026-11-04 17:00 JST`.
+- Cancellation deadline is `2026-11-04 22:30 JST`.
+
+| # | Action | Expected Result | Test Data |
+| --- | --- | --- | --- |
+| 1 | Student opens Lesson Lists and books Published Lesson A | The Booking Success Screen is shown and one Student Session is created | lesson_start = `2026-11-05 00:30 JST` (= `2026-11-04 15:30 UTC`); initial_booking_time = `2026-11-03 23:30 JST` (= `2026-11-03 14:30 UTC`) |
+| 2 | Student opens My Lessons and confirms cancellation for Published Lesson A | The booking is cancelled and Published Lesson A is removed from My Lessons | cancellation_time = `2026-11-03 23:35 JST` (= `2026-11-03 14:35 UTC`); cancellation_time < cancellation_deadline |
+| 3 | HQ or CM Staff confirms that no Student Session remains for Student and Published Lesson A | The cancelled Student Session is deleted | expected_session_count = `0` |
+| 4 | Student opens Lesson Lists and books Published Lesson A again | The Booking Success Screen is shown | rebooking_time = `2026-11-03 23:40 JST` (= `2026-11-03 14:40 UTC`); rebooking_time < booking_deadline |
+| 5 | HQ or CM Staff opens Student Sessions for Student and Published Lesson A in Salesforce | Exactly one Student Session exists and it was created by the rebooking | expected_session_count = `1`; Booking Flag = `TRUE` |
+
+**Severity:** major
+**Priority:** high
+
+---
+
+### [Nichibei] Lesson Booking – Booking Note – Empty note – Dedicated Student Session field remains blank
+
+**Description:** AC 03.2 / PBT-3846 — Equivalence Partitioning — A booking made without a note leaves the dedicated Booking Note field blank.
+
+**Preconditions:**
+
+- Student is logged in to the Learner App.
+- Student has an active Lesson Allocation for Location A.
+- Published Lesson A is bookable, has available capacity, and is within the booking deadline.
+
+| #   | Action | Expected Result | Test Data |
+| --- | --- | --- | --- |
+| 1 | Student opens Lesson Lists and selects **Reserve** for Published Lesson A | The Booking Confirmation Screen opens for Published Lesson A | lesson = Published Lesson A |
+| 2 | Student leaves **Add a note (Optional)** empty | The note input remains blank | booking_note = empty |
+| 3 | Student selects **Confirm Reservation** | The Booking Success Screen is shown | booking_note = empty |
+| 4 | HQ or CM Staff opens the Student Session created for Student and Published Lesson A in Salesforce | The **Booking Note** (`予約備考`) field is blank | expected_booking_note = blank |
+
+**Severity:** minor
+**Priority:** medium
+
+---
+
+### [Nichibei] Lesson Booking – Salesforce Student Session – Stored note – Booking Note displayed
+
+**Description:** PBT-3846 / LT-111440 — Component — Salesforce displays the dedicated Booking Note field and its stored booking value on the related Student Session.
+
+**Preconditions:**
+
+- Student has a Student Session for Published Lesson A created through the Learner App booking flow.
+- The Student Session Booking Note value is `Please arrange front row seat`.
+- HQ or CM Staff is logged in to Salesforce.
+
+| # | Action | Expected Result | Test Data |
+| --- | --- | --- | --- |
+| 1 | HQ or CM Staff opens the Student Session for Student and Published Lesson A in Salesforce | The Student Session record details are displayed | lesson = Published Lesson A |
+| 2 | HQ or CM Staff locates the **Booking Note** (`予約備考`) field | The field is displayed and shows `Please arrange front row seat` | expected_booking_note = `Please arrange front row seat` |
+
+**Severity:** major
+**Priority:** high
+
+---
+
+### [Nichibei] Lesson Booking – Booking Note – Attendance response submitted later – Booking Note remains unchanged
+
+**Description:** PBT-3846 / LT-111440 — Regression Analysis — A later attendance response does not overwrite the booking note stored on the Student Session.
+
+**Preconditions:**
+
+- Student has a Student Session for Published Lesson A created through the Learner App booking flow.
+- The Student Session Booking Note value is `Please arrange front row seat`.
+- Student can submit an attendance response for Published Lesson A.
+- HQ or CM Staff is logged in to Salesforce.
+
+| # | Action | Expected Result | Test Data |
+| --- | --- | --- | --- |
+| 1 | Student submits an attendance response for Published Lesson A with `Will arrive 10 minutes late` | The attendance response is accepted | attendance_response = `Will arrive 10 minutes late` |
+| 2 | HQ or CM Staff opens the Student Session for Student and Published Lesson A in Salesforce | The Student Session record details are displayed | lesson = Published Lesson A |
+| 3 | HQ or CM Staff reviews the Booking Note and Attendance Response values | Booking Note remains `Please arrange front row seat`; Attendance Response shows `Will arrive 10 minutes late` | booking_note = `Please arrange front row seat`; attendance_response = `Will arrive 10 minutes late` |
+
+**Severity:** major
+**Priority:** high
+
+---
+
+### [Nichibei] Lesson Booking – Booking Note – Historical Student Session – No Booking Note backfill
+
+**Description:** PBT-3846 / LT-111440 — Regression Analysis — Historical Student Sessions retain existing data and do not receive a Booking Note migration.
+
+**Preconditions:**
+
+- Legacy Student Session A was created before the PBT-3846 Booking Note deployment.
+- Legacy Student Session A has Attendance Response value `Booking Note: Existing legacy note`.
+- HQ or CM Staff is logged in to Salesforce.
+
+| # | Action | Expected Result | Test Data |
+| --- | --- | --- | --- |
+| 1 | HQ or CM Staff opens Legacy Student Session A in Salesforce | The Student Session record details are displayed | attendance_response = `Booking Note: Existing legacy note` |
+| 2 | HQ or CM Staff reviews the Booking Note and Attendance Response values | Booking Note is blank and Attendance Response remains `Booking Note: Existing legacy note` | expected_booking_note = blank; expected_attendance_response = `Booking Note: Existing legacy note` |
+
+**Severity:** major
+**Priority:** high
 
 ---
 
@@ -623,3 +722,27 @@ Student A did NOT enter a remark at booking time (booking remark is blank).
 | 3   | Student A enters remark: "Will arrive 10 minutes late" and submits                       | Submission confirmed; no error shown                                                                                  | remark = "Will arrive 10 minutes late" |
 | 4   | Verify Attendance_Response_Remark in Salesforce for (Student A, Lesson 1)                | Field value = "Will arrive 10 minutes late" — NO "Booking Note: " prefix (Submit Attendance flow, not booking remark) | —                                      |
 | 5   | Staff opens BO Collect Attendance for Lesson 1 → locates Student A's row                 | Student A's remark field shows "Will arrive 10 minutes late" without "Booking Note: " prefix                          | —                                      |
+
+---
+
+### [Nichibei] Lesson Booking – Reallocation – Student booked via app – Reallocated to new lesson
+
+**Description:** AC 03.2 + Reallocation — Scenario — A Student Session created by Learner App booking completes the standard staff reallocation flow to Lesson B.
+
+**Preconditions:**
+
+- Student is logged in to the Learner App.
+- Student has an active Lesson Allocation for Location A.
+- Published Lesson A is bookable, has available capacity, and has no Student Session for Student.
+- Lesson B has available capacity and is an eligible candidate in the reallocation lesson list.
+- HQ or CM Staff has access to the attendance and reallocation functions in Salesforce.
+
+| # | Action | Expected Result | Test Data |
+| --- | --- | --- | --- |
+| 1 | Student books Published Lesson A from the Learner App | The Booking Success Screen is shown and a Student Session with Booking Flag = `TRUE` is created for Lesson A | lesson_a_start = `2026-11-05 00:30 JST` (= `2026-11-04 15:30 UTC`); booking_time = `2026-11-03 23:30 JST` (= `2026-11-03 14:30 UTC`) |
+| 2 | HQ or CM Staff marks Student as **Absent** and selects **Reallocate** for the Student Session in Lesson A | An Open reallocation request is created for Student and Lesson A | original_lesson = Published Lesson A |
+| 3 | HQ or CM Staff opens the reallocation request, selects Lesson B, and confirms | Student is added to Lesson B with session type = `Reallocate` | lesson_b_start = `2026-11-06 00:30 JST` (= `2026-11-05 15:30 UTC`) |
+| 4 | HQ or CM Staff reviews the reallocation request and Lesson B Student Sessions | The request status is `Approved`, its linked lesson is Lesson B, its reallocation counter increased by `1`, and Student appears in Lesson B as a Reallocate session | expected_request_status = `Approved`; expected_linked_lesson = Lesson B; expected_counter_increment = `1` |
+
+**Severity:** major
+**Priority:** high

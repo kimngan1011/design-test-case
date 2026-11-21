@@ -25,7 +25,7 @@ This Epic optimizes the BO Lesson List for smartphone view (Nichibei partner) wi
 ### LT-96656 — Show Student Attendance Response in Collect Attendance Page
 
 **AC 02.1:** Within the existing Collect Attendance page, a read-only field shows the student-submitted attendance response (Attendance_Response_Remark) per student row.  
-**AC 02.2:** The remark text is sourced from either the **Booking flow** (prefixed "Booking Note: " per LT-96620) or the **Mobile Submit Attendance flow** — displayed as a single field with no visual distinction between sources.
+**AC 02.2 (amended by PBT-3846 / LT-116310):** The Booking flow saves its note in the dedicated Student Session Booking Note field. The Mobile Submit Attendance flow saves Attendance Response separately. BO must display the booking note for the correct student even when Attendance Response is blank.
 
 > **Note:** This reuses the existing Collect Attendance page UI. NO new column is added to the Lesson List. UI confirmed via screenshot (2026-05-11): remark appears inline in the student row (e.g. "Leave Early (Test(Submit))").
 
@@ -48,7 +48,7 @@ This Epic optimizes the BO Lesson List for smartphone view (Nichibei partner) wi
 | 3   | AC 01.1 ✅ | For Limit Teacher profile: Published default applies together with Limit Teacher scope filter (both active simultaneously — assigned Published lessons only)   | Lesson Status filter + Limit Teacher scope   | Published AND within assigned teacher scope      | [BO]     |
 | 4   | AC 01.2    | User can change Lesson Status filter from "Published" to any other status                                                                                      | Lesson Status filter                         | editable                                         | [BO]     |
 | 5   | AC 02.1 ✅ | Within Collect Attendance page: student-submitted Attendance_Response_Remark shown as read-only field per student row — NO new column on Lesson List           | Attendance_Response_Remark (within page)     | read-only remark text (inline per student row)   | [BO]     |
-| 6   | AC 02.2 ✅ | Single remark field shows data from BOTH sources (Booking flow + Submit Attendance) — no visual distinction; blank when no submission                          | Attendance_Response_Remark                   | read-only (single field); blank if no submission | [BO]     |
+| 6   | AC 02.2 / LT-116310 | Booking Note and Attendance Response remain separate values; the booking note is visible for the correct student when a note exists | Booking Note; Attendance Response | displayed independently | [BO] |
 | 7   | AC 03.1 ✅ | New entry point on Lesson List row opens existing Collect Attendance page — Published lessons only                                                             | Collect Attendance entry point (Lesson List) | navigable (Published lessons only)               | [BO]     |
 | 8   | AC 03.1 ✅ | Entry point hidden/disabled for Draft, Completed, and Cancelled lessons                                                                                        | Collect Attendance entry point (Lesson List) | hidden/disabled                                  | [BO]     |
 | 9   | AC 03.3 ✅ | Collect Attendance page (from Lesson List) retains full functionality — staff can record/save attendance; only the student-submitted remark field is read-only | Collect Attendance page                      | editable (attendance); remark = read-only        | [BO]     |

@@ -1,0 +1,53 @@
+v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+"",[Riso] Lesson Import – Teacher Username – Eligible teacher – Assignment created without eligibility validation,Out-of-scope regression — A resolved teacher continues to be assigned by Lesson Import without this feature's eligibility validation.,"- HQ or CM Staff is logged in to the Riso Salesforce org.
+- Teacher Import A has username riso.import.a.
+- Teacher Import A has Working Status = Available.
+- Teacher Import A has Workable Flag = TRUE.
+- A valid Lesson Import CSV row references username riso.import.a.","","",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff uploads the valid Lesson Import CSV and starts the import.""
+2. ""HQ or CM Staff opens the imported lesson after the import completes.""","1. ""The import accepts the CSV file.""
+2. ""The lesson exists and its Lesson Teacher list contains Teacher Import A once.""","1. ""CSV row = riso.import.a""
+2. ""Teacher Import A = Available; Workable Flag = TRUE""","","",3834,2458,[Riso] Lesson Import – Eligibility Validation Exclusion,"","",no
+"",[Riso] Lesson Import – Teacher Username – Teacher not Available – Assignment created,Out-of-scope regression — Lesson Import does not block a resolved teacher because Working Status is not Available.,"- HQ or CM Staff is logged in to the Riso Salesforce org.
+- Teacher Import Status has username riso.import.status.
+- Teacher Import Status has Working Status = On Leave.
+- Teacher Import Status has Workable Flag = TRUE.
+- A valid Lesson Import CSV row references username riso.import.status.","","",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff uploads the Lesson Import CSV and starts the import.""
+2. ""HQ or CM Staff opens the imported lesson after the import completes.""","1. ""The import processes the row normally without a Working Status eligibility error.""
+2. ""The lesson exists and its Lesson Teacher list contains Teacher Import Status once.""","1. ""CSV row = riso.import.status; Working Status = On Leave""
+2. ""Expected assignment = Teacher Import Status""","","",3834,2458,[Riso] Lesson Import – Eligibility Validation Exclusion,"","",no
+"",[Riso] Lesson Import – Teacher Username – Teacher not workable – Assignment created,Out-of-scope regression — Lesson Import does not block a resolved teacher because Workable Flag is not TRUE.,"- HQ or CM Staff is logged in to the Riso Salesforce org.
+- Teacher Import Flag has username riso.import.flag.
+- Teacher Import Flag has Working Status = Available.
+- Teacher Import Flag has Workable Flag = FALSE.
+- A valid Lesson Import CSV row references username riso.import.flag.","","",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff uploads the Lesson Import CSV and starts the import.""
+2. ""HQ or CM Staff opens the imported lesson after the import completes.""","1. ""The import processes the row normally without a Workable Flag eligibility error.""
+2. ""The lesson exists and its Lesson Teacher list contains Teacher Import Flag once.""","1. ""CSV row = riso.import.flag; Workable Flag = FALSE""
+2. ""Expected assignment = Teacher Import Flag""","","",3834,2458,[Riso] Lesson Import – Eligibility Validation Exclusion,"","",no
+"",[Riso] Lesson Import – Mixed eligibility rows – All resolved teacher assignments created,Out-of-scope regression — Working Status and Workable Flag do not change the existing import result for resolved teachers.,"- HQ or CM Staff is logged in to the Riso Salesforce org.
+- Teacher Import A has username riso.import.a.
+- Teacher Import A has Working Status = Available.
+- Teacher Import A has Workable Flag = TRUE.
+- Teacher Import Status has username riso.import.status.
+- Teacher Import Status has Working Status = Resigned.
+- Teacher Import Status has Workable Flag = TRUE.
+- Teacher Import Flag has username riso.import.flag.
+- Teacher Import Flag has Working Status = Available.
+- Teacher Import Flag has Workable Flag = FALSE.
+- The Lesson Import CSV contains one valid row for each username.","","",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff uploads the three-row Lesson Import CSV and starts the import.""
+2. ""HQ or CM Staff reviews the import result.""
+3. ""HQ or CM Staff opens the data created by the import.""","1. ""The import processes all three rows.""
+2. ""All three rows are successful; no row fails because of Working Status or Workable Flag.""
+3. ""Each imported lesson contains its resolved teacher once.""","1. ""Rows = riso.import.a; riso.import.status; riso.import.flag""
+2. ""Rows = riso.import.a, riso.import.status, riso.import.flag""
+3. ""Expected Lesson Teachers = Teacher Import A, Teacher Import Status, Teacher Import Flag""","","",3834,2458,[Riso] Lesson Import – Eligibility Validation Exclusion,"","",no
+"",[Riso] Lesson Import – Teacher eligibility changes before processing – Assignment created,Out-of-scope regression — A change to eligibility before processing does not block an otherwise valid teacher import.,"- HQ or CM Staff is logged in to the Riso Salesforce org.
+- Teacher Import Stale has username riso.import.stale.
+- Teacher Import Stale initially has Working Status = Available.
+- Teacher Import Stale initially has Workable Flag = TRUE.
+- A valid Lesson Import CSV row references username riso.import.stale.","","",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ Staff changes Teacher Import Stale Workable Flag to FALSE after the CSV is prepared and before the import starts.""
+2. ""HQ or CM Staff uploads the prepared CSV and starts the import.""
+3. ""HQ or CM Staff opens the imported lesson after the import completes.""","1. ""Teacher Import Stale remains a valid resolved import teacher because eligibility validation is out of scope.""
+2. ""The import processes the row normally without a Workable Flag eligibility error.""
+3. ""The lesson exists and its Lesson Teacher list contains Teacher Import Stale once.""","1. ""Updated Workable Flag = FALSE""
+2. ""CSV row = riso.import.stale""
+3. ""Expected assignment = Teacher Import Stale""","","",3834,2458,[Riso] Lesson Import – Eligibility Validation Exclusion,"","",no

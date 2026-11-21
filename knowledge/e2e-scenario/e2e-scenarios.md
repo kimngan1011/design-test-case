@@ -662,7 +662,7 @@ Each E2E scenario is a numbered sequence of user actions across platforms:
 | #   | Platform | Action                                                                           |
 | --- | -------- | -------------------------------------------------------------------------------- |
 | 1   | [SF]     | Staff **imports lessons via CSV** (with teacher usernames, dates, course, class) |
-| 2   | [System] | Lessons created; teachers auto-assigned; lesson reports auto-created             |
+| 2   | [System] | Valid rows create lessons, teachers are auto-assigned, and lesson reports are auto-created; invalid rows fail independently with a row-level Note |
 | 3   | [SF]     | Staff verifies imported lessons on Calendar                                      |
 | 4   | [SF]     | Staff **imports class members via CSV** → students auto-assigned to lessons      |
 | 5   | [SF]     | Staff **imports Event Master data**                                              |
@@ -682,6 +682,8 @@ Each E2E scenario is a numbered sequence of user actions across platforms:
 - Nichibei > Lesson Syllabus (24 cases)
 - Lesson Teacher > Assign in lesson detail (27 cases)
 - Lesson Mobile > View lesson (6 cases)
+
+**Import integrity rules:** CSV validation is row-scoped: an invalid row (including an invalid teacher username or a class outside its selected location-course) must not stop valid rows in the same file. A failed teacher-username row creates no Lesson Schedule, Lesson, or Lesson Teacher records; its Note lists only invalid usernames, exactly as entered. The requester receives an import-report email identifying full or partial failure with the corresponding row-level reasons. Sources: LT-113008, LT-108356 (2026-11-04).
 
 ---
 

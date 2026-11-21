@@ -95,8 +95,15 @@ For Mobile-side visibility per status, see `lesson-mobile.md`.
 
 ### Extend Recurring Lesson feature
 
-- "Extend Recurrence" button auto-fills new start date as `current_end_date + 7 days` (non-editable).
-- User sets either a **new end date** (must be **later** than current) or **new lesson count** (must be **greater** than current). Equal/earlier blocked.
+- ~~"Extend Recurrence" button auto-fills new start date as `current_end_date + 7 days` (non-editable).~~ _(Superseded by LT-108575 — 2026-11-02)_
+- ~~User sets either a **new end date** (must be **later** than current) or **new lesson count** (must be **greater** than current). Equal/earlier blocked.~~ _(Superseded by LT-108575 — 2026-11-02)_
+- **Original end setting remains read-only:** In the Extend Recurrence modal, the original **End Date** for **On** or **Number of Lessons** for **After** remains visible but cannot be edited.
+- **On / end-date extension:** The modal provides a required, editable **New End Date**, defaulting to seven days after the original lesson schedule end date. It must be later than the original end date. Lessons are created using the saved daily, weekly, or custom recurrence through that new date.
+- **After / lesson-count extension:** The modal provides a required **Number of Lessons to Extend**. It accepts only a positive integer `Y`; exactly `Y` lessons are added and the recurrence total becomes original count `X` + `Y`.
+- **Lesson Date is not part of Extend Recurrence:** The form does not show or accept a **Lesson Date** field.
+- **Classroom availability reference:** For all recurrence types, classroom availability in Extend Recurrence is evaluated at the original lesson schedule end date/time, not the first prospective extended occurrence.
+- **Lesson code:** Not updated by LT-108575; pending PdM confirmation.
+- **Source:** LT-108575 (2026-11-02).
 - Newly extended lessons are **DRAFT** with no teacher or student pre-assigned.
 - End date updates across all 5 surfaces: SF Lesson Schedule detail, SF Lesson edit form, SF Calendar related list, BO Lesson detail recurring settings, BO Calendar related list.
 - If Skip Closed Dates = ON, closed dates within the extension range are automatically skipped.

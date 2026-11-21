@@ -16,8 +16,24 @@ The Lesson Teacher is the link between a Teacher and a Lesson. It determines who
 |---|---|
 | **Assign on Lesson Detail** | Staff assigns teacher from Lesson Detail page (27 cases) |
 | **Assign on Lesson Teacher List** | Staff assigns from dedicated Teacher List view (4 cases) |
-| **Import** | Teachers auto-assigned when importing lessons with teacher usernames |
+| **Import** | Teachers auto-assigned when importing lessons with teacher usernames. The username is validated while its Lesson Schedule CSV row is imported; an invalid username fails that row, not the complete file. |
 | **Recurring: "Only this" / "This and following"** | Same logic as lesson edits |
+
+### CSV Import Teacher-username Validation
+
+- A teacher username must match an existing teacher before the Lesson Schedule is created. Validation happens at row import time, not later during background lesson creation.
+- If one or more usernames in a row are invalid, the **whole row** fails: no Lesson Schedule, Lesson, or Lesson Teacher record is created for it. Other valid CSV rows continue to import.
+- The failed-row **Note** names only invalid usernames, preserving the values exactly as entered in the CSV. For multiple invalid usernames, they are rendered in one message, comma-separated; valid usernames are omitted.
+- Required Note messages:
+  - EN: `Teacher username "{username}" does not exist. Please check the username and import this row again.`
+  - JP: `講師のユーザー名「{username}」は存在しません。ユーザー名を確認して、この行を再度インポートしてください。`
+- This prevents the former silent failure where a lesson was created but an invalid teacher was silently dropped. Source: LT-113008 (2026-11-04).
+
+### CSV Partial-import Contract
+
+- Lesson CSV validation is **row-scoped**: a failed row must not reject or roll back otherwise-valid rows in the same file.
+- This applies to existing and new validations, including a class that is not associated with the selected location-course. The result and the emailed import report must distinguish successful rows from failed rows and retain the row-level reason.
+- Source: LT-108356 (2026-11-04).
 
 ## Teacher Filter Rules
 

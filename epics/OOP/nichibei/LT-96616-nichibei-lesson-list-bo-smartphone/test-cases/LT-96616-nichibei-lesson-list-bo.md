@@ -286,15 +286,15 @@
 
 ## Suite: [Nichibei] Collect Attendance – Attendance Remark – Booking Flow Source
 
-### [Nichibei] Collect Attendance – Attendance Remark – Student Booked with Remark – "Booking Note:" prefix shown read-only in student row
+### [Nichibei] Collect Attendance – Dedicated Booking Note shown for booked student
 
-**Description:** AC 02.1 + AC 02.2 — Decision Table: When a student submitted a remark through the Lesson Booking flow, the Collect Attendance page shows that remark as a read-only inline field in the student's row, prefixed with "Booking Note: ".
+**Description:** LT-116310 / PBT-3846 — Verify BO Collect Attendance shows the booking-time note from the dedicated Student Session Booking Note field for the booked student.
 
 **Preconditions:**
 
 - Nichibei Lesson Booking feature is enabled
 - **Student A** has booked **Published Lesson X** and entered the booking remark: `"Please arrange front row seat"`
-- The remark is saved in the system with the "Booking Note: " prefix
+- The note is saved in the dedicated Student Session Booking Note field; Attendance Response is blank
 - Lesson X is in **Published** status
 - Staff is logged into BO with permission to collect attendance
 
@@ -302,8 +302,8 @@
 | --- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | --------- |
 | 1   | From the Lesson List, click the **Collect Attendance** entry point on **Lesson X** | Collect Attendance page opens, showing the list of students assigned to Lesson X                                          | —         |
 | 2   | Locate **Student A's** row in the student list                                     | Student A's row is visible                                                                                                | —         |
-| 3   | Observe the remark area in Student A's row                                         | A read-only text field shows: **"Booking Note: Please arrange front row seat"** — displayed inline within Student A's row | —         |
-| 4   | Attempt to click or interact with the remark text in Student A's row               | No text cursor appears; the remark area does not become an input field; the text remains unchanged                        | —         |
+| 3   | Inspect Student A's booking-note or attendance detail                              | The stored Booking Note **Please arrange front row seat** is visible for Student A even while Attendance Response is blank | —         |
+| 4   | Inspect another student with no booking note                                       | Student A's note is not shown for the other student                                                                        | —         |
 
 **Severity:** major
 **Priority:** high

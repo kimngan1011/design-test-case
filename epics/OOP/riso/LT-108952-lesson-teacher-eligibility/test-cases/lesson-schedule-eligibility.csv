@@ -1,0 +1,65 @@
+v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+"",[Riso] Lesson Schedule Detail – Add Teacher – Available and workable teacher – Assignment saved,AC-01 — Equivalence Partitioning — An eligible selected teacher can be assigned from Lesson Schedule Detail.,"- HQ or CM Staff is logged in to the Riso Salesforce org.
+- A recurring Lesson Schedule named LT108952-Schedule exists.
+- The selected occurrence has no teacher assigned.
+- Teacher A has Working Status = Available.
+- Teacher A has Workable Flag = TRUE.","","",medium,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens Lesson Schedule Detail and opens the teacher assignment flow for the selected occurrence.""
+2. ""HQ or CM Staff selects Teacher A, chooses the available assignment scope, and saves.""","1. ""The teacher assignment flow opens.""
+2. ""Teacher A appears once on the selected lesson occurrence.""","1. ""Schedule = LT108952-Schedule""
+2. ""Teacher A = Available; Workable Flag = TRUE""","","",3834,2458,[Riso] Lesson Schedule Detail – Teacher Eligibility,"","",no
+"",[Riso] Lesson Schedule Detail – Add Teacher – Working Status failure in English and Japanese – Localized error shown,AC-02 — Component / Negative — Lesson Schedule Detail blocks a selected teacher whose Working Status is not Available.,"- HQ or CM Staff is logged in to the Riso Salesforce org.
+- A recurring Lesson Schedule named LT108952-Schedule exists.
+- Teacher Status has Working Status = On Leave.
+- Teacher Status has Workable Flag = TRUE.","","",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff sets the Salesforce UI language to English and opens teacher assignment on the selected occurrence.""
+2. ""HQ or CM Staff selects Teacher Status and saves the assignment.""
+3. ""HQ or CM Staff sets the Salesforce UI language to Japanese and repeats the assignment.""","1. ""The teacher assignment flow is ready in English.""
+2. ""The assignment is blocked, no teacher is added, and the error reads ""The selected teacher's working status is not Available. Please select another teacher."".""
+3. ""The assignment is blocked, no teacher is added, and the error reads ""選択された講師は在職していません。他の講師を選択してください。"".""","1. ""Language = EN""
+2. ""Teacher Status = On Leave""
+3. ""Language = JP""","","",3834,2458,[Riso] Lesson Schedule Detail – Teacher Eligibility,"","",no
+"",[Riso] Lesson Schedule Detail – Add Teacher – Workable Flag failure in English and Japanese – Localized error shown,AC-03 — Component / Negative — Lesson Schedule Detail blocks a selected teacher whose Workable Flag is not TRUE.,"- HQ or CM Staff is logged in to the Riso Salesforce org.
+- A recurring Lesson Schedule named LT108952-Schedule exists.
+- Teacher Flag has Working Status = Available.
+- Teacher Flag has Workable Flag = FALSE.","","",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff sets the Salesforce UI language to English and opens teacher assignment on the selected occurrence.""
+2. ""HQ or CM Staff selects Teacher Flag and saves the assignment.""
+3. ""HQ or CM Staff sets the Salesforce UI language to Japanese and repeats the assignment.""","1. ""The teacher assignment flow is ready in English.""
+2. ""The assignment is blocked, no teacher is added, and the error reads ""The selected teacher is not allowed to be assigned. Please select another teacher."".""
+3. ""The assignment is blocked, no teacher is added, and the error reads ""選択された講師はまだ授業を持つことはできません。他の講師を選択してください。"".""","1. ""Language = EN""
+2. ""Teacher Flag = FALSE""
+3. ""Language = JP""","","",3834,2458,[Riso] Lesson Schedule Detail – Teacher Eligibility,"","",no
+"",[Riso] Lesson Schedule Detail – Edit Teacher – Replacement teacher not Available – Existing assignment retained,AC-04 — Negative — An edit from Lesson Schedule Detail cannot replace an eligible teacher with a non-Available teacher.,"- HQ or CM Staff is logged in to the Riso Salesforce org.
+- A recurring Lesson Schedule named LT108952-Schedule has Teacher A assigned to the selected occurrence.
+- Teacher A is Available and has Workable Flag = TRUE.
+- Teacher Status has Working Status = Resigned.
+- Teacher Status has Workable Flag = TRUE.","","",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens the teacher edit flow for Teacher A on the selected occurrence.""
+2. ""HQ or CM Staff selects Teacher Status and saves the replacement.""","1. ""The edit flow shows Teacher A as the current assignment.""
+2. ""The update is blocked, Teacher A remains assigned, and Teacher Status is not assigned.""","1. ""Current = Teacher A""
+2. ""Replacement status = Resigned""","","",3834,2458,[Riso] Lesson Schedule Detail – Teacher Eligibility,"","",no
+"",[Riso] Lesson Schedule Detail – Edit Teacher – Replacement teacher not workable – Existing assignment retained,AC-04 — Negative — An edit from Lesson Schedule Detail cannot replace an eligible teacher with a non-workable teacher.,"- HQ or CM Staff is logged in to the Riso Salesforce org.
+- A recurring Lesson Schedule named LT108952-Schedule has Teacher A assigned to the selected occurrence.
+- Teacher A is Available and has Workable Flag = TRUE.
+- Teacher Flag has Working Status = Available.
+- Teacher Flag has Workable Flag = FALSE.","","",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens the teacher edit flow for Teacher A on the selected occurrence.""
+2. ""HQ or CM Staff selects Teacher Flag and saves the replacement.""","1. ""The edit flow shows Teacher A as the current assignment.""
+2. ""The update is blocked, Teacher A remains assigned, and Teacher Flag is not assigned.""","1. ""Current = Teacher A""
+2. ""Replacement Workable Flag = FALSE""","","",3834,2458,[Riso] Lesson Schedule Detail – Teacher Eligibility,"","",no
+"",[Riso] Lesson Schedule Detail – Add Teachers – Mixed eligibility selection – Assignment fully blocked,AC-01 / AC-03 — Decision Table / Data Integrity — A selected teacher with Workable Flag not TRUE blocks the complete multi-teacher assignment without partial assignment.,"- HQ or CM Staff is logged in to the Riso Salesforce org.
+- A recurring Lesson Schedule named LT108952-Schedule exists.
+- The selected occurrence has no teacher assigned.
+- Teacher Eligible has Working Status = Available.
+- Teacher Eligible has Workable Flag = TRUE.
+- Teacher Candidate Flag has Working Status = Available.
+- Teacher Candidate Flag has Workable Flag = FALSE.","","",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens teacher assignment on the selected occurrence.""
+2. ""HQ or CM Staff selects Teacher Eligible and Teacher Candidate Flag.""
+3. ""HQ or CM Staff saves the assignment.""","1. ""The candidate list opens.""
+2. ""Teacher Eligible and Teacher Candidate Flag are selected.""
+3. ""The assignment is blocked; neither selected teacher appears in the Lesson Teacher list for the selected occurrence.""","1. ""Schedule = LT108952-Schedule""
+2. ""Selected = Teacher Eligible, Teacher Candidate Flag""
+3. ""Teacher Candidate Flag Workable Flag = FALSE; Expected assignment = none""","","",3834,2458,[Riso] Lesson Schedule Detail – Teacher Eligibility,"","",no
+"",[Riso] Lesson Schedule Detail – Remove Teacher – Assigned teacher becomes ineligible – Removal saved,AC-05 — CRUD / Regression — Lesson Schedule Detail unassign does not evaluate the removed teacher's eligibility.,"- HQ or CM Staff is logged in to the Riso Salesforce org.
+- A recurring Lesson Schedule named LT108952-Schedule has Teacher Remove assigned to the selected occurrence.
+- Teacher Remove has Working Status = On Leave.
+- Teacher Remove has Workable Flag = FALSE.","","",medium,minor,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens the teacher list for the selected occurrence.""
+2. ""HQ or CM Staff removes Teacher Remove and confirms the removal.""","1. ""Teacher Remove appears in the teacher list.""
+2. ""Teacher Remove is removed from the selected occurrence and no eligibility error is shown.""","1. ""Teacher Remove = On Leave; Workable Flag = FALSE""
+2. ""Action = Unassign""","","",3834,2458,[Riso] Lesson Schedule Detail – Teacher Eligibility,"","",no

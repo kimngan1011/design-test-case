@@ -1,0 +1,64 @@
+v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+"",[Riso] Lesson Detail BO – Add Teacher – Available and workable teacher – Assignment saved,AC-01 — Equivalence Partitioning — An eligible selected teacher can be assigned from Back Office Lesson Detail.,"- HQ or CM Staff is logged in to the Riso Back Office.
+- A Draft lesson named LT108952-BO exists and has no teacher assigned.
+- Teacher A exists with Working Status = Available.
+- Teacher A has Workable Flag = TRUE.","","",medium,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens the Back Office Lesson Detail for LT108952-BO.""
+2. ""HQ or CM Staff selects Teacher A and saves the assignment.""","1. ""The Lesson Detail opens with no teacher assigned.""
+2. ""Teacher A appears once in the Lesson Teacher list.""","1. ""Lesson = LT108952-BO""
+2. ""Teacher A = Available; Workable Flag = TRUE""","","",3834,2458,[Riso] Lesson Detail BO – Teacher Eligibility,"","",no
+"",[Riso] Lesson Detail BO – Add Teacher – Working Status failure in English and Japanese – Localized error shown,AC-02 — Component / Negative — Back Office blocks a selected teacher whose Working Status is not Available.,"- HQ or CM Staff is logged in to the Riso Back Office.
+- A Draft lesson named LT108952-BO exists and has no teacher assigned.
+- Teacher Status exists with Working Status = On Leave.
+- Teacher Status has Workable Flag = TRUE.","","",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff sets the Back Office UI language to English and opens the teacher assignment flow.""
+2. ""HQ or CM Staff selects Teacher Status and saves the assignment.""
+3. ""HQ or CM Staff sets the Back Office UI language to Japanese and repeats the assignment.""","1. ""The teacher assignment flow is ready in English.""
+2. ""The assignment is blocked, no teacher is added, and the error reads ""The selected teacher's working status is not Available. Please select another teacher."".""
+3. ""The assignment is blocked, no teacher is added, and the error reads ""選択された講師は在職していません。他の講師を選択してください。"".""","1. ""Language = EN""
+2. ""Teacher Status = On Leave""
+3. ""Language = JP""","","",3834,2458,[Riso] Lesson Detail BO – Teacher Eligibility,"","",no
+"",[Riso] Lesson Detail BO – Add Teacher – Workable Flag failure in English and Japanese – Localized error shown,AC-03 — Component / Negative — Back Office blocks a selected teacher whose Workable Flag is not TRUE.,"- HQ or CM Staff is logged in to the Riso Back Office.
+- A Draft lesson named LT108952-BO exists and has no teacher assigned.
+- Teacher Flag exists with Working Status = Available.
+- Teacher Flag has Workable Flag = FALSE.","","",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff sets the Back Office UI language to English and opens the teacher assignment flow.""
+2. ""HQ or CM Staff selects Teacher Flag and saves the assignment.""
+3. ""HQ or CM Staff sets the Back Office UI language to Japanese and repeats the assignment.""","1. ""The teacher assignment flow is ready in English.""
+2. ""The assignment is blocked, no teacher is added, and the error reads ""The selected teacher is not allowed to be assigned. Please select another teacher."".""
+3. ""The assignment is blocked, no teacher is added, and the error reads ""選択された講師はまだ授業を持つことはできません。他の講師を選択してください。"".""","1. ""Language = EN""
+2. ""Teacher Flag = FALSE""
+3. ""Language = JP""","","",3834,2458,[Riso] Lesson Detail BO – Teacher Eligibility,"","",no
+"",[Riso] Lesson Detail BO – Edit Teacher – Replacement teacher not Available – Existing assignment retained,AC-04 — Negative — Back Office keeps the current assignment when the selected replacement is not Available.,"- HQ or CM Staff is logged in to the Riso Back Office.
+- A Draft lesson named LT108952-BO has Teacher A assigned.
+- Teacher A has Working Status = Available.
+- Teacher A has Workable Flag = TRUE.
+- Teacher Status has Working Status = Resigned.
+- Teacher Status has Workable Flag = TRUE.","","",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens the Lesson Teacher edit flow for Teacher A.""
+2. ""HQ or CM Staff selects Teacher Status and saves the replacement.""","1. ""The edit flow shows Teacher A as the current assignment.""
+2. ""The update is blocked, Teacher A remains assigned, and Teacher Status is not assigned.""","1. ""Current = Teacher A""
+2. ""Replacement status = Resigned""","","",3834,2458,[Riso] Lesson Detail BO – Teacher Eligibility,"","",no
+"",[Riso] Lesson Detail BO – Edit Teacher – Replacement teacher not workable – Existing assignment retained,AC-04 — Negative — Back Office keeps the current assignment when the replacement Workable Flag is not TRUE.,"- HQ or CM Staff is logged in to the Riso Back Office.
+- A Draft lesson named LT108952-BO has Teacher A assigned.
+- Teacher A has Working Status = Available.
+- Teacher A has Workable Flag = TRUE.
+- Teacher Flag has Working Status = Available.
+- Teacher Flag has Workable Flag = FALSE.","","",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens the Lesson Teacher edit flow for Teacher A.""
+2. ""HQ or CM Staff selects Teacher Flag and saves the replacement.""","1. ""The edit flow shows Teacher A as the current assignment.""
+2. ""The update is blocked, Teacher A remains assigned, and Teacher Flag is not assigned.""","1. ""Current = Teacher A""
+2. ""Replacement Workable Flag = FALSE""","","",3834,2458,[Riso] Lesson Detail BO – Teacher Eligibility,"","",no
+"",[Riso] Lesson Detail BO – Add Teachers – Eligible selection with unselected ineligible teacher – Selected teachers assigned,AC-05 — Decision Table — Back Office ignores an ineligible teacher that is not selected by the assignment action.,"- HQ or CM Staff is logged in to the Riso Back Office.
+- A Draft lesson named LT108952-BO exists and has no teacher assigned.
+- Teacher A and Teacher B are Available and have Workable Flag = TRUE.
+- Teacher C has Working Status = On Leave.
+- Teacher C is not selected.","","",medium,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens the teacher assignment flow.""
+2. ""HQ or CM Staff selects Teacher A and Teacher B without selecting Teacher C.""
+3. ""HQ or CM Staff saves the assignment.""","1. ""The candidate list opens.""
+2. ""Teacher A and Teacher B are selected.""
+3. ""Teacher A and Teacher B are assigned, and Teacher C is not assigned.""","1. ""Lesson = LT108952-BO""
+2. ""Selected = Teacher A, Teacher B; Unselected = Teacher C""
+3. ""Teacher C status = On Leave""","","",3834,2458,[Riso] Lesson Detail BO – Teacher Eligibility,"","",no
+"",[Riso] Lesson Detail BO – Remove Teacher – Assigned teacher becomes ineligible – Removal saved,AC-05 — CRUD / Regression — Back Office unassign remains available for an ineligible assigned teacher.,"- HQ or CM Staff is logged in to the Riso Back Office.
+- A Draft lesson named LT108952-BO has Teacher Remove assigned.
+- Teacher Remove has Working Status = On Leave.
+- Teacher Remove has Workable Flag = FALSE.","","",medium,minor,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens the Lesson Teacher section for LT108952-BO.""
+2. ""HQ or CM Staff removes Teacher Remove and confirms the removal.""","1. ""Teacher Remove appears in the Lesson Teacher list.""
+2. ""Teacher Remove is removed from the Lesson Teacher list and no eligibility error is shown.""","1. ""Teacher Remove = On Leave; Workable Flag = FALSE""
+2. ""Action = Unassign""","","",3834,2458,[Riso] Lesson Detail BO – Teacher Eligibility,"","",no

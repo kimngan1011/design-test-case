@@ -1,0 +1,86 @@
+v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+"",[Riso] Lesson Detail SF – Add Teacher – Available and workable teacher – Assignment saved,AC-01 — Equivalence Partitioning — An eligible selected teacher can be assigned from Salesforce Lesson Detail.,"- HQ or CM Staff is logged in to the Riso Salesforce org.
+- A Draft lesson named LT108952-SF exists and has no teacher assigned.
+- Teacher A exists with Working Status = Available.
+- Teacher A has Workable Flag = TRUE.","","",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens the Salesforce Lesson Detail for LT108952-SF.""
+2. ""HQ or CM Staff selects Teacher A in Add Teacher and saves the assignment.""","1. ""The Lesson Detail opens with no teacher assigned.""
+2. ""Teacher A appears once in the Lesson Teacher list.""","1. ""Lesson = LT108952-SF""
+2. ""Teacher A; Available; Workable Flag = TRUE""","","",3834,2458,[Riso] Lesson Detail SF – Teacher Eligibility,"","",no
+"",[Riso] Lesson Detail SF – Add Teachers – Eligible selection with unselected ineligible teacher – Selected teachers assigned,AC-01 / AC-05 — Decision Table — Eligibility is evaluated only for the two teachers selected in the action.,"- HQ or CM Staff is logged in to the Riso Salesforce org.
+- A Draft lesson named LT108952-SF exists and has no teacher assigned.
+- Teacher A and Teacher B each have Working Status = Available.
+- Teacher A and Teacher B each have Workable Flag = TRUE.
+- Teacher C exists with Working Status = On Leave.
+- Teacher C is not selected for the assignment.","","",medium,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens Add Teacher on LT108952-SF.""
+2. ""HQ or CM Staff selects Teacher A and Teacher B without selecting Teacher C.""
+3. ""HQ or CM Staff saves the assignment.""","1. ""The candidate list opens.""
+2. ""Teacher A and Teacher B are selected.""
+3. ""Teacher A and Teacher B each appear once in the Lesson Teacher list, and Teacher C is not assigned.""","1. ""Lesson = LT108952-SF""
+2. ""Selected = Teacher A, Teacher B; Unselected = Teacher C""
+3. ""A/B = Available + TRUE; C = On Leave""","","",3834,2458,[Riso] Lesson Detail SF – Teacher Eligibility,"","",no
+"",[Riso] Lesson Detail SF – Add Teacher – Working Status failure in English and Japanese – Localized error shown,AC-02 — Component / Negative — A selected teacher whose Working Status is not Available is blocked with the exact localized message.,"- HQ or CM Staff is logged in to the Riso Salesforce org.
+- A Draft lesson named LT108952-SF exists and has no teacher assigned.
+- Teacher Status exists with Working Status = On Leave.
+- Teacher Status has Workable Flag = TRUE.","","",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff sets the Salesforce UI language to English and opens Add Teacher on LT108952-SF.""
+2. ""HQ or CM Staff selects Teacher Status and saves the assignment.""
+3. ""HQ or CM Staff sets the Salesforce UI language to Japanese and repeats the assignment.""","1. ""The Add Teacher flow is ready in English.""
+2. ""The assignment is blocked, no teacher is added, and the error reads ""The selected teacher's working status is not Available. Please select another teacher."".""
+3. ""The assignment is blocked, no teacher is added, and the error reads ""選択された講師は在職していません。他の講師を選択してください。"".""","1. ""Language = EN""
+2. ""Teacher Status = On Leave; Workable Flag = TRUE""
+3. ""Language = JP; Teacher Status = On Leave""","","",3834,2458,[Riso] Lesson Detail SF – Teacher Eligibility,"","",no
+"",[Riso] Lesson Detail SF – Add Teacher – Workable Flag failure in English and Japanese – Localized error shown,AC-03 — Component / Negative — A selected teacher whose Workable Flag is not TRUE is blocked with the exact localized message.,"- HQ or CM Staff is logged in to the Riso Salesforce org.
+- A Draft lesson named LT108952-SF exists and has no teacher assigned.
+- Teacher Flag exists with Working Status = Available.
+- Teacher Flag has Workable Flag = FALSE.","","",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff sets the Salesforce UI language to English and opens Add Teacher on LT108952-SF.""
+2. ""HQ or CM Staff selects Teacher Flag and saves the assignment.""
+3. ""HQ or CM Staff sets the Salesforce UI language to Japanese and repeats the assignment.""","1. ""The Add Teacher flow is ready in English.""
+2. ""The assignment is blocked, no teacher is added, and the error reads ""The selected teacher is not allowed to be assigned. Please select another teacher."".""
+3. ""The assignment is blocked, no teacher is added, and the error reads ""選択された講師はまだ授業を持つことはできません。他の講師を選択してください。"".""","1. ""Language = EN""
+2. ""Teacher Flag = FALSE; Working Status = Available""
+3. ""Language = JP; Teacher Flag = FALSE""","","",3834,2458,[Riso] Lesson Detail SF – Teacher Eligibility,"","",no
+"",[Riso] Lesson Detail SF – Edit Assigned Teacher – Only this and following scopes – Non-Available replacement blocked,AC-04 — Decision Table / Negative — Editing the assigned teacher on a recurring lesson is blocked for both scope choices when the replacement is not Available.,"- HQ or CM Staff is logged in to the Riso Salesforce org.
+- A Draft weekly Lesson Schedule named LT108952-SF has three lesson occurrences.
+- The second occurrence is selected for editing.
+- Teacher Current is assigned to all three occurrences.
+- Teacher Current has Working Status = Available.
+- Teacher Current has Workable Flag = TRUE.
+- Teacher Candidate Status has Working Status = Resigned.
+- Teacher Candidate Status has Workable Flag = TRUE.","","",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens the Lesson Teacher edit flow for Teacher Current on the second occurrence.""
+2. ""HQ or CM Staff selects Teacher Candidate Status as the replacement, chooses Only this lesson, and saves.""
+3. ""HQ or CM Staff selects Teacher Candidate Status as the replacement, chooses This and following lessons, and saves.""","1. ""The edit flow identifies Teacher Current as the assigned teacher and shows the choices Only this lesson and This and following lessons.""
+2. ""The update is blocked; Teacher Current remains assigned to all three occurrences; Teacher Candidate Status is not assigned to any occurrence.""
+3. ""The update is blocked; Teacher Current remains assigned to all three occurrences; Teacher Candidate Status is not assigned to any occurrence.""","1. ""Current teacher = Teacher Current; Occurrence = 2 of 3""
+2. ""Replacement Working Status = Resigned; Scope = Only this lesson""
+3. ""Replacement Working Status = Resigned; Scope = This and following lessons""","","",3834,2458,[Riso] Lesson Detail SF – Teacher Eligibility,"","",no
+"",[Riso] Lesson Detail SF – Edit Assigned Teacher – Only this and following scopes – Non-workable replacement blocked,AC-04 — Decision Table / Negative — Editing the assigned teacher on a recurring lesson is blocked for both scope choices when the replacement is not workable.,"- HQ or CM Staff is logged in to the Riso Salesforce org.
+- A Draft weekly Lesson Schedule named LT108952-SF has three lesson occurrences.
+- The second occurrence is selected for editing.
+- Teacher Current is assigned to all three occurrences.
+- Teacher Current has Working Status = Available.
+- Teacher Current has Workable Flag = TRUE.
+- Teacher Candidate Flag has Working Status = Available.
+- Teacher Candidate Flag has Workable Flag = FALSE.","","",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens the Lesson Teacher edit flow for Teacher Current on the second occurrence.""
+2. ""HQ or CM Staff selects Teacher Candidate Flag as the replacement, chooses Only this lesson, and saves.""
+3. ""HQ or CM Staff selects Teacher Candidate Flag as the replacement, chooses This and following lessons, and saves.""","1. ""The edit flow identifies Teacher Current as the assigned teacher and shows the choices Only this lesson and This and following lessons.""
+2. ""The update is blocked; Teacher Current remains assigned to all three occurrences; Teacher Candidate Flag is not assigned to any occurrence.""
+3. ""The update is blocked; Teacher Current remains assigned to all three occurrences; Teacher Candidate Flag is not assigned to any occurrence.""","1. ""Current teacher = Teacher Current; Occurrence = 2 of 3""
+2. ""Replacement Workable Flag = FALSE; Scope = Only this lesson""
+3. ""Replacement Workable Flag = FALSE; Scope = This and following lessons""","","",3834,2458,[Riso] Lesson Detail SF – Teacher Eligibility,"","",no
+"",[Riso] Lesson Detail SF – Remove Teacher – Assigned teacher becomes ineligible – Removal saved,AC-05 — CRUD / Regression — Unassign does not run eligibility validation against the removed teacher.,"- HQ or CM Staff is logged in to the Riso Salesforce org.
+- A Draft lesson named LT108952-SF exists.
+- Teacher Remove is assigned to the lesson.
+- Teacher Remove has Working Status = On Leave.
+- Teacher Remove has Workable Flag = FALSE.","","",medium,minor,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens the Lesson Teacher section for LT108952-SF.""
+2. ""HQ or CM Staff removes Teacher Remove and confirms the removal.""","1. ""Teacher Remove appears in the Lesson Teacher list.""
+2. ""Teacher Remove is removed from the Lesson Teacher list and no eligibility error is shown.""","1. ""Teacher Remove = On Leave; Workable Flag = FALSE""
+2. ""Action = Unassign""","","",3834,2458,[Riso] Lesson Detail SF – Teacher Eligibility,"","",no
+"",[Riso] Lesson Detail SF – Add Teacher – Eligibility changes before save – Assignment blocked,AC-01–AC-03 — Stale-state Negative — The save re-evaluates eligibility after the teacher has been selected.,"- HQ or CM Staff is logged in to the Riso Salesforce org.
+- A Draft lesson named LT108952-SF exists and has no teacher assigned.
+- Teacher Stale initially has Working Status = Available.
+- Teacher Stale initially has Workable Flag = TRUE.","","",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens Add Teacher and selects Teacher Stale without saving.""
+2. ""HQ Staff changes Teacher Stale Working Status to On Leave before the assignment is saved.""
+3. ""HQ or CM Staff saves the pending assignment.""","1. ""Teacher Stale is selected for assignment.""
+2. ""Teacher Stale is no longer eligible.""
+3. ""The assignment is blocked and Teacher Stale is not added to the Lesson Teacher list.""","1. ""Initial status = Available; Workable Flag = TRUE""
+2. ""Updated status = On Leave""
+3. ""Expected eligibility at save = not Available""","","",3834,2458,[Riso] Lesson Detail SF – Teacher Eligibility,"","",no

@@ -25,6 +25,17 @@ See `lesson-allocation.md` for the LA authorization model; see `class-assignment
 | **Reallocation** | Move student from one lesson to another (23 cases). LA and point consumption recalculated. |
 | **Import** | Bulk assign via CSV import (3 cases) |
 
+### Reallocation candidate-lesson filters
+
+When staff opens the **Reallocate Lesson** popup, the initial candidate list is constrained as follows (LT-113924):
+
+- The initial date range remains **Today through Today +14 days** (inclusive).
+- **Capacity** has no default selection, so both **Available** and **Full** candidate lessons are shown.
+- Candidate lessons remain limited to **Draft** or **Published** status; Completed and Cancelled lessons are excluded.
+- Staff may change the date range to include a **past** period. Eligible past Draft/Published lessons must then appear and be selectable through the normal reallocation flow.
+- Staff may change the Location filter to another location they can access. An eligible lesson at that location can be searched, selected, and used as the reallocation target even when its location differs from the student's Lesson Allocation location.
+- Other reallocation rules, including staff access scoping and downstream request/session updates, are unchanged.
+
 ### Recurring lesson scope
 
 When assigning or unassigning a student from a recurring lesson, the system presents a scope selection:

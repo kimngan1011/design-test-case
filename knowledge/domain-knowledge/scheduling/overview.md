@@ -1,7 +1,7 @@
 # Manabie Scheduling — Overview
 
 > **Purpose:** Reference document for QA analysis. Read this for orientation, then deep-read the specific sub-domain files relevant to the ticket.
-> **Last updated:** 2026-05-21
+> **Last updated:** 2026-11-05
 > **Source:** 4,191 test cases (Qase PX suite 18), 11 system diagrams.
 
 This folder is split per sub-domain. Use the file index below to scope your reading.
@@ -64,7 +64,7 @@ When analyzing a Jira ticket, scan the filenames below and **deep-read only the 
 ### Lesson Management (`lesson-management/`)
 - `lesson.md` — Lesson entity, recurrence, status transitions, CRUD, lesson code, end-date logic, closed-date skipping, edit rules, Zoom, lesson report, sync direction.
 - `lesson-allocation.md` — Core LA authorization model (Require Allocation, Duration, lifecycle, order coupling).
-- `student-session.md` — Student Session entity, assignment methods, recurring scope rules, filter rules, name display.
+- `student-session.md` — Student Session entity, assignment methods, reallocation candidate-lesson filters, recurring scope rules, filter rules, name display.
 - `class-assignment.md` — Class-based auto-assign/auto-remove + Multiple Classes per Lesson (LT-74136).
 - `lesson-teacher.md` — Lesson Teacher entity, clashing alert, cross-location access, Monthly Lesson Count (LT-96673).
 - `lesson-mobile.md` — Mobile (Learner App) viewing + Publish & Notify (Renseikai LT-96662) + Nichibei silent auto-publish.
