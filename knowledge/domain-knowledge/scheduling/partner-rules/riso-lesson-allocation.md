@@ -2,6 +2,10 @@
 
 Riso extends Core LA in a fundamentally different direction: instead of adding point consumption, Riso allows **manual creation of LAs directly on the UI**, independent of any order flow. This is because Riso's ERP does not use order modules.
 
+## Lesson Management Surface Scope
+
+Riso uses **Salesforce (SF) only** for lesson management. Riso does **not** use BO Lesson Management. When designing Riso lesson management flows or test cases, use SF entry points and exclude BO Lesson Management actions, lists, search/filter, and bulk publish. This scope note does not change separate BO Calendar or lesson-viewing behavior.
+
 ## Core Difference from Core LA and Nichibei
 
 | Aspect | Core LA | Nichibei LA | Riso LA |
@@ -138,8 +142,8 @@ Riso adds a **Subject field** (Subject Master lookup) to the lesson detail:
 
 - No teacher-subject validation — any teacher can teach any subject.
 - No course-subject relationship — subject is independent metadata per lesson.
-- Supports search on SF Lessons list and BO Lesson Management.
-- Supports filter on SF Calendar, BO Calendar, BO Lesson Management.
+- Supports search on the SF Lessons list.
+- Supports filter on SF Calendar and BO Calendar.
 
 ### Subject on Recurring Lessons (LT-94698, 2026-04-15)
 
@@ -178,13 +182,12 @@ Riso adds two notification paths triggered on lesson publish. Both are gated by 
 
 ### Path 2 — Bulk Publish: Teacher Email
 
-**Trigger:** Bulk publish action (multi-lesson) from any of 3 surfaces.
+**Trigger:** Bulk publish action (multi-lesson) from an SF lesson management surface.
 
 | Surface | Email Period Calculation |
 |---|---|
 | SF Lesson List | `min(lesson_date)` – `max(lesson_date)` in the batch |
 | SF Lesson Calendar | Calendar view **Start Date** – **End Date** (not individual lesson dates) |
-| BO Lesson Management | `min(lesson_date)` – `max(lesson_date)` in the batch |
 
 | Aspect | Behavior |
 |---|---|
