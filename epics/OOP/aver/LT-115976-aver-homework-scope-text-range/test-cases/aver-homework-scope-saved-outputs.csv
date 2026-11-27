@@ -1,0 +1,139 @@
+v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+31910,[Aver] Lesson Report – Homework Scope – Saved homework edited from text to numbers and back – Scope recalculated and saved,TC-13 — R3 / CRUD – Update path of a saved homework.,"- HQ or CM Staff is logged in to the Back Office for the Aver tenant.
+- Lesson LSN-115976-A exists on 2026-11-18 12:10–13:10 (JST) in Lesson Schedule LS-115976 with Student A assigned.
+- The next lesson of LS-115976 is on 2026-11-25 12:10–13:10 (JST).
+- The lesson report (指導簿) of LSN-115976-A is Draft.
+- Homework range date rows are 11/19 (Thu) to 11/25 (Wed); row 7 = 11/25 is the next lesson date.",,"LT-115976,MANACS-2766,Aver,Lesson Report,Homework Scope",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens Lesson LSN-115976-A, goes to the 指導簿 tab and clicks Edit.""
+2. ""HQ or CM Staff clicks Add Homework, selects Subject = Math and types the textbook in Textbook (Manually Input), leaving Start Page and Interval blank.""
+3. ""HQ or CM Staff types the Homework range rows 1 as 過去問.""
+4. ""HQ or CM Staff clicks Save in the dialog, then clicks Save on the report.""
+5. ""HQ or CM Staff reloads the page and opens the homework tab TC13 Edit saved.""
+6. ""HQ or CM Staff clicks Edit on the report, opens homework TC13 Edit saved with Edit, changes row 1 to 30-45, saves the dialog and the report, then reloads.""
+7. ""HQ or CM Staff edits the homework again, changes row 1 to 復習, saves the dialog and the report, then reloads.""","1. ""The report opens in Edit mode with the Next Week Homework section.""
+2. ""The New Homework dialog shows 7 date rows from 11/19 (Thu) to 11/25 (Wed) and an empty Scope.""
+3. ""Scope is empty.""
+4. ""The dialog closes and the report returns to View mode.""
+5. ""Scope shows --; row 11/19 shows 過去問.""
+6. ""Scope shows 30 - 45.""
+7. ""Scope shows --.""","1. ""today = 2026-11-17; lesson = LSN-115976-A (2026-11-18); next lesson = 2026-11-25""
+2. ""textbook = TC13 Edit saved; Start Page = blank; Interval = blank""
+3. ""row1 = 過去問""
+4. """"
+5. """"
+6. ""row1 = 30-45""
+7. ""row1 = 復習""",,,3911,3909,"[Aver] Homework Scope – Saved value, outputs and backfill",,,
+31911,[Aver] Lesson Report – Homework Scope – Report view after save and reload – Same Scope as the dialog,TC-14 — Cross-system – Regression – Saved value equals the value shown in the dialog.,"- HQ or CM Staff is logged in to the Back Office for the Aver tenant.
+- Lesson LSN-115976-A exists on 2026-11-18 12:10–13:10 (JST) in Lesson Schedule LS-115976 with Student A assigned.
+- The next lesson of LS-115976 is on 2026-11-25 12:10–13:10 (JST).
+- The lesson report (指導簿) of LSN-115976-A is Draft.
+- Homework range date rows are 11/19 (Thu) to 11/25 (Wed); row 7 = 11/25 is the next lesson date.",,"LT-115976,MANACS-2766,Aver,Lesson Report,Homework Scope",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens Lesson LSN-115976-A, goes to the 指導簿 tab and clicks Edit.""
+2. ""HQ or CM Staff clicks Add Homework, selects Subject = Math and types the textbook in Textbook (Manually Input), leaving Start Page and Interval blank.""
+3. ""HQ or CM Staff types the Homework range rows 1–3 as 復習, 10-12, 20.""
+4. ""HQ or CM Staff clicks Save in the dialog, then clicks Save on the report.""
+5. ""HQ or CM Staff reloads the page and opens the homework tab TC14 Saved.""","1. ""The report opens in Edit mode with the Next Week Homework section.""
+2. ""The New Homework dialog shows 7 date rows from 11/19 (Thu) to 11/25 (Wed) and an empty Scope.""
+3. ""Scope shows 10 - 20.""
+4. ""The dialog closes and the report returns to View mode.""
+5. ""Scope shows 10 - 20.""","1. ""today = 2026-11-17; lesson = LSN-115976-A (2026-11-18); next lesson = 2026-11-25""
+2. ""textbook = TC14 Saved; Start Page = blank; Interval = blank""
+3. ""row1 = 復習; row2 = 10-12; row3 = 20""
+4. """"
+5. """"",,,3911,3909,"[Aver] Homework Scope – Saved value, outputs and backfill",,,
+31912,[Aver] Lesson Report – Homework Scope – Homework range typed by hand with Start Page blank – Every row saved exactly as typed,TC-25 — MANACS-2766 – CRUD + Regression – Ranges typed by hand are never changed by automatic calculation (extends PX-5596 to text ranges).,"- HQ or CM Staff is logged in to the Back Office for the Aver tenant.
+- Lesson LSN-115976-A exists on 2026-11-18 12:10–13:10 (JST) in Lesson Schedule LS-115976 with Student A assigned.
+- The next lesson of LS-115976 is on 2026-11-25 12:10–13:10 (JST).
+- The lesson report (指導簿) of LSN-115976-A is Draft.
+- Homework range date rows are 11/19 (Thu) to 11/25 (Wed); row 7 = 11/25 is the next lesson date.",,"LT-115976,MANACS-2766,Aver,Lesson Report,Homework Scope",high,critical,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens Lesson LSN-115976-A, goes to the 指導簿 tab and clicks Edit.""
+2. ""HQ or CM Staff clicks Add Homework, selects Subject = Math and types the textbook in Textbook (Manually Input), leaving Start Page and Interval blank.""
+3. ""HQ or CM Staff types the Homework range rows 1–6 as 過去問, p304-306, 適宜, 10-12, 復習, (blank).""
+4. ""HQ or CM Staff clicks Save in the dialog, then clicks Save on the report.""
+5. ""HQ or CM Staff reloads the page and opens the homework tab TC25 Typed rows.""
+6. ""HQ or CM Staff clicks Edit on the report and opens homework TC25 Typed rows with Edit.""","1. ""The report opens in Edit mode with the Next Week Homework section.""
+2. ""The New Homework dialog shows 7 date rows from 11/19 (Thu) to 11/25 (Wed) and an empty Scope.""
+3. ""Each row shows the value exactly as typed.""
+4. ""The dialog closes and the report returns to View mode.""
+5. ""Rows show 過去問, p304-306, 適宜, 10-12, 復習 and an empty row 6; none shows 0 or a generated range.""
+6. ""The dialog shows the same 6 rows as typed; Start Page and Interval are still blank.""","1. ""today = 2026-11-17; lesson = LSN-115976-A (2026-11-18); next lesson = 2026-11-25""
+2. ""textbook = TC25 Typed rows; Start Page = blank; Interval = blank""
+3. ""row1 = 過去問; row2 = p304-306; row3 = 適宜; row4 = 10-12; row5 = 復習; row6 = blank""
+4. """"
+5. """"
+6. """"",,,3911,3909,"[Aver] Homework Scope – Saved value, outputs and backfill",,,
+31913,[Aver] Lesson Report – Homework Scope – One typed row edited – Other typed rows unchanged,TC-26 — MANACS-2766 – CRUD – Editing one row must not rewrite the other rows typed by hand.,"- HQ or CM Staff is logged in to the Back Office for the Aver tenant.
+- Lesson LSN-115976-A exists on 2026-11-18 12:10–13:10 (JST) in Lesson Schedule LS-115976 with Student A assigned.
+- The next lesson of LS-115976 is on 2026-11-25 12:10–13:10 (JST).
+- The lesson report (指導簿) of LSN-115976-A is Draft.
+- Homework range date rows are 11/19 (Thu) to 11/25 (Wed); row 7 = 11/25 is the next lesson date.
+- TC-25 has been saved on LSN-115976-A.",,"LT-115976,MANACS-2766,Aver,Lesson Report,Homework Scope",high,critical,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens homework TC25 Typed rows with Edit.""
+2. ""HQ or CM Staff changes row 4 to 13-15, saves the dialog and the report, then reloads.""","1. ""Rows show 過去問, p304-306, 適宜, 10-12, 復習.""
+2. ""Row 4 shows 13-15; rows 1, 2, 3 and 5 still show 過去問, p304-306, 適宜, 復習.""","1. """"
+2. ""row4 = 13-15""",,,3911,3909,"[Aver] Homework Scope – Saved value, outputs and backfill",,,
+31914,[Aver] Lesson Report – Homework Scope – PDF for Teacher – Numeric and blank Scope shown as on the report,"TC-15 — Cross-system – Regression – Existing PDF cases (PX-5769, PX-19336) do not assert the Scope value.","- HQ or CM Staff is logged in to the Back Office for the Aver tenant.
+- Lesson LSN-115976-A exists on 2026-11-18 12:10–13:10 (JST) in Lesson Schedule LS-115976 with Student A assigned.
+- The next lesson of LS-115976 is on 2026-11-25 12:10–13:10 (JST).
+- The lesson report (指導簿) of LSN-115976-A is Draft.
+- Homework range date rows are 11/19 (Thu) to 11/25 (Wed); row 7 = 11/25 is the next lesson date.
+- TC-14 and TC-03 have been saved on LSN-115976-A.",,"LT-115976,MANACS-2766,Aver,Lesson Report,Homework Scope",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens the 指導簿 tab of LSN-115976-A.""
+2. ""HQ or CM Staff clicks Export PDF for Teacher and opens the file.""","1. ""Homework TC14 Saved shows Scope 10 - 20; homework TC03 Empty shows Scope --.""
+2. ""The PDF shows 10 - 20 for TC14 Saved and an empty value or -- for TC03 Empty. No homework shows 0 - 0.""","1. """"
+2. """"",,,3911,3909,"[Aver] Homework Scope – Saved value, outputs and backfill",,,
+31915,[Aver] Lesson Report – Homework Scope – PDF for Student – Numeric and blank Scope shown as on the report,"TC-16 — Cross-system – Regression – Existing PDF cases (PX-5770, PX-5771) do not assert the Scope value.","- HQ or CM Staff is logged in to the Back Office for the Aver tenant.
+- Lesson LSN-115976-A exists on 2026-11-18 12:10–13:10 (JST) in Lesson Schedule LS-115976 with Student A assigned.
+- The next lesson of LS-115976 is on 2026-11-25 12:10–13:10 (JST).
+- The lesson report (指導簿) of LSN-115976-A is Draft.
+- Homework range date rows are 11/19 (Thu) to 11/25 (Wed); row 7 = 11/25 is the next lesson date.
+- TC-14 and TC-03 have been saved on LSN-115976-A.",,"LT-115976,MANACS-2766,Aver,Lesson Report,Homework Scope",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens the 指導簿 tab of LSN-115976-A.""
+2. ""HQ or CM Staff clicks Export PDF for Student and opens the file.""","1. ""Homework TC14 Saved shows Scope 10 - 20; homework TC03 Empty shows Scope --.""
+2. ""The PDF shows 10 - 20 for TC14 Saved and an empty value or -- for TC03 Empty. No homework shows 0 - 0.""","1. """"
+2. """"",,,3911,3909,"[Aver] Homework Scope – Saved value, outputs and backfill",,,
+31916,[Aver] Lesson Report – Homework Scope – Next lesson report – Previous Week's Homework shows the same Scope,TC-17 — Cross-system – Regression – Next Week Homework of this report becomes Previous Week's Homework of the next lesson report.,"- HQ or CM Staff is logged in to the Back Office for the Aver tenant.
+- Lesson LSN-115976-A exists on 2026-11-18 12:10–13:10 (JST) in Lesson Schedule LS-115976 with Student A assigned.
+- The next lesson of LS-115976 is on 2026-11-25 12:10–13:10 (JST).
+- The lesson report (指導簿) of LSN-115976-A is Draft.
+- Homework range date rows are 11/19 (Thu) to 11/25 (Wed); row 7 = 11/25 is the next lesson date.
+- TC-14 and TC-03 have been saved on LSN-115976-A.",,"LT-115976,MANACS-2766,Aver,Lesson Report,Homework Scope",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens the next lesson (2026-11-25) of LS-115976, goes to the 指導簿 tab and adds the report if none exists.""
+2. ""HQ or CM Staff opens each homework tab in Previous Week's Homework.""","1. ""The Previous Week's Homework section lists TC14 Saved and TC03 Empty.""
+2. ""TC14 Saved shows Scope 10 - 20; TC03 Empty shows Scope --.""","1. ""next lesson = 2026-11-25""
+2. """"",,,3911,3909,"[Aver] Homework Scope – Saved value, outputs and backfill",,,
+31917,"[Aver] Lesson Report – Homework Scope – Homework History dialog – Saved Scope shown, no 0 - 0","TC-28 — Cross-system – Regression – Homework History summary lists Scope per homework (PX-5707, PX-6011).","- HQ or CM Staff is logged in to the Back Office for the Aver tenant.
+- Lesson LSN-115976-A exists on 2026-11-18 12:10–13:10 (JST) in Lesson Schedule LS-115976 with Student A assigned.
+- The next lesson of LS-115976 is on 2026-11-25 12:10–13:10 (JST).
+- The lesson report (指導簿) of LSN-115976-A is Draft.
+- Homework range date rows are 11/19 (Thu) to 11/25 (Wed); row 7 = 11/25 is the next lesson date.
+- TC-14 and TC-01 have been saved on LSN-115976-A.",,"LT-115976,MANACS-2766,Aver,Lesson Report,Homework Scope",medium,minor,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens homework TC14 Saved on LSN-115976-A and clicks Homework History with Duration = All.""
+2. ""HQ or CM Staff opens Homework History for homework TC01 Text only.""","1. ""The summary table lists the homework with Scope 10 - 20.""
+2. ""The Scope column for this homework is empty or --, not 0 - 0.""","1. ""textbook = TC14 Saved (manual input)""
+2. """"",,,3911,3909,"[Aver] Homework Scope – Saved value, outputs and backfill",,,
+31918,[Aver] Lesson Report – Homework Scope – Learner App report – Scope shown as in the Back Office,TC-29 — Cross-system – Regression – Learner App shows Homework Information with Scope (PX-19321).,"- HQ or CM Staff is logged in to the Back Office for the Aver tenant.
+- Lesson LSN-115976-A exists on 2026-11-18 12:10–13:10 (JST) in Lesson Schedule LS-115976 with Student A assigned.
+- The next lesson of LS-115976 is on 2026-11-25 12:10–13:10 (JST).
+- The lesson report (指導簿) of LSN-115976-A is Draft.
+- Homework range date rows are 11/19 (Thu) to 11/25 (Wed); row 7 = 11/25 is the next lesson date.
+- TC-14 and TC-01 have been saved on LSN-115976-A.",,"LT-115976,MANACS-2766,Aver,Lesson Report,Homework Scope",medium,minor,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff publishes the lesson report of LSN-115976-A.""
+2. ""Student A logs in to the Learner App and opens the report of LSN-115976-A.""","1. ""The report status is Published.""
+2. ""Homework TC14 Saved shows Scope 10 - 20; TC01 Text only shows no Scope value or --; no homework shows 0 - 0.""","1. """"
+2. """"",,,3911,3909,"[Aver] Homework Scope – Saved value, outputs and backfill",,,
+31919,[Aver] Lesson Report – Homework Scope – Backfill – Records saved as 0 - 0 or 0 - N from text rows are corrected,TC-18 — AC 02.1 – Decision Table – Before/after backfill per partition (data prepared before the fix).,"- HQ or CM Staff is logged in to the Back Office for the Aver tenant.
+- Homeworks BF-1, BF-2 and BF-3 were saved before the fix was deployed, with the rows listed in step 1.",,"LT-115976,MANACS-2766,Aver,Lesson Report,Homework Scope",high,critical,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff notes the Scope of homeworks BF-1, BF-2 and BF-3 before the backfill.""
+2. ""The developer runs the Scope backfill on the org.""
+3. ""HQ or CM Staff reloads each report.""","1. ""BF-1 shows 0 - 0; BF-2 shows 0 - 306; BF-3 shows 0 - 20.""
+2. ""The backfill finishes with a count of updated records.""
+3. ""BF-1 shows --; BF-2 shows 306 - 306; BF-3 shows 10 - 20.""","1. ""BF-1 rows = 過去問 / 適宜; BF-2 rows = p304-306 / 復習; BF-3 rows = 復習 / 10-12 / 20""
+2. """"
+3. """"",,,3911,3909,"[Aver] Homework Scope – Saved value, outputs and backfill",,,
+31920,[Aver] Lesson Report – Homework Scope – Backfill – Correct numeric Scope left unchanged,TC-19 — AC 02.1 – Regression – Records that were already right must not change.,"- HQ or CM Staff is logged in to the Back Office for the Aver tenant.
+- Homework BF-4 was saved before the fix was deployed with Start Page 1, Interval 3, Go forward 4 days and go back 2 days.",,"LT-115976,MANACS-2766,Aver,Lesson Report,Homework Scope",high,critical,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff notes the Scope and last modified date of homework BF-4 before the backfill.""
+2. ""The developer runs the Scope backfill on the org.""
+3. ""HQ or CM Staff reloads the report of BF-4.""","1. ""BF-4 shows 1 - 12.""
+2. ""The backfill finishes.""
+3. ""BF-4 still shows 1 - 12 and was not modified by the backfill.""","1. ""BF-4 rows = 1-3 / 4-6 / 7-9 / 10-12 / 1-12 / 1-12""
+2. """"
+3. """"",,,3911,3909,"[Aver] Homework Scope – Saved value, outputs and backfill",,,
+31921,[Aver] Lesson Report – Homework Scope – Backfill – Homework range rows typed by hand left unchanged,"TC-27 — MANACS-2766 / AC 02.1 – Regression – The backfill may change only Scope, never the daily rows.","- HQ or CM Staff is logged in to the Back Office for the Aver tenant.
+- Homeworks BF-1, BF-2 and BF-3 from TC-18 exist.",,"LT-115976,MANACS-2766,Aver,Lesson Report,Homework Scope",high,critical,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff notes every Homework range row of BF-1, BF-2 and BF-3 before the backfill.""
+2. ""The developer runs the Scope backfill on the org.""
+3. ""HQ or CM Staff reloads each report and opens each homework.""","1. ""Rows are as listed in TC-18 step 1.""
+2. ""The backfill finishes.""
+3. ""Every Homework range row is identical to the value noted in step 1.""","1. """"
+2. """"
+3. """"",,,3911,3909,"[Aver] Homework Scope – Saved value, outputs and backfill",,,

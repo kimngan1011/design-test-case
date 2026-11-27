@@ -1,0 +1,94 @@
+{
+  "ticket_id": "LT-98075",
+  "total_questions": 11,
+  "questions": [
+    {
+      "id": "Q-01",
+      "tag": "[CONFLICT]",
+      "ac_ref": "AC3",
+      "priority": 1,
+      "question": "Event Participant 'Mandatory cancellation fee' is Text(8) **Unique (case-insensitive)**. With Unique, only one participant in the whole org can hold '0' (or '5000'), but the PRD remark says it is used to apply e.g. a 0-yen fee regardless of policy — normally to many participants. Is Unique intended? If not, please remove it. Also Figma shows '¥2,300' (currency) — should it display as plain text?",
+      "evidence": "F-01; PRD Additional Fields; Figma 67:810"
+    },
+    {
+      "id": "Q-02",
+      "tag": "[LESSON-LEARNED RISK]",
+      "ac_ref": "AC4",
+      "priority": 2,
+      "question": "If Unique stays: in the daily participant CSV upsert / lottery move (LT-101737), a row with a duplicate fee value will fail as a whole row, so that participant's AE move or other data is not updated. Is this acceptable to Koyu operations?",
+      "evidence": "F-17; lesson-learned 2026-06-18"
+    },
+    {
+      "id": "Q-03",
+      "tag": "[CONFLICT]",
+      "ac_ref": "AC2",
+      "priority": 3,
+      "question": "Outdoor Event PRD (2-2) says the daily upsert stores up to **6 preference fields** (1st-round 1st/2nd choice, 2nd-round …). This ticket only has 3 'Lottery Winning Course' fields. Are the preference fields out of scope / handled elsewhere?",
+      "evidence": "F-02; Confluence 2474934351"
+    },
+    {
+      "id": "Q-04",
+      "tag": "[MISSING BEHAVIOR]",
+      "ac_ref": "AC1",
+      "priority": 3,
+      "question": "Cancel fields: Participant 'Canceled Date' (manual) vs core 'Cancellation Request Date' / Koyu cancel flow; Staff 'Staff Cancel Date' vs Event Staff Status; AE 'Cancelled Flag/Date/Reason' vs Event Status = Cancelled. Confirm they are fully independent (no sync either way)?",
+      "evidence": "F-04"
+    },
+    {
+      "id": "Q-05",
+      "tag": "[CONFLICT]",
+      "ac_ref": "AC2",
+      "priority": 4,
+      "question": "Staff Cancel Date and Confirmed Training Date are Date/Time in PRD but Figma shows date only. Which type was implemented / is expected?",
+      "evidence": "F-03"
+    },
+    {
+      "id": "Q-06",
+      "tag": "[MISSING BEHAVIOR]",
+      "ac_ref": "AC3",
+      "priority": 4,
+      "question": "Picklist values are not defined in the PRD for: Staff Departure Point, Staff Rental Sleeping Bag, Staff Additional Rental, Staff Ski Level, Training Candidate Dates, Grade at Participation (+ Lottery Status EN label). Please share the final value list (EN/JP) — the Information Sheet link is not accessible to QA.",
+      "evidence": "F-05"
+    },
+    {
+      "id": "Q-07",
+      "tag": "[MISSING BEHAVIOR]",
+      "ac_ref": "AC3",
+      "priority": 5,
+      "question": "Staff Weight / Shoe Size are Number(2,1) → max 99.9. A staff weight of 100 kg+ cannot be saved. Is that OK?",
+      "evidence": "F-06"
+    },
+    {
+      "id": "Q-08",
+      "tag": "[MISSING BEHAVIOR]",
+      "ac_ref": "AC2",
+      "priority": 5,
+      "question": "Where are the new **Event Master** (Direct Debit Date, Cancellation Fee Date) and **Activity Event** fields shown? No Figma for them; AE Figma does not include them. Is the standard record Details section expected?",
+      "evidence": "F-07"
+    },
+    {
+      "id": "Q-09",
+      "tag": "[UNDOCUMENTED IN AC]",
+      "ac_ref": "AC3",
+      "priority": 5,
+      "question": "Invoice No has no edit pencil in Figma (AC3: all fields editable). Should Invoice No be editable? Also, how is the 'group roster' for Group Number produced — via Download Participant CSV or a report?",
+      "evidence": "F-08, F-09"
+    },
+    {
+      "id": "Q-10",
+      "tag": "[ROLE GAP]",
+      "ac_ref": "AC2",
+      "priority": 6,
+      "question": "Which permission sets get view/edit on the new fields? Staff fields include sensitive data (allergy, emergency contact, height/weight) — should non-editor users / teachers be restricted?",
+      "evidence": "F-10"
+    },
+    {
+      "id": "Q-11",
+      "tag": "[MISSING BEHAVIOR]",
+      "ac_ref": "AC1",
+      "priority": 6,
+      "question": "Event Staff Detail page is Core (PBT-3542) but OOP fields exist only on Koyu. On other orgs, should the 'Event Participation Info' section be hidden (not empty)?",
+      "evidence": "F-16"
+    }
+  ]
+}

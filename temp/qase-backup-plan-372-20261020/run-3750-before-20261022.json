@@ -1,0 +1,2 @@
+{"captured_at":"2026-10-22T09:50+09:00","run_id":3750,"title":"Regression Event & Booking Nozomi PSGv1 + mobile booking (incl. event-ext refactor)","plan_id":372,"environment":null,"cases":[],"results":[],"stats":{"total":0},
+"planned_change":"add 35 cases via Qase UI (LT-113643)","revert":"remove the added cases from run 3750; run was empty before"}

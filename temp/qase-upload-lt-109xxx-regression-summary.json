@@ -1,0 +1,22 @@
+{
+  "project": "PX",
+  "csvPath": "epics/calendar/LT-109xxx-preprod-regression/test-cases/preprod-regression.csv",
+  "created": [
+    {
+      "id": 27313,
+      "suite_id": 2262,
+      "title": "[LT-109754] Timeslot classroom-axis DnD keeps only target classroom in Edit Lesson popup"
+    },
+    {
+      "id": 27314,
+      "suite_id": 3253,
+      "title": "[LT-109576] Learner App shows Lesson Note Available tag and Lesson Note detail"
+    },
+    {
+      "id": 27315,
+      "suite_id": 2717,
+      "title": "[LT-109520] BO Calendar Lesson popup follows new UI layout"
+    }
+  ],
+  "skippedDuplicates": []
+}

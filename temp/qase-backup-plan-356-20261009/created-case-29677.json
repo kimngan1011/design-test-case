@@ -1,0 +1,126 @@
+{
+ "id": 29677,
+ "position": 41,
+ "title": "Booking System – Booking Link – Existing account logged in – Booking link expires while activity detail is open – Expired popup and Back To Booking",
+ "description": "LT-77083 / LT-73841 — State Transition (open → expired before reserve) — A user who opens the booking link and logs in with an existing account gets the expired popup (not the link-expired page) when the link expires before they reserve. Back To Booking must return to the Activity Event list of the same Event Master (QA definition 2026-10-09; current behaviour opens the Event Master list — bug LT-112978).",
+ "preconditions": "- Event Master AUTO-BW-EM19 is open to the booking system with Booking Start Date = 2026-10-05 00:00 JST and Booking Link Expiration Date = 2026-10-12 23:59 JST\n- Activity Event AUTO-BW-AE20 under AUTO-BW-EM19 is Published, Event Capacity = 5, Start Date Time = 2026-10-26 10:00 JST\n- Student A has an existing Learner account on the org\n- Student A has no Event Participant record on AUTO-BW-AE20\n- Learner App language = English",
+ "postconditions": null,
+ "severity": 2,
+ "priority": 1,
+ "type": 8,
+ "layer": 0,
+ "is_flaky": 0,
+ "is_muted": false,
+ "behavior": 3,
+ "automation": 0,
+ "isManual": true,
+ "isToBeAutomated": false,
+ "status": 1,
+ "milestone_id": null,
+ "suite_id": 2620,
+ "links": [],
+ "custom_fields": [
+  {
+   "id": 7,
+   "value": "1"
+  }
+ ],
+ "attachments": [],
+ "steps_type": "classic",
+ "steps": [
+  {
+   "hash": "4c019ab3311dfe850f49a96e9204dc5a48d859b0",
+   "position": 1,
+   "shared_step_hash": null,
+   "shared_step_nested_hash": null,
+   "attachments": [],
+   "action": "Student A opens the Booking Link of AUTO-BW-EM19 in a new browser session",
+   "expected_result": "The Activity Event list of AUTO-BW-EM19 is shown without login and lists AUTO-BW-AE20",
+   "data": "today = 2026-10-12 (JST); expiration = 2026-10-12 23:59 JST → open",
+   "steps": []
+  },
+  {
+   "hash": "4d27259dac472b410da63e625371d665f672b328",
+   "position": 2,
+   "shared_step_hash": null,
+   "shared_step_nested_hash": null,
+   "attachments": [],
+   "action": "Student A opens AUTO-BW-AE20, taps Reserve and logs in with the existing account",
+   "expected_result": "Student A is logged in and AUTO-BW-AE20 detail is shown with an enabled Reserve button",
+   "data": "Existing student account (not a new registration)",
+   "steps": []
+  },
+  {
+   "hash": "3872686cfa8a732ad3597a37983a75bbfe177385",
+   "position": 3,
+   "shared_step_hash": null,
+   "shared_step_nested_hash": null,
+   "attachments": [],
+   "action": "HQ or CM Staff changes the Booking Link Expiration Date of AUTO-BW-EM19 to 2026-10-11 and saves, while Student A keeps the detail open",
+   "expected_result": "The Event Master saves with Booking Link Expiration Date = 2026-10-11 23:59",
+   "data": "Simulates the booking link passing midnight; 2026-10-11 23:59 < now → expired",
+   "steps": []
+  },
+  {
+   "hash": "868a572a08fee067fdf5342342cf82d303221d80",
+   "position": 4,
+   "shared_step_hash": null,
+   "shared_step_nested_hash": null,
+   "attachments": [],
+   "action": "Student A taps Reserve and confirms the reservation",
+   "expected_result": "A popup shows the title \"The Event Has Expired\", the text \"The event is no longer available to reserve. Please choose a different slot.\" and a Back To Booking button",
+   "data": "JP: イベントの予約期間切れ / このイベントは期限切れのため予約できません。他のイベントを選択してください。/ 予約ページに戻る",
+   "steps": []
+  },
+  {
+   "hash": "2cfe0c3a2a32382ec441160ff25b879d895fd0e5",
+   "position": 5,
+   "shared_step_hash": null,
+   "shared_step_nested_hash": null,
+   "attachments": [],
+   "action": "Student A taps Back To Booking",
+   "expected_result": "The popup closes and the app returns to the Activity Event list of AUTO-BW-EM19",
+   "data": "Known bug LT-112978: app currently opens the Event Master list",
+   "steps": []
+  },
+  {
+   "hash": "a667b813f158543920b0915b9c86907662e1b3d1",
+   "position": 6,
+   "shared_step_hash": null,
+   "shared_step_nested_hash": null,
+   "attachments": [],
+   "action": "HQ or CM Staff opens the participant list of AUTO-BW-AE20 in Salesforce",
+   "expected_result": "Student A is not in the participant list",
+   "data": "Participant count for Student A on AUTO-BW-AE20 = 0",
+   "steps": []
+  }
+ ],
+ "params": [],
+ "parameters": [],
+ "member_id": 4,
+ "author_id": 292987,
+ "author_uuid": "562431e4-e4bb-4e18-97fd-5b8e93ccb973",
+ "tags": [
+  {
+   "title": "booking-system",
+   "internal_id": 170
+  },
+  {
+   "title": "Regression",
+   "internal_id": 59
+  },
+  {
+   "title": "LT-77083",
+   "internal_id": 243
+  },
+  {
+   "title": "LT-112978",
+   "internal_id": 1688
+  }
+ ],
+ "deleted": null,
+ "created": "2026-10-09T12:18:43.000000Z",
+ "updated": "2026-10-09T12:18:43.000000Z",
+ "created_at": "2026-10-09T12:18:43+00:00",
+ "updated_at": "2026-10-09T12:18:43+00:00"
+}

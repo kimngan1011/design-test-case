@@ -1,0 +1,508 @@
+{
+  "ticket_id": "LT-98075",
+  "ticket_url": "https://manabie.atlassian.net/browse/LT-98075",
+  "feature_name": "Koyu2 OOP Additional Fields for Event Master / Activity Event / Event Participant / Event Staff",
+  "module": "event",
+  "keywords": [
+    "Event Staff",
+    "Event Participant",
+    "Event Master",
+    "Activity Event",
+    "Event Staff Detail",
+    "Event Participant Detail",
+    "additional fields",
+    "OOP",
+    "Koyu",
+    "CSV import",
+    "Data Importer",
+    "Staff Role",
+    "Group Number",
+    "Lottery Winning Course",
+    "Staffing Capacity",
+    "Mandatory cancellation fee"
+  ],
+  "roles": [
+    "Event PIC (Koyu event team staff)",
+    "Admin"
+  ],
+  "user_stories": [
+    {
+      "id": "US-01",
+      "title": "As Event PIC, I want to manage additional information of each event participant/staff efficiently",
+      "acceptance_criteria": [
+        "AC1: I can use existing (Core) Event Management features without an issue",
+        "AC2: I can view necessary fields/information in each detail page",
+        "AC3: I can edit information in each detail page",
+        "AC4: I can import or update necessary fields/information by CSV import"
+      ]
+    }
+  ],
+  "sources": {
+    "jira": [
+      "LT-98075",
+      "PBT-1837",
+      "PBT-3542",
+      "PBT-3047 (ref)",
+      "PBT-1838 (ref)",
+      "PBT-3047 (read: Participant Detail, Note4 Cancellation Request Date, Form tab)",
+      "PBT-1838 (read: CSV import scope, upsert, Salesforce ID)",
+      "PBT-2498 (parent initiative Koyu ERP Core Phase 2)"
+    ],
+    "confluence": [
+      "2687959044 Koyu2 | OOP | Additional Fields (v8)",
+      "2474934351 Koyu (ph2) Outdoor Event (v2)",
+      "1708130318 No.525_Event Participant Lottery (v3)"
+    ],
+    "figma": [
+      "MGTsX8TzwApFMOOvpxKkXf node 67:1073 Event Staff Detail",
+      "67:810 Event Participant Detail (EN+JP)",
+      "67:380 Activity Event Detail"
+    ],
+    "google_sheet": [
+      "Information Sheet 1aa5ADhc9C... - NOT readable (Drive: not found / no access)"
+    ]
+  },
+  "field_inventory": {
+    "event_master": [
+      {
+        "en": "Direct Debit Date",
+        "jp": "引き落とし日",
+        "type": "Date",
+        "remark": ""
+      },
+      {
+        "en": "Cancellation Fee Date",
+        "jp": "キャンセル料開始日",
+        "type": "Date",
+        "remark": ""
+      }
+    ],
+    "event_staff": [
+      {
+        "en": "Staff Role",
+        "jp": "役割",
+        "type": "Picklist",
+        "remark": "Innkeeper/Rescue/Float (宿長/救護/浮き)"
+      },
+      {
+        "en": "Staff Group No",
+        "jp": "班番号",
+        "type": "Text(3)",
+        "remark": ""
+      },
+      {
+        "en": "Staff Group Gender",
+        "jp": "男女班",
+        "type": "Picklist",
+        "remark": "Men/Women (男子班/女子班)"
+      },
+      {
+        "en": "Staff Cancel Date",
+        "jp": "キャンセル日",
+        "type": "Date/Time",
+        "remark": "TBC Date vs Date/Time; Figma shows date only"
+      },
+      {
+        "en": "Staff Departure Point",
+        "jp": "出発地",
+        "type": "Picklist",
+        "remark": "values not specified"
+      },
+      {
+        "en": "Staff Rental Accessories",
+        "jp": "小物レンタル",
+        "type": "Checkbox",
+        "remark": ""
+      },
+      {
+        "en": "Staff Rental Clothing",
+        "jp": "ウェアレンタル",
+        "type": "Checkbox",
+        "remark": ""
+      },
+      {
+        "en": "Staff Rental Ski",
+        "jp": "スキーレンタル",
+        "type": "Checkbox",
+        "remark": ""
+      },
+      {
+        "en": "Staff Rental Ski Pass",
+        "jp": "リフト券",
+        "type": "Checkbox",
+        "remark": ""
+      },
+      {
+        "en": "Staff Rental Sleeping Bag",
+        "jp": "寝袋レンタル",
+        "type": "Picklist",
+        "remark": "values not specified"
+      },
+      {
+        "en": "Staff Additional Rental",
+        "jp": "レンタル（追加）",
+        "type": "Picklist(Multi-Select)",
+        "remark": "values not specified"
+      },
+      {
+        "en": "Staff Ski Level",
+        "jp": "スキーレベル",
+        "type": "Picklist",
+        "remark": "values not specified"
+      },
+      {
+        "en": "Has Food Allergy",
+        "jp": "食物ｱﾚﾙｷﾞｰの有無",
+        "type": "Checkbox",
+        "remark": ""
+      },
+      {
+        "en": "Food Allergy",
+        "jp": "食物ｱﾚﾙｷﾞｰ",
+        "type": "Text",
+        "remark": ""
+      },
+      {
+        "en": "Has Animal Allergy",
+        "jp": "動物ｱﾚﾙｷﾞｰの有無",
+        "type": "Checkbox",
+        "remark": ""
+      },
+      {
+        "en": "Animal Allergy",
+        "jp": "動物ｱﾚﾙｷﾞｰ",
+        "type": "Text",
+        "remark": ""
+      },
+      {
+        "en": "Emergency Contact Name",
+        "jp": "緊急連絡先氏名",
+        "type": "Text(20)",
+        "remark": ""
+      },
+      {
+        "en": "Emergency Contact Phone Number",
+        "jp": "緊急連絡先電話番号",
+        "type": "Phone",
+        "remark": ""
+      },
+      {
+        "en": "Travel Time to Minami-Urawa",
+        "jp": "南浦和までの所要時間",
+        "type": "Number(3)",
+        "remark": "minutes from home/Main Location"
+      },
+      {
+        "en": "Travel Time to Yokohama",
+        "jp": "横浜までの所要時間",
+        "type": "Number(3)",
+        "remark": "minutes from home/Main Location"
+      },
+      {
+        "en": "Travel Time to Ueno",
+        "jp": "上野までの所要時間",
+        "type": "Number(3)",
+        "remark": "minutes from home/Main Location"
+      },
+      {
+        "en": "Travel Time to Tokyo",
+        "jp": "東京までの所要時間",
+        "type": "Number(3)",
+        "remark": "minutes from home/Main Location"
+      },
+      {
+        "en": "Travel Time to Haneda",
+        "jp": "羽田までの所要時間",
+        "type": "Number(3)",
+        "remark": "minutes from home/Main Location"
+      },
+      {
+        "en": "Travel Time to Nagoya",
+        "jp": "名古屋までの所要時間",
+        "type": "Number(3)",
+        "remark": "minutes from home/Main Location"
+      },
+      {
+        "en": "Travel Time to Shin-Osaka",
+        "jp": "新大阪までの所要時間",
+        "type": "Number(3)",
+        "remark": "minutes from home/Main Location"
+      },
+      {
+        "en": "Travel Cost to Minami-Urawa",
+        "jp": "南浦和までの交通費",
+        "type": "Number(3)",
+        "remark": "PRD: Minami-Urawa Number(3) + JP label duplicated as 所要時間; Figma sample 4000"
+      },
+      {
+        "en": "Travel Cost to Yokohama",
+        "jp": "横浜までの交通費",
+        "type": "Number(4)",
+        "remark": ""
+      },
+      {
+        "en": "Travel Cost to Ueno",
+        "jp": "上野までの交通費",
+        "type": "Number(4)",
+        "remark": ""
+      },
+      {
+        "en": "Travel Cost to Tokyo",
+        "jp": "東京までの交通費",
+        "type": "Number(4)",
+        "remark": ""
+      },
+      {
+        "en": "Travel Cost to Haneda",
+        "jp": "羽田までの交通費",
+        "type": "Number(4)",
+        "remark": ""
+      },
+      {
+        "en": "Travel Cost to Nagoya",
+        "jp": "名古屋までの交通費",
+        "type": "Number(4)",
+        "remark": ""
+      },
+      {
+        "en": "Travel Cost to Shin-Osaka",
+        "jp": "新大阪までの交通費",
+        "type": "Number(4)",
+        "remark": ""
+      },
+      {
+        "en": "Available Participation Dates",
+        "jp": "参加可能日程",
+        "type": "Text(200)",
+        "remark": ""
+      },
+      {
+        "en": "Available Participation Count",
+        "jp": "参加可能回数",
+        "type": "Number(1)",
+        "remark": ""
+      },
+      {
+        "en": "Training Candidate Dates",
+        "jp": "研修候補日",
+        "type": "Picklist(Multi-Select)",
+        "remark": "values not specified"
+      },
+      {
+        "en": "Confirmed Training Date",
+        "jp": "研修確定日",
+        "type": "Date/Time",
+        "remark": "Figma shows date only"
+      },
+      {
+        "en": "Staff Height",
+        "jp": "身長",
+        "type": "Number(3)",
+        "remark": ""
+      },
+      {
+        "en": "Staff Weight",
+        "jp": "体重",
+        "type": "Number(2,1)",
+        "remark": ""
+      },
+      {
+        "en": "Staff Shoe Size",
+        "jp": "足のサイズ",
+        "type": "Number(2,1)",
+        "remark": ""
+      },
+      {
+        "en": "Category",
+        "jp": "区分",
+        "type": "Text(3)",
+        "remark": "F = first time"
+      }
+    ],
+    "event_participant": [
+      {
+        "en": "1st Lottery Winning Course",
+        "jp": "一次募集当選コース",
+        "type": "Text(3)",
+        "remark": "TBC"
+      },
+      {
+        "en": "2nd Lottery Winning Course",
+        "jp": "二次募集当選コース",
+        "type": "Text(3)",
+        "remark": "TBC"
+      },
+      {
+        "en": "3rd Lottery Winning Course",
+        "jp": "三次募集当選コース",
+        "type": "Text(3)",
+        "remark": "TBC"
+      },
+      {
+        "en": "Group Number",
+        "jp": "班番号",
+        "type": "Number(2,0)",
+        "remark": "group roster output (no screen)"
+      },
+      {
+        "en": "Student Departure Point",
+        "jp": "出発地",
+        "type": "Text(40)",
+        "remark": ""
+      },
+      {
+        "en": "Grade at Participation",
+        "jp": "参加時学年",
+        "type": "Picklist",
+        "remark": "values not specified"
+      },
+      {
+        "en": "Other Emails",
+        "jp": "その他のメール",
+        "type": "Text(400)",
+        "remark": "TBC: used by communication?"
+      },
+      {
+        "en": "Invoice No",
+        "jp": "請求書番号",
+        "type": "Lookup(Invoice)",
+        "remark": "TBC necessity"
+      },
+      {
+        "en": "Individual",
+        "jp": "個別",
+        "type": "Picklist",
+        "remark": "Individual/Individual Cases (個別/個別案件)"
+      },
+      {
+        "en": "Mandatory cancellation fee",
+        "jp": "強制適用キャンセル料",
+        "type": "Text(8) Unique case-insensitive",
+        "remark": "TBC; text to distinguish 0 yen"
+      },
+      {
+        "en": "Canceled Date",
+        "jp": "キャンセル日",
+        "type": "Date",
+        "remark": "manual input"
+      }
+    ],
+    "activity_event": [
+      {
+        "en": "Course Code",
+        "jp": "コース記号",
+        "type": "Text(3)",
+        "remark": ""
+      },
+      {
+        "en": "Lottery Status",
+        "jp": "抽選予定",
+        "type": "Picklist",
+        "remark": "抽選予定/－"
+      },
+      {
+        "en": "Departure Point",
+        "jp": "出発地",
+        "type": "Text(40)",
+        "remark": ""
+      },
+      {
+        "en": "Staffing Capacity",
+        "jp": "スタッフ定員",
+        "type": "Number(18,0)",
+        "remark": "no validation; staffing may exceed capacity"
+      },
+      {
+        "en": "Inn Name",
+        "jp": "宿名",
+        "type": "Text(40)",
+        "remark": ""
+      },
+      {
+        "en": "Cancelled Flag",
+        "jp": "中止フラグ",
+        "type": "Checkbox",
+        "remark": "TBC"
+      },
+      {
+        "en": "Cancelled Date",
+        "jp": "中止日",
+        "type": "Date/Time",
+        "remark": "TBC"
+      },
+      {
+        "en": "Cancelled Reason",
+        "jp": "中止理由",
+        "type": "Text(80)",
+        "remark": "TBC"
+      }
+    ]
+  },
+  "figma_discrepancies": [
+    {
+      "tag": "[SPEC-FIGMA MISMATCH]",
+      "figma_node": "67:1073",
+      "description": "Travel Cost to Minami-Urawa: PRD Number(3) (max 999) but Figma sample 4000; other Travel Cost fields are Number(4). PRD JP label also duplicates 南浦和までの所要時間 (time) instead of 交通費 (cost). RESOLVED: follow PRD Number(3)."
+    },
+    {
+      "tag": "[SPEC-FIGMA MISMATCH]",
+      "figma_node": "67:1073",
+      "description": "Staff Cancel Date: PRD Date/Time (TBC) but Figma shows date only (2026/03/16)."
+    },
+    {
+      "tag": "[SPEC-FIGMA MISMATCH]",
+      "figma_node": "67:1073",
+      "description": "Confirmed Training Date: PRD Date/Time but Figma shows date only (2026/02/13)."
+    },
+    {
+      "tag": "[UNDOCUMENTED IN AC]",
+      "figma_node": "67:1073",
+      "description": "Staff detail page header highlights (Staff Name, Working Time, Activity Event, Master Event), 'View on Backoffice' button, 'Form Info' section and Activity/Chatter panel are not in PRD AC."
+    },
+    {
+      "tag": "[UNDOCUMENTED IN AC]",
+      "figma_node": "67:1073",
+      "description": "All 40 staff OOP fields grouped in one section 'Event Participation Info' - section name/order not in PRD."
+    },
+    {
+      "tag": "[SPEC-FIGMA MISMATCH]",
+      "figma_node": "67:810",
+      "description": "Mandatory Cancellation Fee shown as currency '¥2,300' but PRD = Text(8) Unique (text to distinguish 0)."
+    },
+    {
+      "tag": "[UNDOCUMENTED IN AC]",
+      "figma_node": "67:810",
+      "description": "Participant OOP fields in section 'Event Participation Info' between Order Info and Form Submission; Invoice No shown as link without edit pencil (read-only?) while AC3 says all fields editable."
+    },
+    {
+      "tag": "[UNDOCUMENTED IN AC]",
+      "figma_node": "67:380",
+      "description": "Event Staff Detail is opened via 'Staff Detail' (record number) column in Event Staffs related list on Activity Event."
+    }
+  ],
+  "qase_coverage": [],
+  "dev_evidence": "No LT-98075 commit or OOP field metadata found in erp-salesforce (origin/develop). Fields likely deployed directly to Koyu org.",
+  "related_epics": [
+    "epics/OOP/koyu/LT-101735-event-participant-detail-page",
+    "epics/OOP/koyu/LT-101737-event-participant-staff-csv-import"
+  ],
+  "jira_status": "Ready for QA",
+  "fix_version": "v2026.11.30",
+  "internal_uat_date": "2026-10-19",
+  "production_release_date": "2026-11-30",
+  "assignee": "Long Le",
+  "qa": "Linh",
+  "test_org": "Koyu (user-confirmed 2026-11-13)",
+  "user_decisions": [
+    "Test on Koyu org",
+    "Travel Cost to Minami-Urawa: follow PRD = Number(3) (max 999); Figma sample 4000 ignored",
+    "Constraint-vs-business conflicts (e.g. Mandatory cancellation fee Unique) → add test cases covering them, not only questions"
+  ],
+  "prd_context": [
+    "Outdoor Event flow: daily CSV upsert of participants to Master Event during application period; up to 3 lottery rounds with Win/Loss AE per round; 2nd/3rd winners moved from Loss AE to 1st Win AE by CSV (update Activity_Event__c on same participant record)",
+    "Outdoor PRD 2-2: application stores up to 6 preference fields (round x choice) on participant — Additional Fields PRD has only 3 'Lottery Winning Course' fields",
+    "Outdoor PRD 4-4: departure point, inn, rentals, group assignment previously written in AE description — now structured fields",
+    "Students from any location can apply (no location restriction); same student cannot be in same AE twice in one Master Event",
+    "PBT-3047 Note4: participant detail shows core 'Cancellation Request Date' — new OOP 'Canceled Date' is a second cancel date"
+  ]
+}

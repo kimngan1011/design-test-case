@@ -1,0 +1,118 @@
+{
+  "project": "PX",
+  "parentSuiteId": 2717,
+  "parentSuiteUrl": "https://app.qase.io/project/PX?suite=2717",
+  "suite": {
+    "id": 3528,
+    "url": "https://app.qase.io/project/PX?suite=3528",
+    "created": true
+  },
+  "csvPath": "epics/calendar/LT-102367-event-bulk-collect-attendance-improvement/test-cases/event-bulk-collect-attendance.csv",
+  "totalCases": 16,
+  "created": [
+    {
+      "id": 28127,
+      "title": "[LT-102367] Event detail - Collect Attendance action - Opens participant bulk attendance dialog",
+      "suite_id": 3528
+    },
+    {
+      "id": 28128,
+      "title": "[LT-102367] Event attendance - Single participant Attend - Save updates status and clears note",
+      "suite_id": 3528
+    },
+    {
+      "id": 28129,
+      "title": "[LT-102367] Event attendance - Single participant Absent with remark - Save updates status and note",
+      "suite_id": 3528
+    },
+    {
+      "id": 28130,
+      "title": "[LT-102367] Event attendance - Cancel Absent remark dialog - Row remains unchanged",
+      "suite_id": 3528
+    },
+    {
+      "id": 28131,
+      "title": "[LT-102367] Event attendance - Edit remark icon - Disabled until status exists",
+      "suite_id": 3528
+    },
+    {
+      "id": 28132,
+      "title": "[LT-102367] Event attendance - Edit existing Absent remark - Saved note replaces previous note",
+      "suite_id": 3528
+    },
+    {
+      "id": 28133,
+      "title": "[LT-102367] Event attendance - Mark all as Attend - Only empty rows are filled",
+      "suite_id": 3528
+    },
+    {
+      "id": 28134,
+      "title": "[LT-102367] Event attendance - Mark all as Absent - Only empty rows are filled without forcing remarks",
+      "suite_id": 3528
+    },
+    {
+      "id": 28135,
+      "title": "[LT-102367] Event attendance - Save with no selected participant status - Validation error shown",
+      "suite_id": 3528
+    },
+    {
+      "id": 28136,
+      "title": "[LT-102367] Event attendance - API failure - Dialog remains open and generic error appears",
+      "suite_id": 3528
+    },
+    {
+      "id": 28137,
+      "title": "[LT-102367] Event Participant API - Empty payload - Backend rejects request",
+      "suite_id": 3528
+    },
+    {
+      "id": 28138,
+      "title": "[LT-102367] BO Calendar - Mark Attendance bulk action - Feature flag and location gating",
+      "suite_id": 3528
+    },
+    {
+      "id": 28139,
+      "title": "[LT-102367] Lesson collect attendance - Attendance response pre-fills status",
+      "suite_id": 3528
+    },
+    {
+      "id": 28140,
+      "title": "[LT-102367] Lesson collect attendance - Missing status in any row blocks save",
+      "suite_id": 3528
+    },
+    {
+      "id": 28141,
+      "title": "[LT-102367] Lesson collect attendance payload - Status-dependent fields are sent correctly",
+      "suite_id": 3528
+    },
+    {
+      "id": 28142,
+      "title": "[LT-102367] Student Session API - Bulk update marks and unflags reallocation",
+      "suite_id": 3528
+    }
+  ],
+  "skippedDuplicates": [],
+  "caseIds": [
+    28127,
+    28128,
+    28129,
+    28130,
+    28131,
+    28132,
+    28133,
+    28134,
+    28135,
+    28136,
+    28137,
+    28138,
+    28139,
+    28140,
+    28141,
+    28142
+  ],
+  "run": {
+    "id": 3536,
+    "url": "https://app.qase.io/run/PX/dashboard/3536",
+    "caseCount": 16
+  }
+}

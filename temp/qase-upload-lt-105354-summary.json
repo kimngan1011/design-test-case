@@ -1,0 +1,205 @@
+{
+  "project": "PX",
+  "parentSuiteId": 251,
+  "parentSuiteUrl": "https://app.qase.io/project/PX?suite=251",
+  "csvPath": "epics/OOP/aver/LT-105354-aver-lesson-report-improvements/test-cases/aver-lesson-report-improvements.csv",
+  "createdSuites": [
+    {
+      "id": 3439,
+      "title": "[Aver] Lesson Report Improvements - PDF Rendering and Layout",
+      "parent_id": 251
+    },
+    {
+      "id": 3440,
+      "title": "[Aver] Lesson Report Improvements - BO Copy Forward",
+      "parent_id": 251
+    },
+    {
+      "id": 3441,
+      "title": "[Aver] Lesson Report Improvements - Edit Restrictions and Date Format",
+      "parent_id": 251
+    },
+    {
+      "id": 3442,
+      "title": "[Aver] Lesson Report Improvements - Student App PDF Monthly Count",
+      "parent_id": 251
+    },
+    {
+      "id": 3443,
+      "title": "[Aver] Lesson Report Improvements - Lesson List Next Lesson",
+      "parent_id": 251
+    },
+    {
+      "id": 3444,
+      "title": "[Aver] Lesson Report Improvements - Same Schedule Regression",
+      "parent_id": 251
+    }
+  ],
+  "reusedSuites": [],
+  "created": [
+    {
+      "id": 27366,
+      "suite_id": 3439,
+      "suite": "[Aver] Lesson Report Improvements - PDF Rendering and Layout",
+      "title": "[Aver] Lesson Report PDF - Long textbook name - Japanese text wraps without duplicated characters"
+    },
+    {
+      "id": 27367,
+      "suite_id": 3439,
+      "suite": "[Aver] Lesson Report Improvements - PDF Rendering and Layout",
+      "title": "[Aver] Lesson Report PDF - Multiple long textbook rows - All rows remain readable"
+    },
+    {
+      "id": 27368,
+      "suite_id": 3439,
+      "suite": "[Aver] Lesson Report Improvements - PDF Rendering and Layout",
+      "title": "[Aver] Lesson Report PDF - Next Week Homework - Remark displayed under textbook name"
+    },
+    {
+      "id": 27369,
+      "suite_id": 3439,
+      "suite": "[Aver] Lesson Report Improvements - PDF Rendering and Layout",
+      "title": "[Aver] Lesson Report PDF - Long textbook and long remark - Same homework item remains aligned"
+    },
+    {
+      "id": 27370,
+      "suite_id": 3440,
+      "suite": "[Aver] Lesson Report Improvements - BO Copy Forward",
+      "title": "[Aver] Breakthrough Test - Next Time - Next lesson Today's Result prefilled"
+    },
+    {
+      "id": 27371,
+      "suite_id": 3440,
+      "suite": "[Aver] Lesson Report Improvements - BO Copy Forward",
+      "title": "[Aver] Breakthrough Test - Same student different schedule - Today's Result ignores unrelated lesson"
+    },
+    {
+      "id": 27372,
+      "suite_id": 3440,
+      "suite": "[Aver] Lesson Report Improvements - BO Copy Forward",
+      "title": "[Aver] Breakthrough Test - Existing Today's Result - Value is not overwritten silently"
+    },
+    {
+      "id": 27373,
+      "suite_id": 3440,
+      "suite": "[Aver] Lesson Report Improvements - BO Copy Forward",
+      "title": "[Aver] Next Week Homework - Same textbook added to next lesson - Remarks copied"
+    },
+    {
+      "id": 27374,
+      "suite_id": 3440,
+      "suite": "[Aver] Lesson Report Improvements - BO Copy Forward",
+      "title": "[Aver] Next Week Homework - Edited remark - Following lesson receives latest value"
+    },
+    {
+      "id": 27375,
+      "suite_id": 3440,
+      "suite": "[Aver] Lesson Report Improvements - BO Copy Forward",
+      "title": "[Aver] Next Week Homework - Different textbook - Remarks not copied"
+    },
+    {
+      "id": 27376,
+      "suite_id": 3440,
+      "suite": "[Aver] Lesson Report Improvements - BO Copy Forward",
+      "title": "[Aver] Instructor's Comment 3 - Previous lesson value - Next lesson prefilled and editable"
+    },
+    {
+      "id": 27377,
+      "suite_id": 3440,
+      "suite": "[Aver] Lesson Report Improvements - BO Copy Forward",
+      "title": "[Aver] Instructor's Comment 3 - Edited value - Following lesson uses latest same-schedule comment"
+    },
+    {
+      "id": 27378,
+      "suite_id": 3441,
+      "suite": "[Aver] Lesson Report Improvements - Edit Restrictions and Date Format",
+      "title": "[Aver] Edit Lesson Report - Previous Week Homework - Add and edit controls hidden"
+    },
+    {
+      "id": 27379,
+      "suite_id": 3441,
+      "suite": "[Aver] Lesson Report Improvements - Edit Restrictions and Date Format",
+      "title": "[Aver] Edit Lesson Report - Previous Week Homework field - Direct edit is blocked"
+    },
+    {
+      "id": 27380,
+      "suite_id": 3441,
+      "suite": "[Aver] Lesson Report Improvements - Edit Restrictions and Date Format",
+      "title": "[Aver] Add Homework Dialog - Normal date range - Year hidden in Japanese format"
+    },
+    {
+      "id": 27381,
+      "suite_id": 3441,
+      "suite": "[Aver] Lesson Report Improvements - Edit Restrictions and Date Format",
+      "title": "[Aver] Add Homework Dialog - Cross-year date range - Year still hidden"
+    },
+    {
+      "id": 27382,
+      "suite_id": 3442,
+      "suite": "[Aver] Lesson Report Improvements - Student App PDF Monthly Count",
+      "title": "[Aver] Student App PDF - Second lesson in month - Title shows monthly count"
+    },
+    {
+      "id": 27383,
+      "suite_id": 3442,
+      "suite": "[Aver] Lesson Report Improvements - Student App PDF Monthly Count",
+      "title": "[Aver] Student App PDF - First lesson of next month - Monthly count resets"
+    },
+    {
+      "id": 27384,
+      "suite_id": 3442,
+      "suite": "[Aver] Lesson Report Improvements - Student App PDF Monthly Count",
+      "title": "[Aver] Student App PDF - Same date multiple students - Monthly count calculated per student"
+    },
+    {
+      "id": 27385,
+      "suite_id": 3443,
+      "suite": "[Aver] Lesson Report Improvements - Lesson List Next Lesson",
+      "title": "[Aver] Lesson List - Next Lesson column - Column visible and populated"
+    },
+    {
+      "id": 27386,
+      "suite_id": 3443,
+      "suite": "[Aver] Lesson Report Improvements - Lesson List Next Lesson",
+      "title": "[Aver] Customizable Columns - Next Lesson - Column can be selected"
+    },
+    {
+      "id": 27387,
+      "suite_id": 3443,
+      "suite": "[Aver] Lesson Report Improvements - Lesson List Next Lesson",
+      "title": "[Aver] Lesson List - Next Lesson hyperlink - Clicking opens next lesson"
+    },
+    {
+      "id": 27388,
+      "suite_id": 3443,
+      "suite": "[Aver] Lesson Report Improvements - Lesson List Next Lesson",
+      "title": "[Aver] Lesson List - Last lesson in schedule - Next Lesson has no clickable value"
+    },
+    {
+      "id": 27389,
+      "suite_id": 3443,
+      "suite": "[Aver] Lesson Report Improvements - Lesson List Next Lesson",
+      "title": "[Aver] Lesson List - Same student different schedule - Next Lesson uses same Lesson Schedule"
+    },
+    {
+      "id": 27390,
+      "suite_id": 3444,
+      "suite": "[Aver] Lesson Report Improvements - Same Schedule Regression",
+      "title": "[Aver] Previous and Next logic - Homework source - Same Lesson Schedule selected"
+    },
+    {
+      "id": 27391,
+      "suite_id": 3444,
+      "suite": "[Aver] Lesson Report Improvements - Same Schedule Regression",
+      "title": "[Aver] Previous and Next logic - Lesson Report navigation - Same Lesson Schedule selected"
+    },
+    {
+      "id": 27392,
+      "suite_id": 3444,
+      "suite": "[Aver] Lesson Report Improvements - Same Schedule Regression",
+      "title": "[Aver] Published Lesson Report - Copy-forward source exists - Published edit validation unchanged"
+    }
+  ],
+  "skippedDuplicates": [],
+  "failed": []
+}

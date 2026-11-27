@@ -1,0 +1,33 @@
+{
+  "domain": "scheduling",
+  "keywords_used": ["Point Consumption", "Lesson Allocation", "Priority", "General", "Course Category", "Lesson Calendar", "assign student", "recurring", "refund", "Trial", "Reallocation"],
+  "source_files": [
+    "knowledge/domain-knowledge/scheduling/partner-rules/nichibei-lesson-allocation.md",
+    "knowledge/domain-knowledge/scheduling/calendar/calendar-sf.md"
+  ],
+  "entities": [
+    {"name": "Lesson Allocation (Nichibei)", "key_fields": ["Require Allocation", "Consumed Points", "Remaining Points", "Total Remainings", "Priority__c", "Start/End Date"], "field_behaviors": ["Consumed/Remaining auto-calculated", "Priority manual toggle"], "status_transitions": [], "crud_rules": ["RA=True LA authorises assignment (holds sessions, no points)", "RA=False LA is a point pool (no sessions)"], "platform": "SF"},
+    {"name": "Course Category", "key_fields": ["Point_Consumption_Value__c"], "field_behaviors": ["integer"], "status_transitions": [], "crud_rules": ["standard CRUD/import"], "platform": "SF"},
+    {"name": "Course Master", "key_fields": ["Course Category", "General_Flag__c"], "field_behaviors": ["General flag default FALSE"], "status_transitions": [], "crud_rules": [], "platform": "SF"},
+    {"name": "Student Session", "key_fields": ["Lesson", "LA (RA=True)"], "field_behaviors": [], "status_transitions": [], "crud_rules": ["created on assign; removal refunds points to original LA"], "platform": "SF/BO"},
+    {"name": "Lesson", "key_fields": ["Status", "Lesson_Schedule__c", "Start_Date_Time__c", "Course"], "field_behaviors": [], "status_transitions": ["Completed/Cancelled excluded from assignment scope"], "crud_rules": [], "platform": "SF"}
+  ],
+  "data_relationships": [
+    "Course Category → Course Master → Lesson (cost) ; Course Master → LA (point type)",
+    "LA (RA=True) → Student Session → Lesson ; LA (RA=False) → point consumption record per lesson",
+    "Student Total Remaining = sum of active LAs' Remaining Points",
+    "Point Consumption Report reads per-lesson consumed points (suite 1090)",
+    "Contact > Point Management related list shows LA points"
+  ],
+  "platform_specific_behaviors": [
+    "Point consumption triggered from SF Lesson detail > Add student and SF Calendar > Assign; BO lesson detail assign is out of scope for this epic"
+  ],
+  "non_obvious_edge_cases": [
+    "Domain file states 'If points run out mid-chain, may show error' and 'Insufficient remaining points depends on config' — older than PRD BR-08 skip-and-continue",
+    "Domain file models one Point LA per lesson (Step 3 picks a single LA) — PRD Ac 01.5 says several LAs can fund one lesson",
+    "Trial LA: no point calculation (out of scope here)",
+    "Reallocation: session-move only, no point recalculation",
+    "Lesson Calendar student list shows one row per LA, filtered by Student Course Status default Active + Not Started"
+  ],
+  "permission_matrix": {"source": "knowledge/domain-knowledge/scheduling/scheduling-feature-permission-matrix.csv", "role_columns": ["HQ", "CM"], "relevant_features": ["Assign student to lesson (Calendar SF)", "Assign teacher to lesson"]}
+}

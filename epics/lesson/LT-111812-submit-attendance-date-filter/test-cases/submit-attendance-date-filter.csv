@@ -1,0 +1,31 @@
+v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+,"Submit Attendance - Date Filter - Selected Lessons - End Date 2026-09-28 - Refreshes To Four Filtered Lessons","LT-111812 - State Transition - Applying an end-date filter replaces the previously selected lessons with the lessons that match the filtered result.","- HQ or CM Staff is logged in to Back Office.
+- The Submit Attendance screen has 16 lessons selected before filtering.
+- Exactly four eligible lessons have a lesson date on or before 2026-09-28.
+- The other 12 selected lessons have a lesson date after 2026-09-28.",,,,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens the Submit Attendance screen.""
+2. ""HQ or CM Staff sets the End Date filter to 2026-09-28.""
+3. ""HQ or CM Staff clicks Next.""","1. ""The screen shows 16 selected lessons before the date filter is changed.""
+2. ""The lesson list refreshes to the four lessons dated on or before 2026-09-28.""
+3. ""The selected-lesson summary shows exactly four lessons and does not retain any of the 12 lessons excluded by the filter.""","1. ""initial_selected_lessons = 16; business_timezone = Asia/Tokyo (UTC+9)""
+2. ""end_date = 2026-09-28; matching_lessons = 4; non_matching_lessons = 12""
+3. ""expected_selected_lessons = 4""",,,,"Submit Attendance - Date Filter Selection Refresh",,,
+,"Submit Attendance - Date Filter - Selected Lessons - JST Date Boundary - Retains Only Lessons On The Selected Local Date","LT-111812 - Boundary Value Analysis - A lesson at the JST start-of-day boundary is included for its JST lesson date even though its UTC date is the previous day.","- HQ or CM Staff is logged in to Back Office.
+- The Submit Attendance screen has two eligible lessons selected before filtering.
+- Lesson A has lesson date and time 2026-09-28 00:30 JST.
+- Lesson B has lesson date and time 2026-09-29 00:00 JST.",,,,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens the Submit Attendance screen.""
+2. ""HQ or CM Staff sets the End Date filter to 2026-09-28.""
+3. ""HQ or CM Staff clicks Next.""","1. ""The screen shows the two selected lessons before the date filter is changed.""
+2. ""The lesson list refreshes to include Lesson A and exclude Lesson B according to their JST lesson dates.""
+3. ""The selected-lesson summary contains Lesson A only.""","1. ""business_timezone = Asia/Tokyo (UTC+9); Lesson A = 2026-09-28 00:30 JST (= 2026-09-27 15:30 UTC); Lesson B = 2026-09-29 00:00 JST (= 2026-09-28 15:00 UTC)""
+2. ""end_date = 2026-09-28; expected_matching_lesson = Lesson A""
+3. ""expected_selected_lessons = 1; Lesson A = included; Lesson B = excluded""",,,,"Submit Attendance - Date Filter Selection Refresh",,,
+,"Submit Attendance - Date Filter - Selected Lessons - No Matching Lessons - Clears Previous Selection","LT-111812 - Negative Testing - When the date filter returns no eligible lessons, the selection is cleared rather than retaining a prior result.","- HQ or CM Staff is logged in to Back Office.
+- The Submit Attendance screen has four lessons selected before filtering.
+- All four selected lessons have a lesson date on or after 2026-09-28.
+- No eligible lesson has a lesson date on or before 2026-09-27.",,,,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""HQ or CM Staff opens the Submit Attendance screen.""
+2. ""HQ or CM Staff sets the End Date filter to 2026-09-27.""
+3. ""HQ or CM Staff clicks Next.""","1. ""The screen shows four selected lessons before the date filter is changed.""
+2. ""The lesson list shows no eligible lessons for the selected end date.""
+3. ""The selected-lesson summary shows zero lessons and does not retain any of the four previously selected lessons.""","1. ""initial_selected_lessons = 4; business_timezone = Asia/Tokyo (UTC+9)""
+2. ""end_date = 2026-09-27; matching_lessons = 0""
+3. ""expected_selected_lessons = 0""",,,,"Submit Attendance - Date Filter Selection Refresh",,,

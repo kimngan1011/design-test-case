@@ -1,0 +1,27 @@
+{
+  "project": "PX",
+  "title": "LT-110579 - Bulk Publish Lesson Salesforce timezone boundary",
+  "run": {
+    "id": 3512,
+    "url": "https://app.qase.io/run/PX/dashboard/3512",
+    "caseCount": 4
+  },
+  "cases": [
+    {
+      "id": 27855,
+      "title": "Bulk Publish Lesson - Single Local Date GMT+9 - All Lessons Within Salesforce Date Are Published"
+    },
+    {
+      "id": 27856,
+      "title": "Bulk Publish Lesson - Single Local Date GMT+9 - Lessons On Next Salesforce Date Remain Draft"
+    },
+    {
+      "id": 27857,
+      "title": "Bulk Publish Lesson - Exact GMT+9 Boundaries - Lower Inclusive And Upper Exclusive Rule Applied"
+    },
+    {
+      "id": 27858,
+      "title": "Bulk Publish Lesson - Selected Students GMT+9 Range - Student And Timezone Scope Both Applied"
+    }
+  ]
+}

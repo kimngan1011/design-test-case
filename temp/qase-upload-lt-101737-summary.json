@@ -1,0 +1,130 @@
+{
+  "project": "PX",
+  "parentSuiteId": 2628,
+  "parentSuiteUrl": "https://app.qase.io/project/PX?suite=2628",
+  "suite": {
+    "id": 3530,
+    "url": "https://app.qase.io/project/PX?suite=3530",
+    "created": true
+  },
+  "csvPath": "epics/OOP/koyu/LT-101737-event-participant-staff-csv-import/test-cases/event-participant-staff-csv-import.csv",
+  "totalCases": 18,
+  "created": [
+    {
+      "id": 28145,
+      "title": "[LT-101737] Event Master list view - Import mass actions open correct Data Importer objects",
+      "suite_id": 3530
+    },
+    {
+      "id": 28146,
+      "title": "[LT-101737] Event Master record page - Permission-specific import buttons are visible",
+      "suite_id": 3530
+    },
+    {
+      "id": 28147,
+      "title": "[LT-101737] Event Master import buttons - Japanese labels are displayed",
+      "suite_id": 3530
+    },
+    {
+      "id": 28148,
+      "title": "[LT-101737] Activity Event CSV import - Valid rows create Activity Events under Event Master",
+      "suite_id": 3530
+    },
+    {
+      "id": 28149,
+      "title": "[LT-101737] Activity Event CSV import - Salesforce ID updates existing Activity Event without duplicate",
+      "suite_id": 3530
+    },
+    {
+      "id": 28150,
+      "title": "[LT-101737] Activity Event CSV import - Invalid rows are rejected row-by-row",
+      "suite_id": 3530
+    },
+    {
+      "id": 28151,
+      "title": "[LT-101737] Event Participant CSV import - Valid rows create assigned participants",
+      "suite_id": 3530
+    },
+    {
+      "id": 28152,
+      "title": "[LT-101737] Event Participant daily upsert - Existing participant overwritten by Salesforce ID",
+      "suite_id": 3530
+    },
+    {
+      "id": 28153,
+      "title": "[LT-101737] Event Participant lottery move - CSV update moves participant from loss AE to win AE",
+      "suite_id": 3530
+    },
+    {
+      "id": 28154,
+      "title": "[LT-101737] Event Participant CSV import - Invalid references are rejected and valid rows still import",
+      "suite_id": 3530
+    },
+    {
+      "id": 28155,
+      "title": "[LT-101737] Event Staff CSV import - Valid rows create assigned staff",
+      "suite_id": 3530
+    },
+    {
+      "id": 28156,
+      "title": "[LT-101737] Event Staff CSV import - Existing staff assignment overwritten by Salesforce ID",
+      "suite_id": 3530
+    },
+    {
+      "id": 28157,
+      "title": "[LT-101737] Event Staff CSV import - Invalid references are rejected and valid rows still import",
+      "suite_id": 3530
+    },
+    {
+      "id": 28158,
+      "title": "[LT-101737] Download Participant CSV - Salesforce ID is exported for update flow",
+      "suite_id": 3530
+    },
+    {
+      "id": 28159,
+      "title": "[LT-101737] Import Attendance - Downloaded Salesforce ID updates existing participant attendance",
+      "suite_id": 3530
+    },
+    {
+      "id": 28160,
+      "title": "[LT-101737] Manual Assign to Event - Imported participants and staff do not duplicate",
+      "suite_id": 3530
+    },
+    {
+      "id": 28161,
+      "title": "[LT-101737] Imported participant data - Participant list and detail remain consistent",
+      "suite_id": 3530
+    },
+    {
+      "id": 28162,
+      "title": "[LT-101737] Activity Event bulk import - Multi-day date range remains supported",
+      "suite_id": 3530
+    }
+  ],
+  "skippedDuplicates": [],
+  "caseIds": [
+    28145,
+    28146,
+    28147,
+    28148,
+    28149,
+    28150,
+    28151,
+    28152,
+    28153,
+    28154,
+    28155,
+    28156,
+    28157,
+    28158,
+    28159,
+    28160,
+    28161,
+    28162
+  ],
+  "run": {
+    "id": 3537,
+    "url": "https://app.qase.io/run/PX/dashboard/3537",
+    "caseCount": 18
+  }
+}

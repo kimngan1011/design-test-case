@@ -25,7 +25,7 @@
 | 12 | AC 04.4 | Different textbook does not trigger remark copy. |
 | 13 | AC 04.5 | First lesson/no previous same-schedule lesson does not copy remark. |
 | 14 | AC 05.1 | Student App PDF title displays `指導簿 【生徒用・MM月X回目】`. |
-| 15 | AC 05.2 | Monthly count is sorted by lesson date for that student. |
+| 15 | AC 05.2 | Monthly count is sorted by lesson date for that student within the same Lesson Schedule, all lesson statuses (PBT-4165). |
 | 16 | AC 05.3 | Monthly count resets per month. |
 | 17 | AC 06.1 | Previous Week Homework edit controls are hidden in Edit Lesson Report mode. |
 | 18 | AC 06.2 | Previous Week Homework fields are read-only in Edit Lesson Report mode. |

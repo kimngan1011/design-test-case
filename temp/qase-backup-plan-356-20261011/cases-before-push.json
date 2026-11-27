@@ -1,0 +1,1029 @@
+{
+ "19232": {
+  "id": 19232,
+  "position": 39,
+  "title": "Booking Start Date – Current date < Start Date – Reserve disabled with message (LT-94674 AC 01.5)",
+  "description": "LT-94674 AC 01.5 — When booking start date hasn't arrived, Reserve is disabled with message.",
+  "preconditions": "- EM open to booking with Start Date = tomorrow, End Date = next week\n- Student A eligible",
+  "postconditions": null,
+  "severity": 0,
+  "priority": 0,
+  "type": 8,
+  "layer": 0,
+  "is_flaky": 0,
+  "is_muted": false,
+  "behavior": 3,
+  "automation": 0,
+  "isManual": true,
+  "isToBeAutomated": false,
+  "status": 1,
+  "milestone_id": null,
+  "suite_id": 2620,
+  "links": [],
+  "custom_fields": [
+   {
+    "id": 7,
+    "value": "1"
+   }
+  ],
+  "attachments": [],
+  "steps_type": "classic",
+  "steps": [
+   {
+    "hash": "3c74017e77055a403f62ce097f2cfdd0552e49fb",
+    "position": 1,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Student opens Booking System / external link today (before Start Date)",
+    "expected_result": "AE list shown but Reserve button is disabled",
+    "data": null,
+    "steps": []
+   },
+   {
+    "hash": "8538e4d6776d6477cba70a24f9f7bf446e116697",
+    "position": 2,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Verify message displayed",
+    "expected_result": "Message: 'This event will be available for booking from <Start Date>' (EN) or 'このイベントは<booking start date>以降予約可能になります' (JP)",
+    "data": null,
+    "steps": []
+   },
+   {
+    "hash": "acd22c5ae99d812c45a1db3712f3a01f49913bb6",
+    "position": 3,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Wait until Start Date arrives → refresh page",
+    "expected_result": "Reserve button becomes enabled. Message disappears.",
+    "data": null,
+    "steps": []
+   }
+  ],
+  "params": [],
+  "parameters": [],
+  "member_id": 4,
+  "author_id": 292987,
+  "author_uuid": "562431e4-e4bb-4e18-97fd-5b8e93ccb973",
+  "tags": [
+   {
+    "title": "booking-system",
+    "internal_id": 170
+   },
+   {
+    "title": "booking-period",
+    "internal_id": 278
+   },
+   {
+    "title": "start-date",
+    "internal_id": 279
+   },
+   {
+    "title": "LT-94674",
+    "internal_id": 315
+   }
+  ],
+  "deleted": null,
+  "created": "2026-04-07T02:55:54.000000Z",
+  "updated": "2026-04-07T02:55:55.000000Z",
+  "created_at": "2026-04-07T02:55:54+00:00",
+  "updated_at": "2026-04-07T02:55:55+00:00"
+ },
+ "18384": {
+  "id": 18384,
+  "position": 24,
+  "title": "Cancel Booked Event – Booking Settings – Booking Start Date reached enables Reserve button",
+  "description": "AC 01.5 - BVA: When current date >= Booking Start Date the Reserve button is enabled.",
+  "preconditions": "Master Event has:\n- Booking Start Date = 2026-04-15\n- Current Date = 2026-04-15\nEvent is published and visible on mobile",
+  "postconditions": null,
+  "severity": 3,
+  "priority": 3,
+  "type": 2,
+  "layer": 0,
+  "is_flaky": 0,
+  "is_muted": false,
+  "behavior": 1,
+  "automation": 0,
+  "isManual": true,
+  "isToBeAutomated": false,
+  "status": 1,
+  "milestone_id": null,
+  "suite_id": 2513,
+  "links": [],
+  "custom_fields": [
+   {
+    "id": 7,
+    "value": "1"
+   }
+  ],
+  "attachments": [],
+  "steps_type": "classic",
+  "steps": [
+   {
+    "hash": "9e63869c4c3b36a48e1e601bfb810afe17b6d57f",
+    "position": 1,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Login to learner app on 2026-04-15",
+    "expected_result": "App loads",
+    "data": "Booking Start Date = 2026-04-15",
+    "steps": []
+   },
+   {
+    "hash": "d6891c55b5e88bfc0b44523ade7c24a25c4ca4be",
+    "position": 2,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Navigate to the event",
+    "expected_result": "Event detail displayed",
+    "data": "Current = 2026-04-15",
+    "steps": []
+   },
+   {
+    "hash": "87638345ce4e162252b7a80c6a93a3df4bf953ee",
+    "position": 3,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Check Reserve button state",
+    "expected_result": "Reserve button is enabled; no message about booking start date",
+    "data": null,
+    "steps": []
+   }
+  ],
+  "params": [],
+  "parameters": [],
+  "member_id": 4,
+  "author_id": 292987,
+  "author_uuid": "562431e4-e4bb-4e18-97fd-5b8e93ccb973",
+  "tags": [],
+  "deleted": null,
+  "created": "2026-03-25T11:37:12.000000Z",
+  "updated": "2026-03-25T11:37:13.000000Z",
+  "created_at": "2026-03-25T11:37:12+00:00",
+  "updated_at": "2026-03-25T11:37:13+00:00"
+ },
+ "19121": {
+  "id": 19121,
+  "position": 19,
+  "title": "System job – Event NOT closed prematurely at 00:00 on expiration date (LT-83072 regression)",
+  "description": "LT-83072 regression — System batch job must not close event at start of expiration day. Event remains open until 23:59.",
+  "preconditions": "- EM_TEST open to booking, Expiration Date = today\n- Check at 08:00 on expiration day",
+  "postconditions": null,
+  "severity": 0,
+  "priority": 0,
+  "type": 8,
+  "layer": 0,
+  "is_flaky": 0,
+  "is_muted": false,
+  "behavior": 2,
+  "automation": 0,
+  "isManual": true,
+  "isToBeAutomated": false,
+  "status": 1,
+  "milestone_id": null,
+  "suite_id": 2620,
+  "links": [],
+  "custom_fields": [
+   {
+    "id": 7,
+    "value": "1"
+   }
+  ],
+  "attachments": [],
+  "steps_type": "classic",
+  "steps": [
+   {
+    "hash": "8c9c34193f61dcaec830c11094ded4b18b82aef7",
+    "position": 1,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "At 08:00 on expiration day, check EM_TEST in SF",
+    "expected_result": "Open To Booking System = still ON",
+    "data": null,
+    "steps": []
+   },
+   {
+    "hash": "47448c9dd03a2029a1f53e4ca7e3d5ce703a4084",
+    "position": 2,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Check Learner App → EM_TEST visibility",
+    "expected_result": "EM_TEST still visible in booking system",
+    "data": null,
+    "steps": []
+   },
+   {
+    "hash": "2ed6bee0843e457ae22a1723de8fb9f4a000d4c9",
+    "position": 3,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Check on the day AFTER expiration",
+    "expected_result": "EM_TEST is auto-closed. No longer visible in booking system.",
+    "data": null,
+    "steps": []
+   }
+  ],
+  "params": [],
+  "parameters": [],
+  "member_id": 4,
+  "author_id": 292987,
+  "author_uuid": "562431e4-e4bb-4e18-97fd-5b8e93ccb973",
+  "tags": [
+   {
+    "title": "booking-system",
+    "internal_id": 170
+   },
+   {
+    "title": "Regression",
+    "internal_id": 59
+   },
+   {
+    "title": "LT-83072",
+    "internal_id": 237
+   },
+   {
+    "title": "system-job",
+    "internal_id": 245
+   }
+  ],
+  "deleted": null,
+  "created": "2026-04-06T04:34:16.000000Z",
+  "updated": "2026-04-06T04:34:17.000000Z",
+  "created_at": "2026-04-06T04:34:16+00:00",
+  "updated_at": "2026-04-06T04:34:17+00:00"
+ },
+ "19117": {
+  "id": 19117,
+  "position": 15,
+  "title": "External Booking Link – Booking link expired at end of day not 0h (LT-74232 regression)",
+  "description": "LT-74232 regression — Booking link must not expire at 00:00 of expiration date; it remains valid throughout the entire expiration day.",
+  "preconditions": "- EM_TEST open to booking, Expiration Date = today\n- Booking link URL is known\n- Test during the expiration day (e.g. afternoon)",
+  "postconditions": null,
+  "severity": 0,
+  "priority": 0,
+  "type": 8,
+  "layer": 0,
+  "is_flaky": 0,
+  "is_muted": false,
+  "behavior": 2,
+  "automation": 0,
+  "isManual": true,
+  "isToBeAutomated": false,
+  "status": 1,
+  "milestone_id": null,
+  "suite_id": 2620,
+  "links": [],
+  "custom_fields": [
+   {
+    "id": 7,
+    "value": "1"
+   }
+  ],
+  "attachments": [],
+  "steps_type": "classic",
+  "steps": [
+   {
+    "hash": "dae97ae8a661a0b5549d6e7e07eccb93598d0c80",
+    "position": 1,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Open booking link during expiration day (e.g. 14:00)",
+    "expected_result": "Booking page loads normally, activity events visible. Link is NOT expired.",
+    "data": null,
+    "steps": []
+   },
+   {
+    "hash": "c3c9fd6fd1cc7a45bd82ad7487cec0289593cd24",
+    "position": 2,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Reserve an activity event",
+    "expected_result": "Reservation succeeds",
+    "data": null,
+    "steps": []
+   }
+  ],
+  "params": [],
+  "parameters": [],
+  "member_id": 4,
+  "author_id": 292987,
+  "author_uuid": "562431e4-e4bb-4e18-97fd-5b8e93ccb973",
+  "tags": [
+   {
+    "title": "booking-system",
+    "internal_id": 170
+   },
+   {
+    "title": "Regression",
+    "internal_id": 59
+   },
+   {
+    "title": "LT-74232",
+    "internal_id": 241
+   },
+   {
+    "title": "Boundary",
+    "internal_id": 50
+   }
+  ],
+  "deleted": null,
+  "created": "2026-04-06T04:34:16.000000Z",
+  "updated": "2026-04-06T04:34:17.000000Z",
+  "created_at": "2026-04-06T04:34:16+00:00",
+  "updated_at": "2026-04-06T04:34:17+00:00"
+ },
+ "19120": {
+  "id": 19120,
+  "position": 18,
+  "title": "Reserve expired event from activity detail – Blocked (LT-73841 regression)",
+  "description": "LT-73841 regression — User on activity detail page when booking expires cannot complete reservation.",
+  "preconditions": "- EM_TEST Expiration Date = today\n- User navigated to activity detail page before expiration",
+  "postconditions": null,
+  "severity": 0,
+  "priority": 0,
+  "type": 8,
+  "layer": 0,
+  "is_flaky": 0,
+  "is_muted": false,
+  "behavior": 3,
+  "automation": 0,
+  "isManual": true,
+  "isToBeAutomated": false,
+  "status": 1,
+  "milestone_id": null,
+  "suite_id": 2620,
+  "links": [],
+  "custom_fields": [
+   {
+    "id": 7,
+    "value": "1"
+   }
+  ],
+  "attachments": [],
+  "steps_type": "classic",
+  "steps": [
+   {
+    "hash": "ede6c7daa357b402ab8227c20f1766d5a0c43c65",
+    "position": 1,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Open booking link → click Reserve on an activity event to reach detail page",
+    "expected_result": "Activity detail page loads",
+    "data": null,
+    "steps": []
+   },
+   {
+    "hash": "276650356db2c72e026e48664743f75d9a9aa7a0",
+    "position": 2,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Wait until expiration date passes (after midnight)",
+    "expected_result": "Still on detail page",
+    "data": null,
+    "steps": []
+   },
+   {
+    "hash": "95f4470120bbdd1ff0f7e3dbff69bb646f99bfa6",
+    "position": 3,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Click 'Reserve' again on the detail page",
+    "expected_result": "Reservation BLOCKED. Error message displayed. System does NOT process the reservation.",
+    "data": null,
+    "steps": []
+   }
+  ],
+  "params": [],
+  "parameters": [],
+  "member_id": 4,
+  "author_id": 292987,
+  "author_uuid": "562431e4-e4bb-4e18-97fd-5b8e93ccb973",
+  "tags": [
+   {
+    "title": "booking-system",
+    "internal_id": 170
+   },
+   {
+    "title": "Regression",
+    "internal_id": 59
+   },
+   {
+    "title": "LT-73841",
+    "internal_id": 244
+   }
+  ],
+  "deleted": null,
+  "created": "2026-04-06T04:34:16.000000Z",
+  "updated": "2026-04-06T04:34:17.000000Z",
+  "created_at": "2026-04-06T04:34:16+00:00",
+  "updated_at": "2026-04-06T04:34:17+00:00"
+ },
+ "19119": {
+  "id": 19119,
+  "position": 17,
+  "title": "Submit expired event – External – Error message and expired screen (LT-77083)",
+  "description": "LT-77083 — Race condition on external link: submit after expiration shows error and expired screen.",
+  "preconditions": "- EM_TEST Expiration Date = today\n- External booking link open before midnight",
+  "postconditions": null,
+  "severity": 0,
+  "priority": 0,
+  "type": 8,
+  "layer": 0,
+  "is_flaky": 0,
+  "is_muted": false,
+  "behavior": 3,
+  "automation": 0,
+  "isManual": true,
+  "isToBeAutomated": false,
+  "status": 1,
+  "milestone_id": null,
+  "suite_id": 2620,
+  "links": [],
+  "custom_fields": [
+   {
+    "id": 7,
+    "value": "1"
+   }
+  ],
+  "attachments": [],
+  "steps_type": "classic",
+  "steps": [
+   {
+    "hash": "d0818977a5d187ddc3bb0d804e92b2974cd2d1b9",
+    "position": 1,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Open external booking link and select event before 23:59",
+    "expected_result": "Activity event detail shown",
+    "data": null,
+    "steps": []
+   },
+   {
+    "hash": "b705890c92af7702dc2f404f7faa835a72718db9",
+    "position": 2,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Wait until after midnight (expiration passes)",
+    "expected_result": "Page still open",
+    "data": null,
+    "steps": []
+   },
+   {
+    "hash": "7769e899777fcac96f49175dea04508467c0b4c4",
+    "position": 3,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Click 'Submit' to confirm reservation",
+    "expected_result": "Error: 'The event is no longer available to reserve. Please choose a different slot.' Navigate to 'The Event Has Expired' screen with 'Back To Booking' button.",
+    "data": null,
+    "steps": []
+   }
+  ],
+  "params": [],
+  "parameters": [],
+  "member_id": 4,
+  "author_id": 292987,
+  "author_uuid": "562431e4-e4bb-4e18-97fd-5b8e93ccb973",
+  "tags": [
+   {
+    "title": "booking-system",
+    "internal_id": 170
+   },
+   {
+    "title": "expiration-date",
+    "internal_id": 228
+   },
+   {
+    "title": "external-link",
+    "internal_id": 238
+   },
+   {
+    "title": "LT-77083",
+    "internal_id": 243
+   }
+  ],
+  "deleted": null,
+  "created": "2026-04-06T04:34:16.000000Z",
+  "updated": "2026-04-06T04:34:17.000000Z",
+  "created_at": "2026-04-06T04:34:16+00:00",
+  "updated_at": "2026-04-06T04:34:17+00:00"
+ },
+ "19017": {
+  "id": 19017,
+  "position": 2,
+  "title": "Booking System – Student Not in Target Segment – Error message displayed when attempting to book",
+  "description": "AC 2 (LT-75474 regression) — Negative Testing — Validates that when a student not in target segment and not in master participant list tries to reserve, an appropriate error message is shown.",
+  "preconditions": "- Event Master EM01 is open to booking, expiration date >= today\n- Target Segment set: Target Location = Location A, Target Grade = Grade 1\n- Master Participant list is empty\n- Student X is enrolled at Location D, Grade 3 (does not match any target segment dimension)\n- Student X is logged in to Learner App",
+  "postconditions": null,
+  "severity": 3,
+  "priority": 0,
+  "type": 8,
+  "layer": 0,
+  "is_flaky": 0,
+  "is_muted": false,
+  "behavior": 1,
+  "automation": 0,
+  "isManual": true,
+  "isToBeAutomated": false,
+  "status": 1,
+  "milestone_id": null,
+  "suite_id": 2609,
+  "links": [],
+  "custom_fields": [
+   {
+    "id": 7,
+    "value": "1"
+   }
+  ],
+  "attachments": [],
+  "steps_type": "classic",
+  "steps": [
+   {
+    "hash": "219fec1104dcfe15a5d08021182d896257fa4c78",
+    "position": 1,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Log in as Student X in the Learner App",
+    "expected_result": "Student X is logged in",
+    "data": "Student X credentials (Location D, Grade 3)",
+    "steps": []
+   },
+   {
+    "hash": "515a5e2463004783b4a76e20062412b4537e7516",
+    "position": 2,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Navigate to the Booking System",
+    "expected_result": "Booking System loads; EM01 is not listed (student does not match target segment)",
+    "data": null,
+    "steps": []
+   },
+   {
+    "hash": "72534b196c6de6e63d13363443f8da51d89a06bd",
+    "position": 3,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Attempt to access EM01's booking page directly via direct URL",
+    "expected_result": "System validates the student against target segment and participant list",
+    "data": "Direct URL to EM01 activity event",
+    "steps": []
+   },
+   {
+    "hash": "dce706dd5e3c8a37d7a64671143397d4ac205b32",
+    "position": 4,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Observe the response when Student X tries to reserve EM01",
+    "expected_result": "Error message displayed: 'The selected student is not eligible for this booking.'",
+    "data": null,
+    "steps": []
+   }
+  ],
+  "params": [],
+  "parameters": [],
+  "member_id": 4,
+  "author_id": 292987,
+  "author_uuid": "562431e4-e4bb-4e18-97fd-5b8e93ccb973",
+  "tags": [
+   {
+    "title": "target-segment",
+    "internal_id": 144
+   },
+   {
+    "title": "Regression",
+    "internal_id": 59
+   },
+   {
+    "title": "LT-75474",
+    "internal_id": 146
+   },
+   {
+    "title": "error-message",
+    "internal_id": 147
+   }
+  ],
+  "deleted": null,
+  "created": "2026-04-05T22:22:24.000000Z",
+  "updated": "2026-04-05T22:22:25.000000Z",
+  "created_at": "2026-04-05T22:22:24+00:00",
+  "updated_at": "2026-04-05T22:22:25+00:00"
+ },
+ "19129": {
+  "id": 19129,
+  "position": 27,
+  "title": "Permission – Student not in event master – Error message (LT-70211)",
+  "description": "LT-70211 — Student not in event master or target segment sees permission error.",
+  "preconditions": "- EM_TEST open to booking\n- Student B is NOT in master participant and NOT matching target segment",
+  "postconditions": null,
+  "severity": 0,
+  "priority": 0,
+  "type": 8,
+  "layer": 0,
+  "is_flaky": 0,
+  "is_muted": false,
+  "behavior": 3,
+  "automation": 0,
+  "isManual": true,
+  "isToBeAutomated": false,
+  "status": 1,
+  "milestone_id": null,
+  "suite_id": 2620,
+  "links": [],
+  "custom_fields": [
+   {
+    "id": 7,
+    "value": "1"
+   }
+  ],
+  "attachments": [],
+  "steps_type": "classic",
+  "steps": [
+   {
+    "hash": "b82f4eb55d72ebd923c102e4ce0d7eb3f96774d7",
+    "position": 1,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Log in as Student B (internal booking)",
+    "expected_result": "Logged in",
+    "data": null,
+    "steps": []
+   },
+   {
+    "hash": "b3ff2e4feaffab324390b5e2069fd2f667cebb09",
+    "position": 2,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Try to access EM_TEST booking via deep link",
+    "expected_result": "Message: 'You don't have permission to booking system of this event'",
+    "data": null,
+    "steps": []
+   }
+  ],
+  "params": [],
+  "parameters": [],
+  "member_id": 4,
+  "author_id": 292987,
+  "author_uuid": "562431e4-e4bb-4e18-97fd-5b8e93ccb973",
+  "tags": [
+   {
+    "title": "booking-system",
+    "internal_id": 170
+   },
+   {
+    "title": "Permission",
+    "internal_id": 51
+   },
+   {
+    "title": "LT-70211",
+    "internal_id": 252
+   }
+  ],
+  "deleted": null,
+  "created": "2026-04-06T04:34:55.000000Z",
+  "updated": "2026-04-06T04:34:56.000000Z",
+  "created_at": "2026-04-06T04:34:55+00:00",
+  "updated_at": "2026-04-06T04:34:56+00:00"
+ },
+ "19016": {
+  "id": 19016,
+  "position": 1,
+  "title": "Booking System – Parent Switches Student – Non-eligible student not shown event master",
+  "description": "AC 1 (LT-75473 regression) — Decision Table — Validates that when a parent switches to a student not in target segment and not in master participant list, the event master is not shown.",
+  "preconditions": "- Event Master EM01 is open to booking, expiration date >= today\n- Target Segment set: Target Location = Location A\n- Master Participant list: Student A only\n- Parent account has two students: Student A (Location A, eligible) and Student B (Location C, not in target segment, not in participant list)\n- Parent is logged in and has reserved an event as Student A",
+  "postconditions": null,
+  "severity": 3,
+  "priority": 0,
+  "type": 8,
+  "layer": 0,
+  "is_flaky": 0,
+  "is_muted": false,
+  "behavior": 1,
+  "automation": 0,
+  "isManual": true,
+  "isToBeAutomated": false,
+  "status": 1,
+  "milestone_id": null,
+  "suite_id": 2609,
+  "links": [],
+  "custom_fields": [
+   {
+    "id": 7,
+    "value": "1"
+   }
+  ],
+  "attachments": [],
+  "steps_type": "classic",
+  "steps": [
+   {
+    "hash": "107765868d17d444a4ff82cfed4332945369fc19",
+    "position": 1,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Log in as the parent in Learner App",
+    "expected_result": "Parent is logged in successfully",
+    "data": "Parent account with two students",
+    "steps": []
+   },
+   {
+    "hash": "fe4449622774df08f40a2791570da9f4d93b9433",
+    "position": 2,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Open the Booking System with Student A selected",
+    "expected_result": "EM01 is visible in the event master list for Student A",
+    "data": "Student A (enrolled at Location A)",
+    "steps": []
+   },
+   {
+    "hash": "a72607e21fb919550622ce7663c3c36c9f795704",
+    "position": 3,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Switch the active student to Student B using the student switcher",
+    "expected_result": "System re-validates the new student against target segment and participant list",
+    "data": "Student B (enrolled at Location C, not in target segment)",
+    "steps": []
+   },
+   {
+    "hash": "eac1a79528a14858524165282ad11baae6dedbcf",
+    "position": 4,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Observe the event master list after switching to Student B",
+    "expected_result": "EM01 is NOT shown in the booking system for Student B",
+    "data": null,
+    "steps": []
+   }
+  ],
+  "params": [],
+  "parameters": [],
+  "member_id": 4,
+  "author_id": 292987,
+  "author_uuid": "562431e4-e4bb-4e18-97fd-5b8e93ccb973",
+  "tags": [
+   {
+    "title": "target-segment",
+    "internal_id": 144
+   },
+   {
+    "title": "Regression",
+    "internal_id": 59
+   },
+   {
+    "title": "LT-75473",
+    "internal_id": 145
+   }
+  ],
+  "deleted": null,
+  "created": "2026-04-05T22:22:24.000000Z",
+  "updated": "2026-04-05T22:22:25.000000Z",
+  "created_at": "2026-04-05T22:22:24+00:00",
+  "updated_at": "2026-04-05T22:22:25+00:00"
+ },
+ "21484": {
+  "id": 21484,
+  "position": 16,
+  "title": "[Renseikai] Assign Event – Activity Event has expired booking date – Assignment rejected",
+  "description": "AC 5.3 (LT-96176) — Negative Testing — When the Activity Event's booking expiration date has passed at the moment the subscriber runs, the assignment must be rejected (consistent with booking system rules); Contact creation must still succeed.",
+  "preconditions": "- Activity Event AE-Expired has `Booking_Expiration_Date < today`\n- Inquiry INQ-Expired carries `Activity_Event_Id__c = AE-Expired_id`\n- Subscriber enabled",
+  "postconditions": null,
+  "severity": 3,
+  "priority": 1,
+  "type": 8,
+  "layer": 0,
+  "is_flaky": 0,
+  "is_muted": false,
+  "behavior": 3,
+  "automation": 0,
+  "isManual": true,
+  "isToBeAutomated": false,
+  "status": 1,
+  "milestone_id": null,
+  "suite_id": 2711,
+  "links": [],
+  "custom_fields": [
+   {
+    "id": 7,
+    "value": "1"
+   }
+  ],
+  "attachments": [],
+  "steps_type": "classic",
+  "steps": [
+   {
+    "hash": "129c8caf18870dbb1e56aa27d5785e77135ae9fd",
+    "position": 1,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Convert INQ-Expired → create new Contact",
+    "expected_result": "Contact created successfully",
+    "data": null,
+    "steps": []
+   },
+   {
+    "hash": "481b471aa9903b9a4e8c2cec0607c19239ba2a54",
+    "position": 2,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Inspect AE-Expired participant list",
+    "expected_result": "New Contact is NOT a participant",
+    "data": null,
+    "steps": []
+   },
+   {
+    "hash": "35d2d8379a7806de5cf09f7b9d450423e2fa256e",
+    "position": 3,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Inspect subscriber logs",
+    "expected_result": "An expired/booking-closed error code is recorded; no orphan participant created",
+    "data": null,
+    "steps": []
+   }
+  ],
+  "params": [],
+  "parameters": [],
+  "member_id": 4,
+  "author_id": 292987,
+  "author_uuid": "562431e4-e4bb-4e18-97fd-5b8e93ccb973",
+  "tags": [
+   {
+    "title": "LT-96176",
+    "internal_id": 456
+   },
+   {
+    "title": "renseikai",
+    "internal_id": 204
+   },
+   {
+    "title": "expiration",
+    "internal_id": 514
+   },
+   {
+    "title": "Validation",
+    "internal_id": 44
+   }
+  ],
+  "deleted": null,
+  "created": "2026-05-19T07:09:15.000000Z",
+  "updated": "2026-05-19T07:09:15.000000Z",
+  "created_at": "2026-05-19T07:09:15+00:00",
+  "updated_at": "2026-05-19T07:09:15+00:00"
+ },
+ "29677": {
+  "id": 29677,
+  "position": 41,
+  "title": "Booking System – Booking Link – Existing account logged in – Booking link expires while activity detail is open – Expired popup and Back To Booking",
+  "description": "LT-77083 / LT-73841 — State Transition (open → expired before reserve) — A user who opens the booking link and logs in with an existing account gets the expired popup (not the link-expired page) when the link expires before they reserve. Back To Booking must return to the Activity Event list of the same Event Master (QA definition 2026-10-09; current behaviour opens the Event Master list — bug LT-112978).",
+  "preconditions": "- Event Master AUTO-BW-EM19 is open to the booking system with Booking Start Date = 2026-10-05 00:00 JST and Booking Link Expiration Date = 2026-10-12 23:59 JST\n- Activity Event AUTO-BW-AE20 under AUTO-BW-EM19 is Published, Event Capacity = 5, Start Date Time = 2026-10-26 10:00 JST\n- Student A has an existing Learner account on the org\n- Student A has no Event Participant record on AUTO-BW-AE20\n- Learner App language = English",
+  "postconditions": null,
+  "severity": 2,
+  "priority": 1,
+  "type": 8,
+  "layer": 0,
+  "is_flaky": 0,
+  "is_muted": false,
+  "behavior": 3,
+  "automation": 0,
+  "isManual": true,
+  "isToBeAutomated": false,
+  "status": 1,
+  "milestone_id": null,
+  "suite_id": 2620,
+  "links": [],
+  "custom_fields": [
+   {
+    "id": 7,
+    "value": "1"
+   }
+  ],
+  "attachments": [],
+  "steps_type": "classic",
+  "steps": [
+   {
+    "hash": "4c019ab3311dfe850f49a96e9204dc5a48d859b0",
+    "position": 1,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Student A opens the Booking Link of AUTO-BW-EM19 in a new browser session",
+    "expected_result": "The Activity Event list of AUTO-BW-EM19 is shown without login and lists AUTO-BW-AE20",
+    "data": "today = 2026-10-12 (JST); expiration = 2026-10-12 23:59 JST → open",
+    "steps": []
+   },
+   {
+    "hash": "4d27259dac472b410da63e625371d665f672b328",
+    "position": 2,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Student A opens AUTO-BW-AE20, taps Reserve and logs in with the existing account",
+    "expected_result": "Student A is logged in and AUTO-BW-AE20 detail is shown with an enabled Reserve button",
+    "data": "Existing student account (not a new registration)",
+    "steps": []
+   },
+   {
+    "hash": "3872686cfa8a732ad3597a37983a75bbfe177385",
+    "position": 3,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "HQ or CM Staff changes the Booking Link Expiration Date of AUTO-BW-EM19 to 2026-10-11 and saves, while Student A keeps the detail open",
+    "expected_result": "The Event Master saves with Booking Link Expiration Date = 2026-10-11 23:59",
+    "data": "Simulates the booking link passing midnight; 2026-10-11 23:59 < now → expired",
+    "steps": []
+   },
+   {
+    "hash": "868a572a08fee067fdf5342342cf82d303221d80",
+    "position": 4,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Student A taps Reserve and confirms the reservation",
+    "expected_result": "A popup shows the title \"The Event Has Expired\", the text \"The event is no longer available to reserve. Please choose a different slot.\" and a Back To Booking button",
+    "data": "JP: イベントの予約期間切れ / このイベントは期限切れのため予約できません。他のイベントを選択してください。/ 予約ページに戻る",
+    "steps": []
+   },
+   {
+    "hash": "2cfe0c3a2a32382ec441160ff25b879d895fd0e5",
+    "position": 5,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "Student A taps Back To Booking",
+    "expected_result": "The popup closes and the app returns to the Activity Event list of AUTO-BW-EM19",
+    "data": "Known bug LT-112978: app currently opens the Event Master list",
+    "steps": []
+   },
+   {
+    "hash": "a667b813f158543920b0915b9c86907662e1b3d1",
+    "position": 6,
+    "shared_step_hash": null,
+    "shared_step_nested_hash": null,
+    "attachments": [],
+    "action": "HQ or CM Staff opens the participant list of AUTO-BW-AE20 in Salesforce",
+    "expected_result": "Student A is not in the participant list",
+    "data": "Participant count for Student A on AUTO-BW-AE20 = 0",
+    "steps": []
+   }
+  ],
+  "params": [],
+  "parameters": [],
+  "member_id": 4,
+  "author_id": 292987,
+  "author_uuid": "562431e4-e4bb-4e18-97fd-5b8e93ccb973",
+  "tags": [
+   {
+    "title": "booking-system",
+    "internal_id": 170
+   },
+   {
+    "title": "Regression",
+    "internal_id": 59
+   },
+   {
+    "title": "LT-77083",
+    "internal_id": 243
+   },
+   {
+    "title": "LT-112978",
+    "internal_id": 1688
+   }
+  ],
+  "deleted": null,
+  "created": "2026-10-09T12:18:43.000000Z",
+  "updated": "2026-10-09T12:18:43.000000Z",
+  "created_at": "2026-10-09T12:18:43+00:00",
+  "updated_at": "2026-10-09T12:18:43+00:00"
+ }
+}

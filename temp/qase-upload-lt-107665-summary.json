@@ -1,0 +1,28 @@
+{
+  "suite": {
+    "id": 3510,
+    "title": "Learner App Calendar - Empty State Messages",
+    "url": "https://app.qase.io/project/PX?suite=3510"
+  },
+  "cases": [
+    {
+      "id": 27916,
+      "title": "[Core] Learner App Calendar - All tab empty state uses items copy",
+      "url": "https://app.qase.io/case/PX-27916"
+    },
+    {
+      "id": 27917,
+      "title": "[Core] Learner App Calendar - Lesson tab empty state uses lessons copy when Event exists",
+      "url": "https://app.qase.io/case/PX-27917"
+    },
+    {
+      "id": 27918,
+      "title": "[Core] Learner App Calendar - Event tab empty state uses events copy when Lesson exists",
+      "url": "https://app.qase.io/case/PX-27918"
+    }
+  ],
+  "run": {
+    "id": 3515,
+    "url": "https://app.qase.io/run/PX/dashboard/3515"
+  }
+}

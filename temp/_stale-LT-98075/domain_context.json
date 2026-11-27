@@ -1,0 +1,193 @@
+{
+  "domain": "scheduling",
+  "keywords_used": [
+    "Event Staff",
+    "Event Participant",
+    "Event Master",
+    "Activity Event",
+    "Koyu",
+    "CSV import",
+    "detail page"
+  ],
+  "files_read": [
+    "knowledge/domain-knowledge/scheduling/overview.md",
+    "knowledge/domain-knowledge/scheduling/scheduling-feature-permission-matrix.csv",
+    "knowledge/domain-knowledge/scheduling/event/event-master.md",
+    "knowledge/domain-knowledge/scheduling/event/activity-event.md",
+    "knowledge/domain-knowledge/scheduling/partner-rules/koyu-event-features.md"
+  ],
+  "entities": [
+    {
+      "name": "Event_Master__c",
+      "key_fields": [
+        "Event_Type__c",
+        "Send_To__c",
+        "Booking fields",
+        "Cancellation_Deadline_Hours__c",
+        "Cancellation_Type__c"
+      ],
+      "field_behaviors": [
+        "Record page has Master Participant / Master Staff lists + related Activity Events",
+        "Delete blocked while child records exist"
+      ],
+      "status_transitions": [],
+      "crud_rules": [
+        "Create/Edit/Delete/Import CSV: full_access + center_level_edit; bo_teacher no"
+      ],
+      "platform": "SF"
+    },
+    {
+      "name": "Activity_Event__c",
+      "key_fields": [
+        "Event_Master__c",
+        "Location__c",
+        "Start_Date_Time__c",
+        "End_Date_Time__c",
+        "Event_Capacity__c",
+        "Event_Status__c"
+      ],
+      "field_behaviors": [
+        "Event Capacity cannot be 0",
+        "Start <= End",
+        "Paid AE requires Product Offering + Order Location"
+      ],
+      "status_transitions": [
+        "Draft→Published→Completed/Cancelled; Draft→Completed blocked; future AE cannot be Completed"
+      ],
+      "crud_rules": [
+        "Import via Data Importer (LT-101737)"
+      ],
+      "platform": "SF + BO Calendar + Learner App"
+    },
+    {
+      "name": "Event_Participant__c",
+      "key_fields": [
+        "Contact__c",
+        "Event_Master__c",
+        "Activity_Event__c",
+        "Status__c",
+        "Response__c",
+        "Attendance_Status__c",
+        "Cancellation_Reason__c",
+        "Cancellation_Request_Date__c",
+        "Grade__c"
+      ],
+      "field_behaviors": [
+        "Detail page (LT-101735) has Koyu OOP block; Form Submission section (LT-109454)",
+        "Remove from all AEs of EM → form submissions deleted"
+      ],
+      "status_transitions": [
+        "Koyu cancel booked event updates status/cancellation fields"
+      ],
+      "crud_rules": [
+        "Create/update via CSV (Salesforce ID upsert)"
+      ],
+      "platform": "SF"
+    },
+    {
+      "name": "Event_Staff__c",
+      "key_fields": [
+        "Staff__c",
+        "Event_Master__c",
+        "Activity_Event__c",
+        "Working_Type__c",
+        "Status__c",
+        "Phonetic_Name__c",
+        "Event_Location__c"
+      ],
+      "field_behaviors": [
+        "Event Staff Detail page new in PBT-3542 (LT-58213 'add staff detail' earlier)"
+      ],
+      "status_transitions": [],
+      "crud_rules": [
+        "Create/update via CSV (LT-101737)",
+        "Master Staff / Assign Staff flows avoid duplicates"
+      ],
+      "platform": "SF (staff sees AE on SF Calendar)"
+    }
+  ],
+  "data_relationships": [
+    "Event Master 1-N Activity Event",
+    "Event Master 1-N Event Participant (master participant) ; Event Participant N-1 Activity Event",
+    "Event Master 1-N Event Staff ; Event Staff N-1 Activity Event",
+    "Event Participant → Contact (student); Event Staff → Contact (staff)",
+    "Invoice No (new) → Invoice lookup",
+    "Koyu Auto Create Application links Application to participant"
+  ],
+  "platform_specific_behaviors": [
+    "All new fields are SF-only (no BO / Learner App surface in PRD)",
+    "Group Number used for group roster output (no screen)"
+  ],
+  "non_obvious_edge_cases": [
+    "Event Participant 'Canceled Date' (new, manual) coexists with core Cancellation_Request_Date__c and Koyu cancel flow — risk of confusion",
+    "Event Participant 'Grade at Participation' (new picklist) coexists with core Grade__c",
+    "Event Staff 'Staff Cancel Date' vs core Event Staff Status__c cancel",
+    "Activity Event 'Cancelled Flag/Date/Reason' (new) vs core Event_Status__c = Cancelled",
+    "Activity Event 'Departure Point' (Text40) vs Event Staff 'Staff Departure Point' (Picklist) vs Participant 'Student Departure Point' (Text40) — inconsistent types",
+    "Mandatory cancellation fee Unique: many participants may need the same fee value (e.g. '0')",
+    "Remove participant/staff from AE → new field values lost when record deleted",
+    "Moving participant between AEs (lottery move) keeps OOP values on same record"
+  ],
+  "permission_matrix": {
+    "source": "knowledge/domain-knowledge/scheduling/scheduling-feature-permission-matrix.csv",
+    "role_columns": [
+      "full_access",
+      "center_level_edit",
+      "bo_teacher"
+    ],
+    "relevant_features": [
+      {
+        "feature": "View Event Master",
+        "full_access": true,
+        "center_level_edit": true,
+        "bo_teacher": false
+      },
+      {
+        "feature": "Edit Event Master",
+        "full_access": true,
+        "center_level_edit": true,
+        "bo_teacher": false
+      },
+      {
+        "feature": "Import Event Masters via CSV",
+        "full_access": true,
+        "center_level_edit": true,
+        "bo_teacher": false
+      },
+      {
+        "feature": "View Master Staff List",
+        "full_access": true,
+        "center_level_edit": true,
+        "bo_teacher": false
+      },
+      {
+        "feature": "Edit Activity Event",
+        "full_access": true,
+        "center_level_edit": true,
+        "bo_teacher": false
+      },
+      {
+        "feature": "Import Activity Events via CSV",
+        "full_access": true,
+        "center_level_edit": true,
+        "bo_teacher": false
+      },
+      {
+        "feature": "Assign Student to Activity Event",
+        "full_access": true,
+        "center_level_edit": true,
+        "bo_teacher": false
+      },
+      {
+        "feature": "Bulk Assign Students to Activity Event via CSV",
+        "full_access": true,
+        "center_level_edit": true,
+        "bo_teacher": false
+      },
+      {
+        "feature": "Edit Event Participant / Event Staff new fields (FLS)",
+        "note": "NOT IN MATRIX — gap"
+      }
+    ]
+  }
+}

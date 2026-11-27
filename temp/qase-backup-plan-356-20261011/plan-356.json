@@ -1,0 +1,17 @@
+{
+ "id": 356,
+ "title": "[Q4-2026][Scheduling] Automation Test",
+ "description": null,
+ "cases_count": 1,
+ "created": "2026-10-02 20:22:02",
+ "updated": "2026-10-02 20:22:02",
+ "created_at": "2026-10-02T20:22:02+07:00",
+ "updated_at": "2026-10-02T20:22:02+07:00",
+ "average_time": 226363,
+ "cases": [
+  {
+   "case_id": 1022,
+   "assignee_id": null
+  }
+ ]
+}

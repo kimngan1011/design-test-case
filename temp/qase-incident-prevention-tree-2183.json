@@ -1,0 +1,201 @@
+{
+  "project": "PX",
+  "root_suite_id": 2183,
+  "root_suite_title": "Incident Prevention",
+  "suite_count": 6,
+  "case_count": 16,
+  "suites": [
+    {
+      "id": 2183,
+      "parent_id": 18,
+      "title": "Incident Prevention"
+    },
+    {
+      "id": 2184,
+      "parent_id": 2183,
+      "title": "https://manabie.atlassian.net/browse/LT-91388"
+    },
+    {
+      "id": 2185,
+      "parent_id": 2183,
+      "title": "https://manabie.atlassian.net/browse/LT-87886"
+    },
+    {
+      "id": 2186,
+      "parent_id": 2183,
+      "title": "Verify migrated student/parent"
+    },
+    {
+      "id": 2319,
+      "parent_id": 2183,
+      "title": "https://manabie.atlassian.net/browse/LT-95760"
+    },
+    {
+      "id": 2350,
+      "parent_id": 2183,
+      "title": "https://manabie.atlassian.net/browse/LT-95646"
+    }
+  ],
+  "cases": [
+    {
+      "id": 15467,
+      "title": "Decrease lesson time with this and the following",
+      "suite_id": 2183,
+      "suite_title": "Incident Prevention",
+      "suite_parent_id": 18,
+      "severity": 0,
+      "priority": 0,
+      "tags": []
+    },
+    {
+      "id": 14019,
+      "title": "User has assigned a past class and create a recurring past lesson",
+      "suite_id": 2184,
+      "suite_title": "https://manabie.atlassian.net/browse/LT-91388",
+      "suite_parent_id": 2183,
+      "severity": 0,
+      "priority": 0,
+      "tags": []
+    },
+    {
+      "id": 15454,
+      "title": "[Nichibei] Assign a new trial student to an one-time lesson",
+      "suite_id": 2185,
+      "suite_title": "https://manabie.atlassian.net/browse/LT-87886",
+      "suite_parent_id": 2183,
+      "severity": 3,
+      "priority": 0,
+      "tags": []
+    },
+    {
+      "id": 15455,
+      "title": "Student submit attendance in a lesson that has multiple students",
+      "suite_id": 2186,
+      "suite_title": "Verify migrated student/parent",
+      "suite_parent_id": 2183,
+      "severity": 0,
+      "priority": 0,
+      "tags": []
+    },
+    {
+      "id": 15456,
+      "title": "Parent submit attendance in a lesson that has multiple students",
+      "suite_id": 2186,
+      "suite_title": "Verify migrated student/parent",
+      "suite_parent_id": 2183,
+      "severity": 0,
+      "priority": 0,
+      "tags": []
+    },
+    {
+      "id": 15457,
+      "title": "Generate zoom link with migrated student",
+      "suite_id": 2186,
+      "suite_title": "Verify migrated student/parent",
+      "suite_parent_id": 2183,
+      "severity": 0,
+      "priority": 0,
+      "tags": []
+    },
+    {
+      "id": 16248,
+      "title": "Verify Accept/Decline section visible when Allow Response = Parent only",
+      "suite_id": 2186,
+      "suite_title": "Verify migrated student/parent",
+      "suite_parent_id": 2183,
+      "severity": 0,
+      "priority": 0,
+      "tags": []
+    },
+    {
+      "id": 16249,
+      "title": "Migrated student can join live lesson",
+      "suite_id": 2186,
+      "suite_title": "Verify migrated student/parent",
+      "suite_parent_id": 2183,
+      "severity": 0,
+      "priority": 0,
+      "tags": []
+    },
+    {
+      "id": 16250,
+      "title": "Prevent creating > 1 event participant record when user using switch account (parent <-> parent)",
+      "suite_id": 2186,
+      "suite_title": "Verify migrated student/parent",
+      "suite_parent_id": 2183,
+      "severity": 0,
+      "priority": 0,
+      "tags": []
+    },
+    {
+      "id": 16251,
+      "title": "Prevent creating > 1 event participant record when user using switch account (parent <-> student)",
+      "suite_id": 2186,
+      "suite_title": "Verify migrated student/parent",
+      "suite_parent_id": 2183,
+      "severity": 0,
+      "priority": 0,
+      "tags": []
+    },
+    {
+      "id": 16252,
+      "title": "Prevent creating > 1 event participant record when user using switch account (student<-> student)",
+      "suite_id": 2186,
+      "suite_title": "Verify migrated student/parent",
+      "suite_parent_id": 2183,
+      "severity": 0,
+      "priority": 0,
+      "tags": []
+    },
+    {
+      "id": 16714,
+      "title": "Clear the Attendance Note in SF",
+      "suite_id": 2319,
+      "suite_title": "https://manabie.atlassian.net/browse/LT-95760",
+      "suite_parent_id": 2183,
+      "severity": 0,
+      "priority": 0,
+      "tags": []
+    },
+    {
+      "id": 17111,
+      "title": "Cancel oder - Create again with same location and other AY within 2m - Calculated total session count correctly",
+      "suite_id": 2350,
+      "suite_title": "https://manabie.atlassian.net/browse/LT-95646",
+      "suite_parent_id": 2183,
+      "severity": 0,
+      "priority": 0,
+      "tags": []
+    },
+    {
+      "id": 17112,
+      "title": "Update slot - Create again with same location and other AY within 2m - Calculated total session count correctly",
+      "suite_id": 2350,
+      "suite_title": "https://manabie.atlassian.net/browse/LT-95646",
+      "suite_parent_id": 2183,
+      "severity": 0,
+      "priority": 0,
+      "tags": []
+    },
+    {
+      "id": 17113,
+      "title": "Void order - Create again with same location and other AY within 2m - Calculated total session count correctly",
+      "suite_id": 2350,
+      "suite_title": "https://manabie.atlassian.net/browse/LT-95646",
+      "suite_parent_id": 2183,
+      "severity": 0,
+      "priority": 0,
+      "tags": []
+    },
+    {
+      "id": 17114,
+      "title": "Update course - Create again with same location and other AY within 2m - Calculated total session count correctly",
+      "suite_id": 2350,
+      "suite_title": "https://manabie.atlassian.net/browse/LT-95646",
+      "suite_parent_id": 2183,
+      "severity": 0,
+      "priority": 0,
+      "tags": []
+    }
+  ]
+}

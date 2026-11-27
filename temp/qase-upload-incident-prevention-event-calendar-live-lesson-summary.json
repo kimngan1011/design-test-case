@@ -1,0 +1,84 @@
+{
+  "project": "PX",
+  "parentSuiteId": 2183,
+  "suite": {
+    "id": 3569,
+    "title": "Incident Prevention - Event Calendar Live Lesson Lesson-Learn",
+    "created": true
+  },
+  "created": [
+    {
+      "id": 28764,
+      "title": "[Incident Prevention] Live Lesson - Provider token refresh before starting from Calendar or BO",
+      "suite_id": 3569
+    },
+    {
+      "id": 28765,
+      "title": "[Incident Prevention] Live Lesson - Reconnect and shared-session stability",
+      "suite_id": 3569
+    },
+    {
+      "id": 28766,
+      "title": "[Incident Prevention] Live Lesson - Whiteboard poll pen and text latency guard",
+      "suite_id": 3569
+    },
+    {
+      "id": 28767,
+      "title": "[Incident Prevention] Zoom - One-way sync regeneration and stale link handling",
+      "suite_id": 3569
+    },
+    {
+      "id": 28768,
+      "title": "[Incident Prevention] Calendar Lesson - Published/imported lesson has Student Sessions",
+      "suite_id": 3569
+    },
+    {
+      "id": 28769,
+      "title": "[Incident Prevention] Calendar Lesson - Lesson Allocation lifecycle does not mislink or silently remove sessions",
+      "suite_id": 3569
+    },
+    {
+      "id": 28770,
+      "title": "[Incident Prevention] Calendar Lesson - Location report publish and student-session consistency",
+      "suite_id": 3569
+    },
+    {
+      "id": 28771,
+      "title": "[Incident Prevention] Calendar Lesson - Recurring/full-year import duplicate and partial-failure guard",
+      "suite_id": 3569
+    },
+    {
+      "id": 28772,
+      "title": "[Incident Prevention] Event Booking - Org config internal/external route and direct link matrix",
+      "suite_id": 3569
+    },
+    {
+      "id": 28773,
+      "title": "[Incident Prevention] Event Booking - Search/list limit and target segment query scale",
+      "suite_id": 3569
+    },
+    {
+      "id": 28774,
+      "title": "[Incident Prevention] Event Booking - Participant idempotency under account switching and concurrency",
+      "suite_id": 3569
+    },
+    {
+      "id": 28775,
+      "title": "[Incident Prevention] Lesson-Learn - Large course study plan update is batched and idempotent",
+      "suite_id": 3569
+    },
+    {
+      "id": 28776,
+      "title": "[Incident Prevention] Lesson-Learn - Multi-tab learning time and stale session guard",
+      "suite_id": 3569
+    },
+    {
+      "id": 28777,
+      "title": "[Incident Prevention] Release and Config - Feature flag hotfix job and provider SDK guard",
+      "suite_id": 3569
+    }
+  ],
+  "skippedDuplicates": [],
+  "total": 14,
+  "csvPath": "epics/cross-domain/INC-20260921-incident-prevention-event-calendar-live-lesson/test-cases/incident-prevention-event-calendar-live-lesson.csv"
+}

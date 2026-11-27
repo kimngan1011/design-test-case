@@ -1,0 +1,109 @@
+{
+ "id": 356,
+ "title": "[Q4-2026][Scheduling] Automation Test",
+ "description": null,
+ "cases_count": 24,
+ "created": "2026-10-02 20:22:02",
+ "updated": "2026-10-11 21:38:58",
+ "created_at": "2026-10-02T20:22:02+07:00",
+ "updated_at": "2026-10-11T21:38:58+07:00",
+ "average_time": 226363,
+ "cases": [
+  {
+   "case_id": 1022,
+   "assignee_id": null
+  },
+  {
+   "case_id": 18384,
+   "assignee_id": null
+  },
+  {
+   "case_id": 19016,
+   "assignee_id": null
+  },
+  {
+   "case_id": 19017,
+   "assignee_id": null
+  },
+  {
+   "case_id": 19117,
+   "assignee_id": null
+  },
+  {
+   "case_id": 19119,
+   "assignee_id": null
+  },
+  {
+   "case_id": 19120,
+   "assignee_id": null
+  },
+  {
+   "case_id": 19121,
+   "assignee_id": null
+  },
+  {
+   "case_id": 19129,
+   "assignee_id": null
+  },
+  {
+   "case_id": 19232,
+   "assignee_id": null
+  },
+  {
+   "case_id": 21484,
+   "assignee_id": null
+  },
+  {
+   "case_id": 29677,
+   "assignee_id": null
+  },
+  {
+   "case_id": 29678,
+   "assignee_id": null
+  },
+  {
+   "case_id": 29679,
+   "assignee_id": null
+  },
+  {
+   "case_id": 29680,
+   "assignee_id": null
+  },
+  {
+   "case_id": 29681,
+   "assignee_id": null
+  },
+  {
+   "case_id": 29682,
+   "assignee_id": null
+  },
+  {
+   "case_id": 29683,
+   "assignee_id": null
+  },
+  {
+   "case_id": 29684,
+   "assignee_id": null
+  },
+  {
+   "case_id": 29685,
+   "assignee_id": null
+  },
+  {
+   "case_id": 29686,
+   "assignee_id": null
+  },
+  {
+   "case_id": 29687,
+   "assignee_id": null
+  },
+  {
+   "case_id": 29688,
+   "assignee_id": null
+  },
+  {
+   "case_id": 29689,
+   "assignee_id": null
+  }
+ ]
+}

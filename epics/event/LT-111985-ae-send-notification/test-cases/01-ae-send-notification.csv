@@ -1,0 +1,65 @@
+v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+,,,,,,,,,,,,,,,,,,,,,,[Koyu2] Core | Activity Event | Send Notification to Participants,1,,
+,"Activity Event – Send Notifications – Modal – Open from Event Participants menu – Send Via, Recipients, Participants summary shown","PRD 2587918626 AC 01.1, 01.4, 02.2, 02.3, 01.15.","- HQ or CM Staff is logged in to Salesforce.
+- Activity Event AE-S01 (Send To = Student only) has 2 student participants ST-01 and ST-02.",,LT-111985;Koyu;Core;Event;Notification,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Open AE-S01 › Event Participants ▾ › Send Notifications.""
+2. ""Check the Recipients section.""
+3. ""Check the Participants section.""
+4. ""Check the Content editor toolbar.""","1. ""The Send Notification modal opens.""
+2. ""It shows the AE Send To value (Student only) with the subtext ""Based on Activity Event settings.""""
+3. ""Summary row reads ""2 of 2 participants selected · All locations · Edit selection"".""
+4. ""There is no Insert link / Add Booking button.""","1. """"
+2. """"
+3. """"
+4. """"",,,,,[Koyu2] Core | Activity Event | Send Notification to Participants,,,
+,Activity Event – Send Notifications – Select Participants – Columns and Location filter only,"AC 02.12, 02.13 (no Activity Event column/filter).",- Same as previous case.,,LT-111985;Koyu;Core;Event;Notification,medium,minor,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""In the modal click Edit selection.""
+2. ""Check the table columns.""
+3. ""Open Filter.""","1. ""Select Participants modal opens with all students selected (2 of 2 selected).""
+2. ""Columns: checkbox, Student Name, Phonetic Name, Grade, Email, Location, School. No Activity Event column.""
+3. ""Only a Location filter is available.""","1. """"
+2. """"
+3. """"",,,,,[Koyu2] Core | Activity Event | Send Notification to Participants,,,
+,Activity Event – Send Notifications – Select Participants – Deselect all – Apply blocked; Cancel keeps summary,"AC 02.7, 02.15.",- Same as previous case.,,LT-111985;Koyu;Core;Event;Notification,medium,minor,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""In Select Participants, untick ST-01 and ST-02.""
+2. ""Click Cancel.""","1. ""Counter shows 0 of 2 selected and Apply is disabled.""
+2. ""The selection modal closes and the summary row is unchanged (2 of 2).""","1. """"
+2. """"",,,,,[Koyu2] Core | Activity Event | Send Notification to Participants,,,
+,Activity Event – Send Notifications – Validation – No channel / no title / no content – Send blocked,BR-03. Note: build also requires Content (PRD lists Title only) — confirm with PO.,- Same as previous case.,,LT-111985;Koyu;Core;Event;Notification,medium,minor,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Click Send with nothing filled.""
+2. ""Tick In-app user, leave Title and Content empty, click Send.""
+3. ""Enter Title only and click Send.""","1. ""Send Via shows ""Complete this field.""; nothing is sent.""
+2. ""Title shows ""Complete this field.""; nothing is sent.""
+3. ""Per PRD the notification is sent; current build shows ""Title and Content are required"" (to confirm).""","1. """"
+2. """"
+3. """"",,,,,[Koyu2] Core | Activity Event | Send Notification to Participants,,,
+,Activity Event – Send Notifications – In-app – All participants sent – Modal closes with success message,"AC 01.5, 01.6, BR-10.",- AE-S01 (Send To = Student only); ST-01 and ST-02 have Learner App accounts.,,LT-111985;Koyu;Core;Event;Notification,high,critical,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Open Send Notifications, tick In-app user, enter Title and Content, click Send.""
+2. ""Wait for the result.""","1. ""Send button is disabled while sending.""
+2. ""Modal closes; toast ""Notification sent to 2 participant(s). See Activity Event Chatter for notification history.""""","1. """"
+2. """"",,,,,[Koyu2] Core | Activity Event | Send Notification to Participants,,,
+,Activity Event – Send Notifications – After success – Notification Status updated per participant,"AC 01.8, BR-06.",- A notification was sent successfully from AE-S01 to ST-01 and ST-02.,,LT-111985;Koyu;Core;Event;Notification,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Open AE-S01 Event Participants list, check the Notification Status column.""","1. ""Each participant shows ""Sent <date> <time>"" (JP: 送付済 <date> <time>).""","1. """"",,,,,[Koyu2] Core | Activity Event | Send Notification to Participants,,,
+,Activity Event – Send Notifications – After success – Chatter post on the Activity Event,"AC 01.7, 04.1–04.3, BR-05.",- A notification was sent successfully from AE-S01.,,LT-111985;Koyu;Core;Event;Notification,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Open AE-S01 › Chatter tab.""
+2. ""Check the latest post.""","1. ""The Chatter tab is available on the Activity Event page.""
+2. ""Post shows sent count, Recipients, Sent via, Message title and preview (~150 chars).""","1. """"
+2. """"",,,,,[Koyu2] Core | Activity Event | Send Notification to Participants,,,
+,Activity Event – Send Notifications – Learner App – Student receives in-app notification – View More Details opens the event,"AC 01.9, BR-07.",- A notification was sent from AE-S01 to ST-01 via In-app.,,LT-111985;Koyu;Core;Event;Notification,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""ST-01 opens Learner App › Notifications.""
+2. ""Open it and tap View More Details.""","1. ""The notification with the entered title and content is listed.""
+2. ""Event detail page of AE-S01 opens.""","1. """"
+2. """"",,,,,[Koyu2] Core | Activity Event | Send Notification to Participants,,,
+,Activity Event – Send Notifications – Send To Parent – Only the default parent receives the notification,BR-02.,"- AE-P01 (Send To = Parent only) has ST-01 as participant.
+- ST-01 has 2 parents: PA-01 (Default Parent) and PA-02 (not default).",,LT-111985;Koyu;Core;Event;Notification,high,critical,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Send an In-app notification from AE-P01 to ST-01.""
+2. ""PA-01 opens Learner App › Notifications.""
+3. ""PA-02 opens Learner App › Notifications.""","1. ""Send succeeds.""
+2. ""The notification is received.""
+3. ""No notification is received.""","1. """"
+2. """"
+3. """"",,,,,[Koyu2] Core | Activity Event | Send Notification to Participants,,,
+,Activity Event – Send Notifications – Send To Parent & Student – Student without default parent – Partial failure shown and failed participant auto-selected,"AC 01.11, 01.12, 01.13, BR-09, BR-10, BR-11.",- AE-PS01 (Send To = Parent & Student) has ST-01 (default parent PA-01) and ST-02 (no default parent).,,LT-111985;Koyu;Core;Event;Notification,high,critical,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Send In-app notification to both.""
+2. ""Check the summary row.""
+3. ""Check Notification Status.""","1. ""Modal stays open: ""Sent to 1 participant(s). Failed for 1:"" listing ST-02 with In-app user · No default parent.""
+2. """"1 of 2 participants selected · Failed only · Edit selection""; Title, Content and Send Via kept.""
+3. ""ST-01 updated; ST-02 not updated.""","1. """"
+2. """"
+3. """"",,,,,[Koyu2] Core | Activity Event | Send Notification to Participants,,,
+,Activity Event – Send Notifications – Partial failure – Chatter post lists failed participants with channel and reason,"BR-05 failed line, AC 04.3.",- Partial failure from previous case.,,LT-111985;Koyu;Core;Event;Notification,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Open AE-PS01 Chatter.""","1. ""Post shows ""Failed: 1 participant(s) — <ST-02> (In-app user: No default parent)"" and Recipients = Parent (default parent) and Student.""","1. """"",,,,,[Koyu2] Core | Activity Event | Send Notification to Participants,,,
+,"Activity Event – Send Notifications – Re-send to failed only – All failed – Error alert, no Chatter, no status update","AC 01.11 total failure, AC 04.4.","- After a partial failure, only ST-02 (no default parent) is selected.",,LT-111985;Koyu;Core;Event;Notification,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Click Send again.""
+2. ""Check Chatter and Notification Status.""","1. ""Alert ""There is something wrong. Please try again"" is shown; modal stays open.""
+2. ""No new Chatter post; ST-02 status not updated.""","1. """"
+2. """"",,,,,[Koyu2] Core | Activity Event | Send Notification to Participants,,,
+,Activity Event – Send Notifications – Email – Participant without email address – Failure reason No email address,"BR-11, AC 01.3.","- AE-S01 (Student only): ST-01 has an email, ST-02 has none. Org-wide sender address is verified.",,LT-111985;Koyu;Core;Event;Notification,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Send via Email to both.""","1. ""ST-01 email sent with note ""Please do not reply to this email…""; ST-02 listed as Email · No email address.""","1. """"",,,,,[Koyu2] Core | Activity Event | Send Notification to Participants,,,

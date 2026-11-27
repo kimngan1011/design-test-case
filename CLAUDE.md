@@ -73,6 +73,7 @@ Import to Qase: https://app.qase.io/project/PX?suite=YYYY
 - Data bus schemas (`temp/*.json`): `.claude/references/data-bus-schemas.md`
 - Test case design rules: `.claude/references/test-case-rules.md`
 - Coverage rules + edge-case checklist: `.claude/references/coverage-rules.md` + `coverage-edge-case-checklist.md`
+- Manual case execution (precondition gate — verify EVERY precondition line before step 1): `.claude/references/manual-execution-rules.md`
 
 ## MCP Tools Available
 

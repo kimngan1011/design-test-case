@@ -1,0 +1,146 @@
+{
+  "ticket_id": "LT-108384",
+  "assessment_date": "2026-11-13",
+  "incidents_checked": 12,
+  "relevant_incidents": [
+    {
+      "incident_title": "Nichibei — Student Sessions Missing LA → Points Not Deducted",
+      "incident_date": "2026-03-04",
+      "source_file": "knowledge/domain-knowledge/scheduling/lesson-learned/oop.md",
+      "entity_overlap": [
+        "student session",
+        "lesson allocation",
+        "consumed points"
+      ],
+      "operation_overlap": [
+        "assign",
+        "deduct"
+      ],
+      "relevance_reason": "Same Nichibei point ledger. Points and sessions must stay consistent. The current OOP recurring code updates LA Consumed_Points__c before inserting student sessions with allOrNone=false, and Lesson_Consume_Point__c rows are created only for sessions that inserted successfully.",
+      "risk_statement": "In multi-lesson assign (N students × M lessons, plus Next X), one failed session insert (validation, duplicate rule, lock) leaves the LA charged with no session and no Lesson_Consume_Point row. This is the inverse of the 2026-03-04 incident: points are deducted but no lesson is taken. Refund (revertConsumedPoints) sums Lesson_Consume_Point rows, so the leaked points can never be refunded.",
+      "guardrail_recommendation": "After every assign or remove: for each LA, Consumed_Points__c must equal SUM(Lesson_Consume_Point__c.Consumed_Points__c); every new Standard session must have ≥1 consume row whose total equals the lesson cost. Ask dev whether the OOP bulk path is all-or-nothing per (student, lesson).",
+      "tag": "[LESSON-LEARNED RISK]"
+    },
+    {
+      "incident_title": "Aso — Duplicate Student Sessions from Manual Assign + Auto Assign",
+      "incident_date": "2026-04-13",
+      "source_file": "knowledge/domain-knowledge/scheduling/lesson-learned/core.md",
+      "entity_overlap": [
+        "student session"
+      ],
+      "operation_overlap": [
+        "bulk assign",
+        "assign"
+      ],
+      "relevance_reason": "Multi-lesson assign is a third session-creating path, next to single assign and auto-assign by class. The LWC fires the teacher and student calls in parallel, and the toast says 'Changes will be applied shortly'. LT-99228 already reported duplicates caused by background processing.",
+      "risk_statement": "For Nichibei a duplicate session also means a double charge: two consume records for the same lesson. OOP dedupe checks only students already in the lesson at query time, with no lock on the session side. Double-click on Assign, two staff assigning overlapping lessons, or Following/Next X overlapping with already-selected lessons in the same call could create duplicates and charge twice.",
+      "guardrail_recommendation": "Test: (1) select L1 and L2 of the same chain with Following → each lesson assigned and charged once; (2) the student is already in some lessons → skipped, not charged; (3) double-click Assign or two tabs → no duplicate and no double charge. Ask whether the OOP path relies on Unique_Key__c / a duplicate rule.",
+      "tag": "[LESSON-LEARNED RISK]"
+    },
+    {
+      "incident_title": "Aso — Duplicate Students on Lesson Copy Due to Missing Unique_Key__c Backfill",
+      "incident_date": "2026-06-18",
+      "source_file": "knowledge/domain-knowledge/scheduling/lesson-learned/core.md",
+      "entity_overlap": [
+        "student session"
+      ],
+      "operation_overlap": [
+        "bulk assign"
+      ],
+      "relevance_reason": "Core bulkAssignStudentsToLessons (Track B, non-Nichibei tenants) removes duplicates only by Unique_Key__c IN (lesson_student). Sessions without the key are not detected.",
+      "risk_statement": "On tenants or legacy sessions where Unique_Key__c is blank (pre-LT-104284 data, sessions created by older imports), multi-lesson assign could add the same student twice to a lesson.",
+      "guardrail_recommendation": "Track B regression: assign a student who already has a session in one of the selected lessons (including an old or imported session) → no duplicate row. Confirm with dev that the LT-104284 backfill covers all tenants.",
+      "tag": "[LESSON-LEARNED RISK]"
+    },
+    {
+      "incident_title": "Renseikai — Published Lesson Missing Student Sessions Due to Salesforce 10,000-Record Bulk Write Limit",
+      "incident_date": "2026-08-18",
+      "source_file": "knowledge/domain-knowledge/scheduling/lesson-learned/core.md",
+      "entity_overlap": [
+        "student session",
+        "lesson"
+      ],
+      "operation_overlap": [
+        "bulk assign"
+      ],
+      "relevance_reason": "Multi-lesson × multi-student × Following/Next X multiplies the records written. The OOP path writes sessions, LA updates and consume rows (one per LA split) in one synchronous transaction. Core inserts in batches of 50 with allOrNone=false, so failures stay silent.",
+      "risk_statement": "Large selections (for example 30 students × 10 lessons × Following of 40 lessons) could hit the DML, CPU or SOQL limits. In the OOP path this rolls back or fails part-way. Since the toast is fixed ('assigned successfully… applied shortly'), the user may see success while nothing or only part was assigned.",
+      "guardrail_recommendation": "Add a volume case per track. Assert the session count and the points ledger after the toast. Ask for the max selection limit and for the error behaviour when a limit is hit.",
+      "tag": "[LESSON-LEARNED RISK]"
+    },
+    {
+      "incident_title": "Renseikai — Manually-Assigned Student Sessions Auto-Removed by Class-Assignment Re-Scan Logic",
+      "incident_date": "2026-08-19",
+      "source_file": "knowledge/domain-knowledge/scheduling/lesson-learned/core.md",
+      "entity_overlap": [
+        "student session",
+        "lesson allocation"
+      ],
+      "operation_overlap": [
+        "assign",
+        "unassign"
+      ],
+      "relevance_reason": "Sessions created by multi-assign are manual (Assigned_Lesson__c=true). For Nichibei, any removal of a session must refund points (Ac 01.11). A system removal path (re-scan, LA duration update) may not call revertConsumedPoints.",
+      "risk_statement": "If a background flow deletes Nichibei sessions created by multi-assign, the points may stay consumed with no lesson. MANACS-2530 (open) shows that remove on the Nichibei calendar already behaves unexpectedly (duplicate lessons appeared).",
+      "guardrail_recommendation": "Ask: which removal paths refund points (calendar remove, lesson detail remove, cancel lesson, LA update/archive, re-scan)? Test that refund goes to the original LA, split across several LAs exactly as charged.",
+      "tag": "[LESSON-LEARNED RISK]"
+    },
+    {
+      "incident_title": "Cross-Domain — Incident Prevention Patterns for Event, Calendar, Live Lesson, and Lesson-Learn Flows",
+      "incident_date": "2026-09-21",
+      "source_file": "knowledge/domain-knowledge/scheduling/lesson-learned/core.md",
+      "entity_overlap": [
+        "student session",
+        "lesson allocation",
+        "calendar"
+      ],
+      "operation_overlap": [
+        "assign",
+        "bulk assign"
+      ],
+      "relevance_reason": "The guideline asks calendar tests to cover recurring edits, imported lessons, Student Session integrity and LA side effects, and to assert downstream records rather than the toast alone.",
+      "risk_statement": "Asserting only the UI toast would miss point leaks, duplicate sessions and partial assignment, because the success toast is fixed and processing is async.",
+      "guardrail_recommendation": "Every multi-assign case asserts the downstream records: Student Session rows, Lesson_Consume_Point rows, LA Consumed/Remaining/Total Remaining (Nichibei), and LA assigned count / Over Assigned status (core). Also cover lessons created by import.",
+      "tag": "[LESSON-LEARNED RISK]"
+    },
+    {
+      "incident_title": "MANACS-2530 — Nichibei duplicate lessons after removing a student on Lesson Calendar (open incident, not yet in lesson-learned files)",
+      "incident_date": "2026-08-14",
+      "source_file": "Jira MANACS-2530",
+      "entity_overlap": [
+        "student session",
+        "lesson"
+      ],
+      "operation_overlap": [
+        "unassign"
+      ],
+      "relevance_reason": "Same tenant, same screen (SF Lesson Calendar), and the remove/refund path that Ac 01.11 relies on.",
+      "risk_statement": "An unresolved root cause in remove-from-calendar on Nichibei could mix with the multi-lesson refund flow, producing wrong refunds or duplicated lessons.",
+      "guardrail_recommendation": "Ask for the status and root cause of MANACS-2530 before UAT. Include remove-after-multi-assign on the calendar in the regression run.",
+      "tag": "[LESSON-LEARNED RISK]"
+    }
+  ],
+  "no_match_incidents": [
+    {
+      "incident_title": "Aver — Lesson Report PDF Shows Homework Weeks in Wrong Order",
+      "reason_not_relevant": "Report PDF date ordering; no assign/points overlap."
+    },
+    {
+      "incident_title": "Core — Teacher List Filter Fails Silently (SOQL 2 Semi-Join Limit)",
+      "reason_not_relevant": "Teacher list filter query; multi-assign does not change the filter. The only shared idea is silent errors, already covered by the cross-domain entry."
+    },
+    {
+      "incident_title": "Core — Calendar Grid May Hit the 50,000 Query-Row Limit",
+      "reason_not_relevant": "Calendar grid loading, not the assign operation."
+    },
+    {
+      "incident_title": "Core — BO Lesson List Filter Chain Location → Course → Class",
+      "reason_not_relevant": "BO lesson list filters; the epic is SF Calendar assign only."
+    },
+    {
+      "incident_title": "Core — Paged Lists Stop at ~2,000 Rows (OFFSET)",
+      "reason_not_relevant": "The calendar Student/Teacher list used by multi-assign is first-200 by design, not OFFSET paged; the Add Student popup is out of scope."
+    }
+  ],
+  "summary": "7 relevant (6 from lesson-learned files + open incident MANACS-2530). Main risks: (1) points and sessions getting out of sync in the OOP path (points deducted before an allOrNone=false insert → leaked points that cannot be refunded); (2) duplicate session = double charge under parallel/async calls; (3) core Track B dedupe relies only on Unique_Key__c; (4) volume limits hidden behind the fixed success toast; (5) removal paths that skip the refund, including open MANACS-2530. Every case must assert downstream records, not the toast."
+}

@@ -1,0 +1,147 @@
+{
+  "project": "PX",
+  "csvPath": "epics/OOP/aver/LT-105354-aver-lesson-report-improvements/test-cases/aver-lesson-report-improvements.csv",
+  "title": "LT-105354 - Aver lesson report improvement items",
+  "run": {
+    "id": 3494,
+    "url": "https://app.qase.io/run/PX/dashboard/3494",
+    "caseCount": 27
+  },
+  "cases": [
+    {
+      "id": 27366,
+      "title": "[Aver] Lesson Report PDF - Long textbook name - Japanese text wraps without duplicated characters",
+      "suite": "[Aver] Lesson Report Improvements - PDF Rendering and Layout"
+    },
+    {
+      "id": 27367,
+      "title": "[Aver] Lesson Report PDF - Multiple long textbook rows - All rows remain readable",
+      "suite": "[Aver] Lesson Report Improvements - PDF Rendering and Layout"
+    },
+    {
+      "id": 27368,
+      "title": "[Aver] Lesson Report PDF - Next Week Homework - Remark displayed under textbook name",
+      "suite": "[Aver] Lesson Report Improvements - PDF Rendering and Layout"
+    },
+    {
+      "id": 27369,
+      "title": "[Aver] Lesson Report PDF - Long textbook and long remark - Same homework item remains aligned",
+      "suite": "[Aver] Lesson Report Improvements - PDF Rendering and Layout"
+    },
+    {
+      "id": 27370,
+      "title": "[Aver] Breakthrough Test - Next Time - Next lesson Today's Result prefilled",
+      "suite": "[Aver] Lesson Report Improvements - BO Copy Forward"
+    },
+    {
+      "id": 27371,
+      "title": "[Aver] Breakthrough Test - Same student different schedule - Today's Result ignores unrelated lesson",
+      "suite": "[Aver] Lesson Report Improvements - BO Copy Forward"
+    },
+    {
+      "id": 27372,
+      "title": "[Aver] Breakthrough Test - Existing Today's Result - Value is not overwritten silently",
+      "suite": "[Aver] Lesson Report Improvements - BO Copy Forward"
+    },
+    {
+      "id": 27373,
+      "title": "[Aver] Next Week Homework - Same textbook added to next lesson - Remarks copied",
+      "suite": "[Aver] Lesson Report Improvements - BO Copy Forward"
+    },
+    {
+      "id": 27374,
+      "title": "[Aver] Next Week Homework - Edited remark - Following lesson receives latest value",
+      "suite": "[Aver] Lesson Report Improvements - BO Copy Forward"
+    },
+    {
+      "id": 27375,
+      "title": "[Aver] Next Week Homework - Different textbook - Remarks not copied",
+      "suite": "[Aver] Lesson Report Improvements - BO Copy Forward"
+    },
+    {
+      "id": 27376,
+      "title": "[Aver] Instructor's Comment 3 - Previous lesson value - Next lesson prefilled and editable",
+      "suite": "[Aver] Lesson Report Improvements - BO Copy Forward"
+    },
+    {
+      "id": 27377,
+      "title": "[Aver] Instructor's Comment 3 - Edited value - Following lesson uses latest same-schedule comment",
+      "suite": "[Aver] Lesson Report Improvements - BO Copy Forward"
+    },
+    {
+      "id": 27378,
+      "title": "[Aver] Edit Lesson Report - Previous Week Homework - Add and edit controls hidden",
+      "suite": "[Aver] Lesson Report Improvements - Edit Restrictions and Date Format"
+    },
+    {
+      "id": 27379,
+      "title": "[Aver] Edit Lesson Report - Previous Week Homework field - Direct edit is blocked",
+      "suite": "[Aver] Lesson Report Improvements - Edit Restrictions and Date Format"
+    },
+    {
+      "id": 27380,
+      "title": "[Aver] Add Homework Dialog - Normal date range - Year hidden in Japanese format",
+      "suite": "[Aver] Lesson Report Improvements - Edit Restrictions and Date Format"
+    },
+    {
+      "id": 27381,
+      "title": "[Aver] Add Homework Dialog - Cross-year date range - Year still hidden",
+      "suite": "[Aver] Lesson Report Improvements - Edit Restrictions and Date Format"
+    },
+    {
+      "id": 27382,
+      "title": "[Aver] Student App PDF - Second lesson in month - Title shows monthly count",
+      "suite": "[Aver] Lesson Report Improvements - Student App PDF Monthly Count"
+    },
+    {
+      "id": 27383,
+      "title": "[Aver] Student App PDF - First lesson of next month - Monthly count resets",
+      "suite": "[Aver] Lesson Report Improvements - Student App PDF Monthly Count"
+    },
+    {
+      "id": 27384,
+      "title": "[Aver] Student App PDF - Same date multiple students - Monthly count calculated per student",
+      "suite": "[Aver] Lesson Report Improvements - Student App PDF Monthly Count"
+    },
+    {
+      "id": 27385,
+      "title": "[Aver] Lesson List - Next Lesson column - Column visible and populated",
+      "suite": "[Aver] Lesson Report Improvements - Lesson List Next Lesson"
+    },
+    {
+      "id": 27386,
+      "title": "[Aver] Customizable Columns - Next Lesson - Column can be selected",
+      "suite": "[Aver] Lesson Report Improvements - Lesson List Next Lesson"
+    },
+    {
+      "id": 27387,
+      "title": "[Aver] Lesson List - Next Lesson hyperlink - Clicking opens next lesson",
+      "suite": "[Aver] Lesson Report Improvements - Lesson List Next Lesson"
+    },
+    {
+      "id": 27388,
+      "title": "[Aver] Lesson List - Last lesson in schedule - Next Lesson has no clickable value",
+      "suite": "[Aver] Lesson Report Improvements - Lesson List Next Lesson"
+    },
+    {
+      "id": 27389,
+      "title": "[Aver] Lesson List - Same student different schedule - Next Lesson uses same Lesson Schedule",
+      "suite": "[Aver] Lesson Report Improvements - Lesson List Next Lesson"
+    },
+    {
+      "id": 27390,
+      "title": "[Aver] Previous and Next logic - Homework source - Same Lesson Schedule selected",
+      "suite": "[Aver] Lesson Report Improvements - Same Schedule Regression"
+    },
+    {
+      "id": 27391,
+      "title": "[Aver] Previous and Next logic - Lesson Report navigation - Same Lesson Schedule selected",
+      "suite": "[Aver] Lesson Report Improvements - Same Schedule Regression"
+    },
+    {
+      "id": 27392,
+      "title": "[Aver] Published Lesson Report - Copy-forward source exists - Published edit validation unchanged",
+      "suite": "[Aver] Lesson Report Improvements - Same Schedule Regression"
+    }
+  ]
+}

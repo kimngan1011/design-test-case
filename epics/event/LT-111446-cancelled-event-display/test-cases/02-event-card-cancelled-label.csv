@@ -1,0 +1,41 @@
+v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+,,,,,,,,,,,,,,,,,,,,3956,3954,Booking System – Activity Event Card – Cancelled Label,1,,
+,Booking System – Activity Event Card – Cancelled event – Cancelled label shown before the event name,PBT-3767 Scope 2 — Component — A Cancelled event card shows the Cancelled label before the event name; other cards do not.,"- Student Student 111446A is eligible for Event Master EM-111446-13.
+- EM-111446-13 has Activity Events at location Center A: AE-C16 Cancelled 2026-12-01 10:00 named Winter Camp, AE-P17 Published 2026-12-02 10:00 named Spring Camp.",,LT-111446;Core;Booking System;Activity Event,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Student Student 111446A logs in to the Learner App (language English) and opens EM-111446-13 in the Booking System.""
+2. ""Student reads the Winter Camp card.""
+3. ""Student reads the Spring Camp card.""","1. ""The list shows Spring Camp then Winter Camp.""
+2. ""The label CANCELLED is shown before the name Winter Camp, and the date, time and location are still shown.""
+3. ""No CANCELLED label is shown.""","1. ""today = 2026-11-16""
+2. ""status = Cancelled""
+3. ""status = Published""",,,3956,,Booking System – Activity Event Card – Cancelled Label,,,
+,Booking System – Activity Event Card – Japanese language – Cancelled label shown in Japanese,"PBT-3767 Scope 2 + JP release note — Equivalence Partitioning — The label is translated; the JP release note says 「キャンセル」. Every other status chip on the same widget has a JA text (Completed 完了, Submitted 提出済, Absent 欠席…) and the card's other labels are JA (予約済, イベントは満席です); only `cancelled` is missing in manabie_ui messages_ja.arb → bug LT-116693 (reproduced koyu-extuat 2026-11-27).","- Student Student 111446A is eligible for Event Master EM-111446-13 (Winter Camp is Cancelled).
+- The Learner App language is Japanese.",,LT-111446;Core;Booking System;Activity Event,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Student Student 111446A opens EM-111446-13 in the Booking System.""
+2. ""Student reads the Winter Camp card.""","1. ""The list is shown in Japanese.""
+2. ""The label before the name is the Japanese text confirmed by PO (release note: キャンセル); the English text CANCELLED is not shown.""","1. ""language = ja""
+2. ""expected label = キャンセル (release note)""",,,3956,,Booking System – Activity Event Card – Cancelled Label,,,
+,Booking System – Activity Event Card – Cancelled event that the student reserved – CANCELLED label shown and RESERVED chip hidden,"PBT-3767 Scope 2 + PO confirmation (Slack 2026-11-11, LT-111446 thread: Cancelled card footer hidden — no availability status, no Reserve button, no Reserved chip; same UI for all partners, no feature flag) — Decision Table — Cancelled + reserved combination.","- Student Student 111446A reserved Activity Event AE-C17 (Event Master EM-111446-14, start 2026-12-01 10:00) while it was Published.
+- HQ or CM Staff then set AE-C17 to Cancelled in Salesforce.",,LT-111446;Core;Booking System;Activity Event,medium,minor,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Student Student 111446A opens EM-111446-14 in the Booking System.""
+2. ""Student reads the AE-C17 card.""
+3. ""Student taps the AE-C17 card to expand it.""","1. ""AE-C17 is listed in the Cancelled group.""
+2. ""The CANCELLED label is shown and the RESERVED chip is not shown.""
+3. ""The expanded card shows no RESERVED chip, no availability status and no Reserve button.""","1. ""today = 2026-11-16""
+2. ""reserved = true; status = Cancelled""
+3. """"",,,3956,,Booking System – Activity Event Card – Cancelled Label,,,
+,Booking System – Activity Event Card – Cancelled event with free seats – Capacity message not shown,"PO confirmation (Slack 2026-11-11, LT-111446 thread: Cancelled card footer hidden — no availability status) — Negative — Cancelled cards show no capacity message (Only N capacity left / FULL EVENT CAPACITY) in the card footer. Step 4: the PRD, the thread and Figma say nothing about the Event Capacity row in the expanded card, so the current build is approved by Linh (2026-11-27): the row stays.","- Student Student 111446A is eligible for Event Master EM-111446-15.
+- EM-111446-15 has Activity Events: AE-C18 Cancelled 2026-12-01 10:00 with capacity 10 and 2 participants, AE-P18 Published 2026-12-02 10:00 with capacity 10 and 8 participants.",,LT-111446;Core;Booking System;Activity Event,medium,minor,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Student Student 111446A opens EM-111446-15 in the Booking System.""
+2. ""Student reads the AE-P18 card.""
+3. ""Student reads the AE-C18 card.""
+4. ""Student taps the AE-C18 card to expand it.""","1. ""AE-P18 is shown before AE-C18.""
+2. ""The capacity message Only 2 capacity left is shown.""
+3. ""No capacity message is shown.""
+4. ""The expanded card shows the Event Capacity row with 8 capacity left, and no Reserve button.""","1. ""today = 2026-11-16""
+2. ""capacity 10 - 8 = 2""
+3. ""capacity 10 - 2 = 8; status = Cancelled""
+4. ""capacity 10 - 2 = 8; approved build behavior (staging 2026-11-16)""",,,3956,,Booking System – Activity Event Card – Cancelled Label,,,
+,Booking System – Activity Event Card – Tap a Cancelled event – Student cannot reserve it,"PO confirmation (Slack 2026-11-11, LT-111446 thread: Cancelled card has no Reserve button) — Negative — A Cancelled event cannot be reserved from the Booking System.","- Student Student 111446A is eligible for Event Master EM-111446-13 and has not reserved Winter Camp (Cancelled).
+- The Event Master reservation period is open.",,LT-111446;Core;Booking System;Activity Event,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Student Student 111446A opens EM-111446-13 in the Booking System and taps the Winter Camp card.""
+2. ""HQ or CM Staff opens Winter Camp in Salesforce and opens its participants.""","1. ""The card expands and no Reserve button is shown.""
+2. ""Student 111446A is not a participant of Winter Camp.""","1. ""status = Cancelled""
+2. """"",,,3956,,Booking System – Activity Event Card – Cancelled Label,,,
+,Booking System – Activity Event Card – Long event name on a Cancelled event – Label and name fully readable,PBT-3767 Scope 2 — Component — The label does not cut or overlap a long name.,"- Student Student 111446A is eligible for Event Master EM-111446-16.
+- EM-111446-16 has Cancelled Activity Event AE-C19 (2026-12-01 10:00) with an 80-character name.",,LT-111446;Core;Booking System;Activity Event,low,trivial,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Student Student 111446A opens EM-111446-16 in the Booking System on a 375 px wide phone.""","1. ""The AE-C19 card shows the CANCELLED label and the name wraps onto more lines without overlapping the label or the location.""","1. ""name length = 80 characters""",,,3956,,Booking System – Activity Event Card – Cancelled Label,,,

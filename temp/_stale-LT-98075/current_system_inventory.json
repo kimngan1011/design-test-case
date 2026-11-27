@@ -1,0 +1,190 @@
+{
+  "keywords_searched": [
+    "Event Staff",
+    "Event Staff Detail",
+    "Event Participant",
+    "Event Participant Detail",
+    "Event_Staff__c",
+    "Event_Participant__c",
+    "Staff Role",
+    "Group Number",
+    "Lottery",
+    "Staffing Capacity",
+    "Koyu OOP",
+    "CSV import"
+  ],
+  "search_summary": {
+    "total_files_found": 30,
+    "files_read_in_full": 5,
+    "files_recorded_only": 25
+  },
+  "files_read": [
+    {
+      "path": "epics/OOP/koyu/LT-101737-event-participant-staff-csv-import/spec.md",
+      "relevance_score": 7,
+      "key_business_rules": [
+        "Import AE/Participant/Staff via Data Importer from Event Master buttons",
+        "Upsert by Salesforce ID",
+        "Lottery move = update participant Activity_Event__c",
+        "Row-by-row rejection"
+      ],
+      "related_acs": [
+        "AC4"
+      ],
+      "test_assertions": [
+        "Only core fields covered; no OOP fields in CSV tests"
+      ]
+    },
+    {
+      "path": "epics/OOP/koyu/LT-101737-event-participant-staff-csv-import/test-cases/event-participant-staff-csv-import.md",
+      "relevance_score": 7,
+      "key_business_rules": [
+        "18 cases PX-28145..28162, suite 3530, run 3537"
+      ],
+      "related_acs": [
+        "AC4",
+        "AC1"
+      ],
+      "test_assertions": [
+        "No case imports OOP fields (Group, Role, etc.)"
+      ]
+    },
+    {
+      "path": "epics/OOP/koyu/LT-101735-event-participant-detail-page/test-cases/LT-101735-event-participant-detail-page.md",
+      "relevance_score": 6,
+      "key_business_rules": [
+        "Participant detail opened from Participant List",
+        "Koyu OOP block displayed with exact values (generic, no field list)",
+        "Permission authorized/unauthorized"
+      ],
+      "related_acs": [
+        "AC2"
+      ],
+      "test_assertions": [
+        "Koyu OOP fields: display-only generic check, no edit, no per-field validation; Qase suite 3185"
+      ]
+    },
+    {
+      "path": "epics/event/LT-109454-form-integration-event-master/test-cases/06-sf-participant-detail-status.md",
+      "relevance_score": 4,
+      "key_business_rules": [
+        "Participant detail has Form Submission section"
+      ],
+      "related_acs": [
+        "AC1"
+      ],
+      "test_assertions": [
+        "Participant detail layout must keep Form Submission section after OOP fields added"
+      ]
+    },
+    {
+      "path": "knowledge/e2e-scenario/e2e-scenarios.md",
+      "relevance_score": 4,
+      "key_business_rules": [
+        "E2E-06/07 Event Master setup + participant detail; E2E-08 Koyu flows"
+      ],
+      "related_acs": [
+        "AC1"
+      ],
+      "test_assertions": []
+    }
+  ],
+  "files_noted_only": [
+    {
+      "path": "epics/event/LT-109454-form-integration-event-master/test-cases/07-participant-removal-cascade.md",
+      "relevance_score": 3
+    },
+    {
+      "path": "epics/calendar/LT-102367-event-bulk-collect-attendance-improvement/spec.md",
+      "relevance_score": 3
+    },
+    {
+      "path": "epics/OOP/koyu/LT-94674-cancel-booked-event-update/test-cases/LT-94674-cancel-booked-event-update.csv",
+      "relevance_score": 3
+    },
+    {
+      "path": "epics/OOP/koyu/LT-101737-event-participant-staff-csv-import/test-coverage.md",
+      "relevance_score": 3
+    },
+    {
+      "path": "epics/cross-domain/LT-99546-deduplicate-student-teacher-assignments/test-cases/LT-99546-deduplicate-assignments.md",
+      "relevance_score": 2
+    },
+    {
+      "path": "epics/OOP/koyu/LT-107664-lesson-quiz-total-score/test-coverage.md",
+      "relevance_score": 1
+    }
+  ],
+  "field_behavior_registry": [
+    {
+      "field": "Event Participant Detail page",
+      "behavior": "opens from Participant List; shows Koyu OOP block",
+      "condition": null,
+      "source": "LT-101735 test-cases",
+      "ac_ref": "AC2"
+    },
+    {
+      "field": "Event Participant / Staff CSV import",
+      "behavior": "upsert by Salesforce ID; core fields only tested",
+      "condition": null,
+      "source": "LT-101737 spec",
+      "ac_ref": "AC4"
+    },
+    {
+      "field": "Event_Participant__c.Activity_Event__c",
+      "behavior": "update via CSV = lottery move",
+      "condition": "loss AE → win AE",
+      "source": "LT-101737 spec",
+      "ac_ref": "AC4"
+    },
+    {
+      "field": "Event Participant Form Submission section",
+      "behavior": "visible on participant detail",
+      "condition": "Required Form attached",
+      "source": "LT-109454",
+      "ac_ref": "AC1"
+    },
+    {
+      "field": "Event_Participant__c.Cancellation_Request_Date__c",
+      "behavior": "set by Koyu cancel booked event flow",
+      "condition": "cancel",
+      "source": "LT-94674",
+      "ac_ref": "AC1"
+    },
+    {
+      "field": "Event Staff Detail page",
+      "behavior": "no existing spec / test case in workspace",
+      "condition": null,
+      "source": "search (none)",
+      "ac_ref": "AC2"
+    }
+  ],
+  "e2e_scenarios_relevant": [
+    {
+      "id": "E2E-06",
+      "title": "Event Master — Setup, Activity Event & Calendar",
+      "relevant_steps": [
+        "create EM",
+        "assign staff/students"
+      ],
+      "reason": "OOP fields sit on these records"
+    },
+    {
+      "id": "E2E-07",
+      "title": "Event Master — Booking, Mobile Interaction & Status",
+      "relevant_steps": [
+        "7 Participant detail",
+        "9 download participant list"
+      ],
+      "reason": "participant detail layout changes"
+    },
+    {
+      "id": "E2E-08",
+      "title": "External Booking & Koyu Auto-Create Application",
+      "relevant_steps": [
+        "9-11 cancel/update cancel"
+      ],
+      "reason": "new Canceled Date / cancellation fee fields overlap Koyu cancel"
+    }
+  ]
+}

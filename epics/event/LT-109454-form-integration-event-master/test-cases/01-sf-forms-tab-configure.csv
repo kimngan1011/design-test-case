@@ -1,0 +1,72 @@
+v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+,,,,,,,,,,,,,,,,,,,,3823,3822,Event Master – Required Forms – Configure,1,,
+30858,Event Master – Forms Tab – Attach Form – Staff with edit access attaches a form and it becomes required for participants,AC-01 — Decision Table — A form attached by Staff with Event Master edit access becomes a required form for every participant of the Event Master.,"- Staff (non-admin, assigned the event editor permission set group that includes Event_Forms_Staff) is logged in to Salesforce.
+- Event Master EM-109454-01 exists with Activity Event AE-01 (End Date Time 2026-12-20 17:00 JST).
+- Student Yamada Taro is a participant of AE-01.
+- Web Form Config Health Survey Form has Status Published and an empty Web Form Alias.
+- Feature flag event.health_survey_form.is_enabled is ON.",,LT-109454;Core;Event Master;Required Forms,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff opens Event Master EM-109454-01 and clicks the Forms tab.""
+2. ""Staff clicks + Add Form, selects Health Survey Form and clicks Add.""
+3. ""Participant student Yamada Taro opens AE-01 on the Learner App.""","1. ""The Required Forms (0) list is shown with the + Add Form button.""
+2. ""Health Survey Form is listed under Required Forms (1).""
+3. ""Health Survey Form is listed under Submit Required Forms.""","1. ""today = 2026-11-20""
+2. ""form = Health Survey Form""
+3. ""participant = Yamada Taro""",,,3823,3822,Event Master – Required Forms – Configure,,,
+30859,Event Master – Forms Tab – Attach Form – All Activity Events already ended – Form attached without date restriction,AC-02 — Decision Table — Attaching a form is allowed even when every Activity Event of the Event Master has ended.,"- Staff with Event Master edit access is logged in to Salesforce.
+- Event Master EM-109454-02 has only Activity Event AE-02 with End Date Time 2026-11-10 17:00 JST.
+- Web Form Config Health Survey Form 02 has Status Published and an empty Web Form Alias.",,LT-109454;Core;Event Master;Required Forms,low,trivial,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff opens Event Master EM-109454-02 and clicks the Forms tab.""
+2. ""Staff clicks + Add Form, selects Health Survey Form 02 and clicks Add.""","1. ""The Required Forms (0) list is shown.""
+2. ""The form is added and listed under Required Forms (1). No date validation message is shown.""","1. ""today = 2026-11-20; AE-02 End Date Time = 2026-11-10 17:00 JST (past)""
+2. ""form = Health Survey Form 02""",,,3823,3822,Event Master – Required Forms – Configure,,,
+30860,Event Master – Add Form – Form already attached to another Event Master – Form not offered,"AC-01 — Negative — One Web Form Config can be attached to only one Event Master, so a form already attached to Event Master A is not listed when adding forms to Event Master B.","- Staff with Event Master edit access is logged in to Salesforce.
+- Event Master EM-109454-03A has Health Survey Form 03 attached.
+- Event Master EM-109454-03B exists with no required forms.
+- Web Form Config Consent Form 03 has Status Published and is not attached to any Event Master.",,LT-109454;Core;Event Master;Required Forms,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff opens Event Master EM-109454-03B, clicks the Forms tab and clicks + Add Form.""
+2. ""Staff looks through the form list.""","1. ""The Add Form window opens.""
+2. ""Consent Form 03 is listed. Health Survey Form 03 is not listed.""","1. ""event_master = EM-109454-03B""
+2. ""attached_elsewhere = Health Survey Form 03 (EM-109454-03A)""",,,3823,3822,Event Master – Required Forms – Configure,,,
+30861,Event Master – Add Form – Form removed from its Event Master – Form offered again to other Event Masters,"AC-01 / AC-04 — CRUD (inverse) — After a form is removed from Event Master A, it becomes available to add to Event Master B.","- Staff with Event Master edit access is logged in to Salesforce.
+- Event Master EM-109454-04A has Health Survey Form 04 attached. No participant has opened the form.
+- Event Master EM-109454-04B exists with no required forms.",,LT-109454;Core;Event Master;Required Forms,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff opens Event Master EM-109454-04A, clicks the Forms tab, clicks Remove on Health Survey Form 04 and confirms.""
+2. ""Staff opens Event Master EM-109454-04B, clicks the Forms tab and clicks + Add Form.""
+3. ""Staff selects Health Survey Form 04 and clicks Add.""","1. ""Health Survey Form 04 is no longer listed on EM-109454-04A.""
+2. ""Health Survey Form 04 is listed in the Add Form window.""
+3. ""Health Survey Form 04 is listed under Required Forms (1) on EM-109454-04B.""","1. ""form = Health Survey Form 04""
+2. ""event_master = EM-109454-04B""
+3. """"",,,3823,3822,Event Master – Required Forms – Configure,,,
+30862,Event Master – Add Form – Form Config in Draft status – Form not offered,AC-01 — Negative — Only Published form configs are offered in the Add Form window.,"- Staff with Event Master edit access is logged in to Salesforce.
+- Event Master EM-109454-05 exists with no required forms.
+- Web Form Config Draft Survey 05 has Status Draft and an empty Web Form Alias.
+- Web Form Config Published Survey 05 has Status Published and an empty Web Form Alias.",,LT-109454;Core;Event Master;Required Forms,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff opens Event Master EM-109454-05, clicks the Forms tab and clicks + Add Form.""
+2. ""Staff looks through the form list.""","1. ""The Add Form window opens.""
+2. ""Published Survey 05 is listed. Draft Survey 05 is not listed.""","1. """"
+2. ""draft = Draft Survey 05; published = Published Survey 05""",,,3823,3822,Event Master – Required Forms – Configure,,,
+30863,Event Master – Add Form – No form available to add – Empty message shown,"Label EventForm_No_Available_Forms — Component — When no Published, unattached form exists, the Add Form window shows the empty message in English and Japanese.","- Staff with Event Master edit access is logged in to Salesforce.
+- Event Master EM-109454-06 exists with no required forms.
+- Every Published Web Form Config is already attached to another Event Master.",,LT-109454;Core;Event Master;Required Forms,medium,minor,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff (language English) opens Event Master EM-109454-06, clicks the Forms tab and clicks + Add Form.""
+2. ""Staff switches the user language to Japanese and repeats step 1.""","1. ""The Add Form window shows ""No published forms are available to add.""""
+2. ""The Add Form window shows ""追加できるフォームがありません"".""","1. ""language = English""
+2. ""language = Japanese""",,,3823,3822,Event Master – Required Forms – Configure,,,
+30864,Event Master – Forms Tab – Staff without Event_Forms_Staff permission set – Forms tab not visible,Setup / LT-113421 — Permission Matrix — Staff without the Event_Forms_Staff permission set does not see the Forms tab; the other Event Master tabs still work.,"- Staff (non-admin) with Event Master access but WITHOUT the Event_Forms_Staff permission set is logged in to Salesforce.
+- Event Master EM-109454-07 has Health Survey Form 07 attached and has Target Segments and Master Participants.",,LT-109454;Core;Event Master;Required Forms,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff opens Event Master EM-109454-07.""
+2. ""Staff looks at the tabs of the record page.""
+3. ""Staff clicks the Target Segments tab and then the Master Participants tab.""","1. ""The Event Master detail page opens with no error.""
+2. ""The Forms tab is not shown.""
+3. ""Both tabs show their existing data.""","1. ""permission_set Event_Forms_Staff = not assigned""
+2. """"
+3. """"",,,3823,3822,Event Master – Required Forms – Configure,,,
+30865,Event Master – Required Forms – Attach and remove a form – Change history recorded,Setup — CRUD — History tracking on the required-form record records who attached and removed the form.,"- Staff with Event Master edit access is logged in to Salesforce.
+- Event Master EM-109454-08 exists with no required forms.
+- Web Form Config Health Survey Form 08 has Status Published and an empty Web Form Alias.",,LT-109454;Core;Event Master;Required Forms,low,trivial,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff attaches Health Survey Form 08 to EM-109454-08.""
+2. ""Staff opens the history of the required form record.""","1. ""The form is listed under Required Forms (1).""
+2. ""A history entry shows the record was created by the Staff user with the date and time.""","1. ""form = Health Survey Form 08""
+2. """"",,,3823,3822,Event Master – Required Forms – Configure,,,
+30866,Event Master – Delete – Event Master still has required forms – Deletion blocked,BR-21 — Negative — An Event Master cannot be deleted while it still has child records such as required forms.,"- Staff with Event Master edit and delete access is logged in to Salesforce.
+- Event Master EM-109454-09 has Health Survey Form 09 attached.",,LT-109454;Core;Event Master;Required Forms,low,trivial,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff opens Event Master EM-109454-09 and clicks Delete.""
+2. ""Staff opens the Forms tab of EM-109454-09.""","1. ""The deletion is blocked with an error. EM-109454-09 still exists.""
+2. ""Health Survey Form 09 is still listed.""","1. ""event_master = EM-109454-09""
+2. """"",,,3823,3822,Event Master – Required Forms – Configure,,,
+30867,Event Master – Forms Tab – Staff with edit access – Existing tabs unaffected by the new Forms tab,AC-01 — Regression — The new Forms tab on the replaced Event Master record page does not break the existing tabs for non-admin Staff.,"- Staff (non-admin) with the event editor permission set group including Event_Forms_Staff is logged in to Salesforce.
+- Event Master EM-109454-10 has Target Segments, Master Participants, Activity Events and Health Survey Form 10 attached.",,LT-109454;Core;Event Master;Required Forms,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff opens Event Master EM-109454-10.""
+2. ""Staff clicks Target Segments, then Master Participants, then Forms.""","1. ""The page opens with the tabs Target Segments, Master Participants and Forms, and the related Activity Events list.""
+2. ""Each tab shows its data with no blank values or error. Forms lists Health Survey Form 10.""","1. """"
+2. """"",,,3823,3822,Event Master – Required Forms – Configure,,,

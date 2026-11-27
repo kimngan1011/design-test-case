@@ -1,0 +1,71 @@
+{
+  "project": "PX",
+  "suiteId": 2717,
+  "suiteUrl": "https://app.qase.io/project/PX?suite=2717",
+  "csvPath": "epics/OOP/aver/LT-102364-show-my-schedule-settings-bo/test-cases/show-my-schedule-settings-bo.csv",
+  "created": [
+    {
+      "id": 27175,
+      "title": "[Core][Aver] Show my schedule settings - Calendar default ON when remove-default flag is OFF"
+    },
+    {
+      "id": 27176,
+      "title": "[Core][Aver] Show my schedule settings - Calendar default OFF when remove-default flag is ON"
+    },
+    {
+      "id": 27177,
+      "title": "[Core][Aver] Show my schedule settings - Calendar limit teacher access keeps default ON"
+    },
+    {
+      "id": 27178,
+      "title": "[Core][Aver] Show my schedule settings - Control hidden outside BO-calling-SF"
+    },
+    {
+      "id": 27179,
+      "title": "[Core][Aver] Show my schedule settings - Manual toggle ON appends current teacher"
+    },
+    {
+      "id": 27180,
+      "title": "[Core][Aver] Show my schedule settings - Manual toggle OFF removes auto teacher filter"
+    },
+    {
+      "id": 27181,
+      "title": "[Core][Aver] Show my schedule settings - Activity events not limited by current teacher when default OFF"
+    },
+    {
+      "id": 27182,
+      "title": "[Core][Aver] Show my schedule settings - Legacy Calendar honors remove-default flag"
+    },
+    {
+      "id": 27183,
+      "title": "[Core][Aver] Show my schedule settings - Lesson List default keeps current teacher when flag OFF"
+    },
+    {
+      "id": 27184,
+      "title": "[Core][Aver] Show my schedule settings - Lesson List default removes current teacher when flag ON"
+    },
+    {
+      "id": 27185,
+      "title": "[Core][Aver] Show my schedule settings - Lesson List limited teacher access forces current teacher"
+    },
+    {
+      "id": 27186,
+      "title": "[Core][Aver] Show my schedule settings - Lesson List dirty saved filters are respected"
+    },
+    {
+      "id": 27187,
+      "title": "[Core][Aver] Show my schedule settings - Tenant config switch changes defaults after clearing storage"
+    },
+    {
+      "id": 27188,
+      "title": "[Core][Aver] Show my schedule settings - Other Calendar filters remain stable when toggling"
+    }
+  ],
+  "skippedDuplicates": [],
+  "run": {
+    "id": 3458,
+    "title": "LT-102364 - Core/Aver - Show my schedule settings in BO",
+    "url": "https://app.qase.io/run/PX/dashboard/3458",
+    "caseCount": 14
+  }
+}

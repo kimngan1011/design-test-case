@@ -1,0 +1,68 @@
+v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+,,,,,,,,,,,,,,,,,,,,3945,3943,[Koyu] Event Participant – Additional Fields,1,,
+32591,[Koyu] Event Participant Detail – Event Participation Info – All 37 additional fields – Shown and editable,"AC2 / AC3 / PS field list v6 (イベント追加項目_API補完_v6.xlsx, Slack 2026-09-11): Event Participant 37 fields — Component — その他のメール is out of scope (対象外); 請求書番号 and 強制適用キャンセル料 were not added by PS (PM 2026-09-15: ignore).","- Event PIC staff with 野外体験部_編集_権限セットグループ (Outdoor Event edit) is logged in to the Koyu Salesforce org (language Japanese).
+- Event Master KOYU-98075 has Activity Event AE-98075-01 (2026-12-20 to 2026-12-22).
+- Student KOYU-STU-01 is an Event Participant of AE-98075-01.",,LT-98075;Koyu;OOP;Event,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Event PIC opens the Event Participant detail of KOYU-STU-01.""
+2. ""Event PIC looks for その他のメール, 請求書番号 and 強制適用キャンセル料.""
+3. ""Event PIC edits 一次募集_当選コース = A1 and saves.""","1. ""The detail shows 37 fields: 一次募集_第一希望, 一次募集_第二希望, 二次募集_第一希望, 二次募集_第二希望, 三次募集_第一希望, 三次募集_第二希望, 写真掲載許可, スキー級, 小物レンタル, ウェアレンタル, スキーレンタル, リフト券, 寝袋レンタル, レンタル（追加）, 身長, 体重, 足のサイズ, 大人, 小人, 幼児（寝具あり、食事あり）, 幼児（寝具なし、食事なし）, 緊急連絡先①氏名, 緊急連絡先①続柄, 緊急連絡先①電話番号, 緊急連絡先②氏名, 緊急連絡先②続柄, 緊急連絡先②電話番号, キャンセル日, キャンセル理由, 一次募集_当選コース, 二次募集_当選コース, 三次募集_当選コース, 班番号, 出発地, 参加時学年, 個別, キャンセル日（手入力）.""
+2. ""None of the 3 fields is shown.""
+3. ""A1 is saved.""","1. ""PS field list v6 (Event Participant rows)""
+2. """"
+3. """"",,,3945,3943,[Koyu] Event Participant – Additional Fields,,,
+32592,[Koyu] Event Participant Detail – Event Participation Info – Lottery Winning Course Text(3) – 3 characters saved and 4 rejected,"PS field list v6 (イベント追加項目_API補完_v6.xlsx, Slack 2026-09-11): 当選コース テキスト(3) — BVA.","- Event PIC staff with 野外体験部_編集_権限セットグループ (Outdoor Event edit) is logged in to the Koyu Salesforce org (language Japanese).
+- Event Master KOYU-98075 has Activity Event AE-98075-01 (2026-12-20 to 2026-12-22).
+- Student KOYU-STU-01 is an Event Participant of AE-98075-01.",,LT-98075;Koyu;OOP;Event,low,trivial,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Event PIC enters ABC in 二次募集当選コース and saves.""
+2. ""Event PIC enters ABCD.""","1. ""ABC is saved.""
+2. ""The 4th character is not accepted or save is blocked.""","1. """"
+2. """"",,,3945,3943,[Koyu] Event Participant – Additional Fields,,,
+32593,"[Koyu] Event Participant Detail – Event Participation Info – Group Number Number(2,0) – 99 saved, 100 rejected, 1.5 rounded","PS field list v6 (イベント追加項目_API補完_v6.xlsx, Slack 2026-09-11): 班番号 数値(2,0) — BVA.","- Event PIC staff with 野外体験部_編集_権限セットグループ (Outdoor Event edit) is logged in to the Koyu Salesforce org (language Japanese).
+- Event Master KOYU-98075 has Activity Event AE-98075-01 (2026-12-20 to 2026-12-22).
+- Student KOYU-STU-01 is an Event Participant of AE-98075-01.",,LT-98075;Koyu;OOP;Event,low,trivial,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Event PIC enters 班番号 = 99 and saves.""
+2. ""Event PIC enters 100 and saves.""
+3. ""Event PIC enters 1.5 and saves.""","1. ""99 is saved.""
+2. ""Save is blocked.""
+3. ""The value is stored as 2.""","1. """"
+2. """"
+3. """"",,,3945,3943,[Koyu] Event Participant – Additional Fields,,,
+32594,[Koyu] Event Participant Detail – Event Participation Info – Individual picklist and Grade at Participation – Values selectable,"PS field list v6 (イベント追加項目_API補完_v6.xlsx, Slack 2026-09-11) — EP — 個別 = 個別/個別案件; 参加時学年 = lookup to Grade (MANAERP__Grade__c).","- Event PIC staff with 野外体験部_編集_権限セットグループ (Outdoor Event edit) is logged in to the Koyu Salesforce org (language Japanese).
+- Event Master KOYU-98075 has Activity Event AE-98075-01 (2026-12-20 to 2026-12-22).
+- Student KOYU-STU-01 is an Event Participant of AE-98075-01.",,LT-98075;Koyu;OOP;Event,low,trivial,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Event PIC opens 個別.""
+2. ""Event PIC sets 参加時学年 to a grade (search lookup on org) and saves.""","1. ""Values: 個別, 個別案件.""
+2. ""The grade is saved.""","1. """"
+2. """"",,,3945,3943,[Koyu] Event Participant – Additional Fields,,,
+32595,[Koyu] Event Participant Detail – Event Participation Info – Cancel date and manual cancel date – Both shown and saved independently,"PS field list v6 (イベント追加項目_API補完_v6.xlsx, Slack 2026-09-11): キャンセル日 (日付) and キャンセル日（手入力） (日付, used to back-date the cancel day so the cancellation fee becomes 0) — Component. Fields are information only.","- Event PIC staff with 野外体験部_編集_権限セットグループ (Outdoor Event edit) is logged in to the Koyu Salesforce org (language Japanese).
+- Event Master KOYU-98075 has Activity Event AE-98075-01 (2026-12-20 to 2026-12-22).
+- Student KOYU-STU-01 is an Event Participant of AE-98075-01.",,LT-98075;Koyu;OOP;Event,low,trivial,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Event PIC opens the participant detail.""
+2. ""Event PIC sets キャンセル日（手入力） = 2026-12-01 and saves.""","1. ""キャンセル日 and キャンセル日（手入力） are both shown.""
+2. ""2026-12-01 is saved; キャンセル日 is unchanged.""",,,,3945,3943,[Koyu] Event Participant – Additional Fields,,,
+32596,[Koyu] Event Participant Detail – Event Participation Info – Participant moved to another Activity Event – Additional field values unchanged,Constraint focus (lottery move) — Regression — OOP values stay after AE change.,"- Event PIC staff with 野外体験部_編集_権限セットグループ (Outdoor Event edit) is logged in to the Koyu Salesforce org (language Japanese).
+- Event Master KOYU-98075 has Activity Event AE-98075-01 (2026-12-20 to 2026-12-22).
+- Student KOYU-STU-01 is an Event Participant of AE-98075-01.
+- Activity Event AE-98075-02 exists in KOYU-98075.
+- KOYU-STU-01 has 一次募集当選コース = A1, 班番号 = 5, 出発地 = 南浦和.",,LT-98075;Koyu;OOP;Event,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Event PIC changes the participant's Activity Event to AE-98075-02 (UI or daily CSV upsert) and saves.""
+2. ""Event PIC opens the participant detail.""","1. ""The participant belongs to AE-98075-02.""
+2. ""一次募集当選コース = A1, 班番号 = 5, 出発地 = 南浦和.""","1. """"
+2. """"",,,3945,3943,[Koyu] Event Participant – Additional Fields,,,
+32597,[Koyu] Event Participant Detail – Event Participation Info – CSV import with additional fields – Values imported; re-import of the same file changes nothing,PBT-1838 / constraint focus — CRUD + idempotency — Uses LT-101737 participant import.,"- Staff with イベント参加者_インポート is logged in to the Koyu Salesforce org.
+- Event Master KOYU-98075 has Activity Event AE-98075-01 (2026-12-20 to 2026-12-22).
+- Student KOYU-STU-01 is an Event Participant of AE-98075-01.",,LT-98075;Koyu;OOP;Event,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff imports a participant CSV for KOYU-STU-01 with 一次募集_当選コース = B2, 班番号 = 7, 個別 = 個別.""
+2. ""Staff imports the same file again.""
+3. ""Staff imports a file with 班番号 = 100.""","1. ""Import succeeds and the detail shows B2, 7, 個別.""
+2. ""Import succeeds and values are unchanged; no duplicate participant.""
+3. ""That row fails with a value error; other rows import.""",,,,3945,3943,[Koyu] Event Participant – Additional Fields,,,
+32603,[Koyu] Event Participant Detail – Event Participation Info – Family count fields Number(1) – 9 saved and 10 rejected,"PS field list v6 (イベント追加項目_API補完_v6.xlsx, Slack 2026-09-11): 大人, 小人, 幼児（寝具あり、食事あり）, 幼児（寝具なし、食事なし） = 数値(1) — BVA.","- Event PIC staff with 野外体験部_編集_権限セットグループ (Outdoor Event edit) is logged in to the Koyu Salesforce org (language Japanese).
+- Event Master KOYU-98075 has Activity Event AE-98075-01 (2026-12-20 to 2026-12-22).
+- Student KOYU-STU-01 is an Event Participant of AE-98075-01.",,LT-98075;Koyu;OOP;Event,low,trivial,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Event PIC enters 大人 = 9, 小人 = 0, 幼児（寝具あり、食事あり） = 1, 幼児（寝具なし、食事なし） = 9 and saves.""
+2. ""Event PIC enters 小人 = 10 and saves.""","1. ""All 4 values are saved.""
+2. ""Save is blocked with a value-too-large error.""","1. """"
+2. ""max 9""",,,3945,3943,[Koyu] Event Participant – Additional Fields,,,
+32604,[Koyu] Event Participant Detail – Event Participation Info – Emergency contacts and photo permission – Values match the PS field list,"PS field list v6 (イベント追加項目_API補完_v6.xlsx, Slack 2026-09-11): 緊急連絡先①② 氏名 テキスト(255), 続柄 picklist, 電話番号 phone; 写真掲載許可 checkbox — Equivalence Partitioning.","- Event PIC staff with 野外体験部_編集_権限セットグループ (Outdoor Event edit) is logged in to the Koyu Salesforce org (language Japanese).
+- Event Master KOYU-98075 has Activity Event AE-98075-01 (2026-12-20 to 2026-12-22).
+- Student KOYU-STU-01 is an Event Participant of AE-98075-01.",,LT-98075;Koyu;OOP;Event,medium,minor,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Event PIC opens 緊急連絡先①続柄 and 緊急連絡先②続柄.""
+2. ""Event PIC sets 緊急連絡先①氏名 = 山田花子, 緊急連絡先①続柄 = 母, 緊急連絡先①電話番号 = 090-1234-5678, ticks 写真掲載許可 and saves.""","1. ""Both list: 父, 母, 祖父, 祖母, 叔父/伯父, 叔母/伯母, 保護者, その他.""
+2. ""All values are saved; 写真掲載許可 is ticked.""",,,,3945,3943,[Koyu] Event Participant – Additional Fields,,,
+32605,[Koyu] Event Participant Detail – Event Participation Info – Lottery preference fields Text(3) – 6 fields saved,"PS field list v6 (イベント追加項目_API補完_v6.xlsx, Slack 2026-09-11): 一次/二次/三次募集_第一希望・第二希望 = テキスト(3) — BVA.","- Event PIC staff with 野外体験部_編集_権限セットグループ (Outdoor Event edit) is logged in to the Koyu Salesforce org (language Japanese).
+- Event Master KOYU-98075 has Activity Event AE-98075-01 (2026-12-20 to 2026-12-22).
+- Student KOYU-STU-01 is an Event Participant of AE-98075-01.",,LT-98075;Koyu;OOP;Event,low,trivial,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Event PIC enters A01 in each of the 6 希望 fields and saves.""
+2. ""Event PIC enters A012 in 一次募集_第一希望.""","1. ""All 6 values are saved.""
+2. ""The 4th character is not accepted or save is blocked.""",,,,3945,3943,[Koyu] Event Participant – Additional Fields,,,

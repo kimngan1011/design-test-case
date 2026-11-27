@@ -1,0 +1,27 @@
+{
+  "keywords_searched": ["Master Staff", "Assign To Event", "Assign Staff", "Event Staff", "Event_Staff", "non-user", "Salesforce user", "107663", "107668"],
+  "search_summary": {"total_files_found": 24, "files_read_in_full": 5, "files_recorded_only": 19},
+  "files_read": [
+    {"path": "epics/event/LT-111007-master-staff-location-search/test-cases/location-filter-search-by-name.md", "relevance_score": 6, "key_business_rules": ["Add Master Staff Location filter pre-populated from Target Location", "staff filtered by Affiliation location"], "related_acs": ["BR-10"], "test_assertions": ["Staff_A at Loc_A shown, Staff_C hidden"]},
+    {"path": "epics/OOP/koyu/LT-101737-event-participant-staff-csv-import/spec.md", "relevance_score": 5, "key_business_rules": ["Event Staff CSV: required Staff__c, Event_Master__c", "imported staff appear in Master Staff + Assign Staff", "no duplicate with manual assign"], "related_acs": ["BR-21", "BR-23"], "test_assertions": ["PX-28155..28157, PX-28160"]},
+    {"path": "epics/event/LT-112611-activity-event-non-admin-permission/test-plan.md", "relevance_score": 4, "key_business_rules": ["EventStaffControllerExt access per PSG", "Nozomi intUAT users per PSG"], "related_acs": ["BR-09"], "test_assertions": ["F2 Add Master Staff per PSG"]},
+    {"path": "epics/event/LT-73558-target-segment-event-management/spec.md", "relevance_score": 4, "key_business_rules": ["AC 6 Renseikai location filter Add Master Staff"], "related_acs": ["BR-10"], "test_assertions": []},
+    {"path": "epics/calendar/LT-103775-show-draft-events-sf-calendar/test-cases/sf-calendar-draft-events.md", "relevance_score": 3, "key_business_rules": ["SF Calendar Teacher filter matches events via Event Staff"], "related_acs": ["BR-15", "BR-16"], "test_assertions": ["Draft Workshop Staff A visible when filter = Teacher A"]}
+  ],
+  "files_noted_only": [
+    {"path": "epics/cross-domain/QA-soql-offset-2000-search/test-cases/offset-2000-search.md", "relevance_score": 3},
+    {"path": "epics/OOP/renseikai/LT-102395-event-attendance-same-as-lesson/test-cases/LT-102395-event-attendance-response.md", "relevance_score": 2},
+    {"path": "epics/OOP/koyu/LT-92177-koyu2-multiple-days-event/test-cases/multiple-days-activity-event.md", "relevance_score": 2},
+    {"path": "epics/OOP/koyu/LT-94674-cancel-booked-event-update/spec.md", "relevance_score": 1},
+    {"path": "knowledge/e2e-scenario/e2e-scenarios.md", "relevance_score": 1}
+  ],
+  "field_behavior_registry": [
+    {"field": "Add Master Staff list", "behavior": "excludes staff already in Master Staff List", "condition": "re-open popup", "source": "Qase PX-21455", "ac_ref": "BR-21"},
+    {"field": "Assign Staff popup", "behavior": "lists only Master Staff List members", "condition": null, "source": "Qase PX-21457", "ac_ref": "BR-12"},
+    {"field": "Assign Staff popup", "behavior": "indicator on staff already assigned", "condition": null, "source": "Qase PX-21463", "ac_ref": "BR-21"},
+    {"field": "Add Master Staff list", "behavior": "excluded staff without ACTIVE SF user", "condition": "before LT-107668", "source": "erp-salesforce aa10bd4423 diff", "ac_ref": "BR-01"},
+    {"field": "SF Calendar Teacher filter", "behavior": "shows events where Event Staff = teacher", "condition": null, "source": "LT-103775 TC", "ac_ref": "BR-16"},
+    {"field": "Event Staff notification", "behavior": "email to active user email else Contact.Email; blank -> skipped", "condition": "LT-102390", "source": "LessonUtils.resolveEmailableRecipients", "ac_ref": "BR-22"}
+  ],
+  "e2e_scenarios_relevant": []
+}

@@ -1,0 +1,119 @@
+{
+  "project": "PX",
+  "parentSuiteId": 2717,
+  "parentSuiteUrl": "https://app.qase.io/project/PX?suite=2717",
+  "suite": {
+    "id": 3547,
+    "url": "https://app.qase.io/project/PX?suite=3547",
+    "created": true
+  },
+  "csvPath": "epics/calendar/LT-111003-configurable-display-hour-range-lesson-calendar/test-cases/lesson-calendar-display-hour-range.csv",
+  "totalCases": 16,
+  "created": [
+    {
+      "id": 28280,
+      "title": "[Core] Lesson Calendar display range - Default partner keeps 06:00-23:00 in Daily view",
+      "suite_id": 3547
+    },
+    {
+      "id": 28281,
+      "title": "[Core] Lesson Calendar display range - Default partner keeps 06:00-23:00 in Weekly view",
+      "suite_id": 3547
+    },
+    {
+      "id": 28282,
+      "title": "[Core][Nichibei] Lesson Calendar display range - Full-day Daily view shows 00:00-23:00",
+      "suite_id": 3547
+    },
+    {
+      "id": 28283,
+      "title": "[Core][Nichibei] Lesson Calendar display range - Full-day Weekly view shows early-morning lessons",
+      "suite_id": 3547
+    },
+    {
+      "id": 28284,
+      "title": "[Core] Lesson Calendar display range - Partner setting change updates visibility without changing lesson data",
+      "suite_id": 3547
+    },
+    {
+      "id": 28285,
+      "title": "[Core] Lesson Calendar display range - Partner isolation between Nichibei and default partner",
+      "suite_id": 3547
+    },
+    {
+      "id": 28286,
+      "title": "[Core] Lesson Calendar display range - 23:00 boundary remains visible by default",
+      "suite_id": 3547
+    },
+    {
+      "id": 28287,
+      "title": "[Core] Lesson Calendar display range - Timezone uses partner timezone not browser timezone",
+      "suite_id": 3547
+    },
+    {
+      "id": 28288,
+      "title": "[Core] Lesson Calendar display range - Scroll lands near useful content in full-day range",
+      "suite_id": 3547
+    },
+    {
+      "id": 28289,
+      "title": "[Core] Lesson Calendar display range - Other-location lessons respect configured range and permissions",
+      "suite_id": 3547
+    },
+    {
+      "id": 28290,
+      "title": "[Core] Lesson Calendar display range - DnD grid supports early-morning slots in full-day range",
+      "suite_id": 3547
+    },
+    {
+      "id": 28291,
+      "title": "[Core] Lesson Calendar display range - DnD rejects drop outside configured visible range",
+      "suite_id": 3547
+    },
+    {
+      "id": 28292,
+      "title": "[Core] Lesson Calendar display range - Create lesson from calendar uses visible full-day time",
+      "suite_id": 3547
+    },
+    {
+      "id": 28293,
+      "title": "[Core] Lesson Calendar display range - Calendar filters combine with configured range",
+      "suite_id": 3547
+    },
+    {
+      "id": 28294,
+      "title": "[Core] Lesson Calendar display range - Invalid or missing config is handled safely",
+      "suite_id": 3547
+    },
+    {
+      "id": 28295,
+      "title": "[Core] Lesson Calendar display range - Multi-day event remains visible regardless of start hour",
+      "suite_id": 3547
+    }
+  ],
+  "skippedDuplicates": [],
+  "caseIds": [
+    28280,
+    28281,
+    28282,
+    28283,
+    28284,
+    28285,
+    28286,
+    28287,
+    28288,
+    28289,
+    28290,
+    28291,
+    28292,
+    28293,
+    28294,
+    28295
+  ],
+  "run": {
+    "id": 3548,
+    "title": "LT-111003 - Configurable display hour range on Lesson Calendar per partner",
+    "url": "https://app.qase.io/run/PX/dashboard/3548",
+    "caseCount": 16
+  }
+}

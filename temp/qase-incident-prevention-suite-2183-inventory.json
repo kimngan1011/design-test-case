@@ -1,0 +1,15 @@
+{
+  "project": "PX",
+  "suite_id": 2183,
+  "total": 1,
+  "cases": [
+    {
+      "id": 15467,
+      "title": "Decrease lesson time with this and the following",
+      "suite_id": 2183,
+      "severity": 0,
+      "priority": 0,
+      "tags": []
+    }
+  ]
+}

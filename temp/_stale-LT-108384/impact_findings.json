@@ -1,0 +1,319 @@
+{
+  "ticket_id": "LT-108384",
+  "findings": [
+    {
+      "id": "F-01",
+      "tag": "[MISSING BEHAVIOR]",
+      "source_file": "nichibei-preprod ApexClass StudentSessionHandlerOutSide (2026-10-27)",
+      "source_rule": "execute() handles only assignStudentToLesson / unassignStudentToLesson / assignStudentToLessonV2",
+      "ac_ref": "Ac 01.1–01.11, 03.1",
+      "description": "BLOCKER. Core LessonMiddlewareHandler.lwcBulkAssignStudentsToLessonsOOP (LT-108386) invokes StudentSessionHandlerOutSide.assignStudentsToLessons, but that method does not exist on nichibei-preprod. The call returns null and no student session or points are created. There is no Jira ticket for the OOP part, and the repo erp-nichibei has been stale since 2026-01. The UI result of a null return is undefined (possibly a success toast with nothing assigned, the same pattern as LT-94021).",
+      "positive_assertion": "Nichibei multi-lesson assign creates sessions and takes points per BR-12..BR-30",
+      "negative_assertion": "Not acceptable: success toast while 0 sessions are created; points changed with no session"
+    },
+    {
+      "id": "F-02",
+      "tag": "[CONFLICT]",
+      "source_file": "erp-salesforce origin/develop packages/lesson/main/default/classes/LessonRepo.cls",
+      "source_rule": "findLessonScopeAssigningFollowingLessons ORDER BY Start_Date_Time__c ASC (one SOQL over all selected lessons); findLessonScopeAssigningOnlyThisLessons WHERE Id IN :lessonIds, no ORDER BY",
+      "ac_ref": "Ac 01.2 (BR-04)",
+      "description": "PRD: selected lessons are processed in the order the user selected them (first selected = first funded). Code builds one lesson list sorted by date (Following/Next X) or with no ordering (Only this), so the selection order is lost before the OOP call. When points are scarce, which lesson gets funded depends on the order.",
+      "positive_assertion": "Student with points for 1 lesson; select L(later date) then L(earlier date) → only the first-selected lesson is assigned and charged",
+      "negative_assertion": "The earlier-dated lesson must not be funded just because it is earlier (if the PRD rule stands)"
+    },
+    {
+      "id": "F-03",
+      "tag": "[CONFLICT]",
+      "source_file": "erp-salesforce origin/develop packages/lesson/main/default/lwc/splitViewRightManaCalendarMultipleAssign/splitViewRightManaCalendarMultipleAssign.js",
+      "source_rule": "teacher (lwcBulkAssignTeachersToLessons) and student calls pushed to tasks and run with await Promise.all(tasks)",
+      "ac_ref": "Ac 01.1 (BR-01), Ac 02.1 (BR-32)",
+      "description": "PRD: all students are processed before any teacher, and teachers are assigned even when students are skipped. Code runs the teacher and student calls in parallel. If the student call throws, Promise.all rejects and the user sees only an error toast, even though the teachers may already be assigned.",
+      "positive_assertion": "Students + teachers selected, all students lack points → teachers assigned; the message tells the user the students were not assigned",
+      "negative_assertion": "Teachers must not be silently assigned while the only feedback is an error toast"
+    },
+    {
+      "id": "F-04",
+      "tag": "[CONFLICT]",
+      "source_file": "erp-salesforce origin/develop packages/lesson/main/default/lwc/splitViewRightManaCalendarMultipleAssign/splitViewRightManaCalendarMultipleAssign.js",
+      "source_rule": "success toast label assignedSuccessStudentsToLessonShortly = 'You have assigned students to lesson successfully. Changes will be applied shortly' / 生徒を授業に配置完了しました。変更はすぐに反映されます",
+      "ac_ref": "Ac 03.1 (BR-33)",
+      "description": "PRD message 'Assign student to lesson successfully!' / 授業に生徒を配置しました differs from the code label. 'Applied shortly' implies async processing, so the toast appears before the OOP outcome is known. Figma (PQ0TNO 9283:58909) shows 'You have assigned teacher to lesson successfully!'.",
+      "positive_assertion": "≥1 student assigned → the agreed message, in EN and JA",
+      "negative_assertion": "0 students assigned (BR-34) must not show the success toast"
+    },
+    {
+      "id": "F-05",
+      "tag": "[CONFLICT]",
+      "source_file": "nichibei-preprod ApexClass StudentSessionHandlerOutSide (2026-10-27)",
+      "source_rule": "assignStudentToRecurringLesson: first lesson with no active LA → throw 'There_is_no_available_course_points…' for the whole call; Course_Category null → throw",
+      "ac_ref": "Ac 01.6 (BR-18, BR-19), Ac 01.9 (BR-25), Ac 01.7 (BR-20)",
+      "description": "PRD: skip-and-continue applies between lessons, inside a chain and across students; a missing Course Category skips that lesson only. The existing OOP recurring logic throws (rolls back everything) when the first lesson has no active LA for a student, or the course has no category. If reused for multi-lesson, one student without an LA on the first date blocks every student and lesson.",
+      "positive_assertion": "Student A has no LA covering L1 but covers L2..L5 → A skips L1 and is assigned L2..L5; student B is unaffected",
+      "negative_assertion": "No global error/rollback because of one student or one lesson"
+    },
+    {
+      "id": "F-06",
+      "tag": "[CONFLICT]",
+      "source_file": "nichibei-preprod ApexClass StudentSessionHandlerOutSide (2026-10-27)",
+      "source_rule": "LessonAllocationComparator: End_Date_Time → Remaining_Points (asc) → CreatedDate",
+      "ac_ref": "Ac 01.5 (BR-15)",
+      "description": "PRD tie-break inside the same point type is start_date → end_date → fewer remaining → created_at. Code has no start_date step.",
+      "positive_assertion": "Two General LAs, same end date, LA-1 start earlier with more remaining → LA-1 consumed first",
+      "negative_assertion": "LA with fewer remaining must not win when its start_date is later"
+    },
+    {
+      "id": "F-07",
+      "tag": "[CONFLICT]",
+      "source_file": "nichibei-preprod ApexClass StudentSessionHandlerOutSide (2026-10-27); erp-salesforce origin/develop packages/lesson/main/default/classes/StudentSessionsHandler.cls#bulkAssignStudentsToLessons",
+      "source_rule": "PRD Ac 01.10: over-assignment alert (Ac 02.4) unchanged; LT-94029 decision: no over-assigned popup on Calendar/BO",
+      "ac_ref": "Ac 01.10 (BR-27)",
+      "description": "Contradiction: Jira LT-94029 decided the over-assigned confirmation is NOT shown on Calendar/BO, while the PRD says the alert stays. Qase PX-14964/14965 (suite 2124) expect 'Show confirmation alert … with over assigned' on Calendar SF multi-assign.",
+      "positive_assertion": "Agreed behaviour: alert shown, or assignment proceeds and LA status = Over Assigned",
+      "negative_assertion": "No silent block; no alert if the decision is 'no popup'"
+    },
+    {
+      "id": "F-08",
+      "tag": "[CONFLICT]",
+      "source_file": "raw_requirement.configuration",
+      "source_rule": "PRD: partner config Nichibei only / release note: no config, same flag as core MLA / code: Use_Custom_Assign_Unassign_Student__c + Enable_Enhance_Lesson_V2__c + Enable_Assigning_Students_To_Next_Lesson__c",
+      "ac_ref": "Feature Configuration (BR-37)",
+      "description": "Three sources name the gate differently. QA needs the exact org settings for Track A (Nichibei, points) and Track B (other tenants, session count), and what happens if Nichibei has the custom flag OFF.",
+      "positive_assertion": "Flag ON → OOP point route; OFF → core session route",
+      "negative_assertion": "Non-Nichibei tenants never touch points"
+    },
+    {
+      "id": "F-09",
+      "tag": "[REPLACED]",
+      "source_file": "knowledge/domain-knowledge/scheduling/partner-rules/nichibei-lesson-allocation.md",
+      "source_rule": "Step 3 picks a single Point LA; 'If points run out mid-chain, may show error'; base PRD 1303183374 AC 03.5 'total points for chain, partially assign up to available'",
+      "ac_ref": "Ac 01.5 (BR-16), Ac 01.6 (BR-19)",
+      "description": "The new rules (several LAs fund one lesson; skip-and-continue, no stop) replace the single-LA model and the 'stop/error mid-chain' wording in the domain knowledge and base PRD AC 03.5. The domain file must be updated after confirmation.",
+      "positive_assertion": "Cost 3, LA-P remaining 2 + LA-S remaining 5 → 2 from LA-P, 1 from LA-S",
+      "negative_assertion": "No error mid-chain because points ran out"
+    },
+    {
+      "id": "F-10",
+      "tag": "[EXTENDED]",
+      "source_file": "nichibei-preprod ApexClass StudentSessionHandlerOutSide (2026-10-27)",
+      "source_rule": "Points loop: priority 1..4, consume = Math.min(remaining, cost); lesson funded only if the full cost is covered; Lesson_Consume_Point__c per (session, LA)",
+      "ac_ref": "Ac 01.4, 01.5 (BR-12..BR-17), Ac 01.9 (BR-26)",
+      "description": "The existing OOP logic already implements priority order, multi-LA funding and all-or-nothing per lesson. The multi-lesson flow extends it across lessons from different chains and courses. The existing code reads the cost from the FIRST lesson of a chain, so with different courses the cost must be read per lesson (BR-12).",
+      "positive_assertion": "Mixed selection: L1 course cost 1, L2 course cost 3 → 1 and 3 points taken respectively",
+      "negative_assertion": "No single batch cost applied to all lessons"
+    },
+    {
+      "id": "F-11",
+      "tag": "[REGRESSION RISK]",
+      "source_file": "erp-salesforce origin/develop packages/lesson/main/default/classes/LessonRepo.cls; erp-salesforce origin/develop packages/lesson/main/default/lwc/splitViewRightManaCalendarMultipleAssign/splitViewRightManaCalendarMultipleAssign.js",
+      "source_rule": "LT-108386 changed the shared LessonRepo.findLessonScopeForAssigningByLessonIds(lessonIds, savingMethod, lessonCount) and the LWC lessonCount = result.lessonCount + 1",
+      "ac_ref": "Ac 01.3 (BR-08..BR-11), BR-37",
+      "description": "Track B (non-Nichibei tenants, core StudentSessionsHandler.bulkAssignStudentsToLessons) uses the same scope query. Assertions that may break: epics/OOP/nichibei/LT-XXXX-nichibei-assign-student/test-cases/nichibei-assign-student-lesson-number.md TC-14963..14966 / Qase PX-14963 'Determine the smaller of (remaining lessons) and (defined number)' for each selected lesson; Qase PX-14934 'Selected lesson and Exactly X lessons assigned'. The '+1' must match the agreed meaning of X (does X include the selected lesson?).",
+      "positive_assertion": "For each selected lesson: sessions = min(remaining, X) counted per the agreed meaning of X; Completed/Cancelled excluded",
+      "negative_assertion": "No off-by-one; no lessons from other chains or locations (LT-112275)"
+    },
+    {
+      "id": "F-12",
+      "tag": "[REGRESSION RISK]",
+      "source_file": "erp-salesforce origin/develop packages/lesson/main/default/classes/StudentSessionsHandler.cls#bulkAssignStudentsToLessons",
+      "source_rule": "Core bulk assign: no points; dedupe by Unique_Key__c; Trial LA → Trial session; doBatchInsert(50, allOrNone=false)",
+      "ac_ref": "BR-37 (Track B)",
+      "description": "The epic must prove that non-point tenants keep LT-90473 behaviour: LA usage counted by student sessions (assigned count, Over Assigned status), no consume records. Past bugs that must stay fixed: LT-94066 (Next X ignored), LT-94051 (Completed/Cancelled not skipped), LT-93550 (Trial LA → Standard session), LT-93534 (selection not reset), LT-93485 (clash popup), LT-93461/62 (bulk publish/cancel), LT-111900 (duplicate after switching location). No local spec or Qase suite exists for LT-90473.",
+      "positive_assertion": "Renseikai-type tenant: sessions created per scope, LA assigned/allocated count increases by exactly the number of new sessions",
+      "negative_assertion": "No Lesson_Consume_Point__c rows; LA Consumed/Remaining Points unchanged; no duplicate sessions"
+    },
+    {
+      "id": "F-13",
+      "tag": "[MISSING BEHAVIOR]",
+      "source_file": "nichibei-preprod ApexClass StudentSessionHandlerOutSide (2026-10-27)",
+      "source_rule": "lessonAllocationIdMap keyed by student → last LA wins",
+      "ac_ref": "Ac 01.1, Ac 01.7",
+      "description": "The calendar Student list shows one row per LA. If the user selects two RA=True LA rows of the same student (two courses), the behaviour is undefined: two sessions, one session, which LA holds the session, and which RA LA the assigned count goes to.",
+      "positive_assertion": "Defined rule for the same student selected via 2 LA rows",
+      "negative_assertion": "No double charge for the same lesson"
+    },
+    {
+      "id": "F-14",
+      "tag": "[MISSING BEHAVIOR]",
+      "source_file": "erp-salesforce origin/develop packages/lesson/main/default/classes/StudentSessionsHandler.cls#bulkAssignStudentsToLessons",
+      "source_rule": "Core bulk path has no capacity, clash, location or enrollment-status checks",
+      "ac_ref": "Ac 01.1 (BR-03), Ac 01.9 (BR-24)",
+      "description": "The PRD lists non-point validations (capacity, location, enrollment status, require-allocation LA, clash, already assigned) that skip the lesson without touching points. Which checks actually run in the multi-lesson path is unknown; LT-93485 showed the clash popup missing. 'Capacity' for Nichibei is not defined (lesson capacity field?).",
+      "positive_assertion": "Each failed validation → lesson skipped, LA balances unchanged",
+      "negative_assertion": "No points taken for a skipped lesson"
+    },
+    {
+      "id": "F-15",
+      "tag": "[MISSING BEHAVIOR]",
+      "source_file": "PRD 2791538751 Ac 01.3 / 01.8",
+      "source_rule": "Selected lesson status not covered",
+      "ac_ref": "Ac 01.3, Ac 01.8",
+      "description": "Conditional exhaustion: the rules cover Completed/Cancelled lessons in the expanded range (excluded). Not defined: a selected lesson that is itself Draft / Completed / Cancelled (LT-94051), or a chain lesson that is Draft (allowed and charged?).",
+      "positive_assertion": "Draft and Published lessons handled per the agreed rule",
+      "negative_assertion": "No points for Completed/Cancelled"
+    },
+    {
+      "id": "F-16",
+      "tag": "[MISSING BEHAVIOR]",
+      "source_file": "PRD Ac 01.11; nichibei-preprod ApexClass StudentSessionHandlerOutSide (2026-10-27) revertConsumedPoints",
+      "source_rule": "Refund = SUM(Lesson_Consume_Point) per LA; skips Reallocate; if the result is < 0 the LA is silently skipped",
+      "ac_ref": "Ac 01.11 (BR-28..BR-30)",
+      "description": "Only 'removing a student' is defined. Not defined: refund on lesson cancel, lesson delete, chain edit/delete, LA archive/expiry after assignment, removal by the class re-scan, and the silent skip when the refund would make Consumed < 0.",
+      "positive_assertion": "Every removal path refunds the exact split to each source LA at the original value",
+      "negative_assertion": "No refund to a different LA; no double refund"
+    },
+    {
+      "id": "F-17",
+      "tag": "[MISSING BEHAVIOR]",
+      "source_file": "PRD Ac 03.2; Figma PQ0TNO 9283:43165",
+      "source_rule": "Ac 03.2 PROPOSED; Figma has no partial-result UI",
+      "ac_ref": "Ac 03.2 (BR-35)",
+      "description": "Partial result detail (per student / per skipped lesson with reason) is proposed but has no design and no code. With the fixed success toast the user cannot tell which lessons were skipped. Decide whether it is in scope for the 2026-11-30 release.",
+      "positive_assertion": "If in scope: summary + skipped list with reasons",
+      "negative_assertion": "If out of scope: record that partial skips are only visible on records"
+    },
+    {
+      "id": "F-18",
+      "tag": "[MISSING BEHAVIOR]",
+      "source_file": "erp-salesforce origin/develop packages/lesson/main/default/lwc/splitViewRightManaCalendarMultipleAssign/splitViewRightManaCalendarMultipleAssign.js",
+      "source_rule": "Toast 'Changes will be applied shortly' (async) + LA query FOR UPDATE",
+      "ac_ref": "Ac 01.8, Ac 03.1",
+      "description": "Async/concurrency behaviour is not defined: when the calendar and the LA points refresh; what the user sees if the background job fails after the success toast; two staff assigning the same student at the same time (LA row lock UNABLE_TO_LOCK_ROW); double-click on Assign.",
+      "positive_assertion": "Single processing per action; failures surfaced",
+      "negative_assertion": "No duplicate session or double charge (LT-99228)"
+    },
+    {
+      "id": "F-19",
+      "tag": "[MISSING BEHAVIOR]",
+      "source_file": "PRD scope out: Trial LA",
+      "source_rule": "Trial LA out of scope, but core/OOP have a Trial path (no points)",
+      "ac_ref": "BR-38",
+      "description": "Out of scope does not say what happens when a Trial LA student is selected in Nichibei multi-select mode: blocked from selection, assigned as Trial without points, or error?",
+      "positive_assertion": "Defined behaviour for a Trial LA in multi mode",
+      "negative_assertion": "No points taken from a Trial LA"
+    },
+    {
+      "id": "F-20",
+      "tag": "[UNDOCUMENTED IN AC]",
+      "source_file": "Figma PQ0TNO 9283:58909; erp-salesforce origin/develop packages/lesson/main/default/lwc/splitViewRightManaCalendarMultipleAssign/splitViewRightManaCalendarMultipleAssign.js",
+      "source_rule": "Separate teacher toast 'You have assigned teacher to lesson successfully!' + student toast",
+      "ac_ref": "Ac 02.1, Ac 03.1",
+      "description": "Figma and code show a separate teacher success toast. The AC defines only the student messages. For a mixed action, the number and order of toasts (student success + teacher success, student error + teacher success) is not specified.",
+      "positive_assertion": "Agreed toast combination for students + teachers",
+      "negative_assertion": "No contradictory toasts (success and error for the same students)"
+    },
+    {
+      "id": "F-21",
+      "tag": "[ROLE GAP]",
+      "source_file": "knowledge/domain-knowledge/scheduling/scheduling-feature-permission-matrix.csv",
+      "source_rule": "Roles in AC: HQ, CM",
+      "ac_ref": "BR-39",
+      "description": "Behaviour for a CM restricted to some locations selecting lessons or students of other locations (LT-111900, LT-112275), and for Nichibei teacher/centre-staff users who can open the Lesson Calendar, is not stated.",
+      "positive_assertion": "Location rules applied per selected lesson",
+      "negative_assertion": "No assignment to a lesson outside the user's locations"
+    },
+    {
+      "id": "F-22",
+      "tag": "[LESSON-LEARNED RISK]",
+      "source_file": "knowledge/domain-knowledge/scheduling/lesson-learned/oop.md",
+      "source_rule": "2026-03-04 Nichibei — Student Sessions Missing LA → Points Not Deducted",
+      "ac_ref": "Ac 01.9, 01.11",
+      "description": "In multi-lesson assign (N students × M lessons, plus Next X), one failed session insert (validation, duplicate rule, lock) leaves the LA charged with no session and no Lesson_Consume_Point row. This is the inverse of the 2026-03-04 incident: points are deducted but no lesson is taken. Refund (revertConsumedPoints) sums Lesson_Consume_Point rows, so the leaked points can never be refunded.",
+      "positive_assertion": "After every assign or remove: for each LA, Consumed_Points__c must equal SUM(Lesson_Consume_Point__c.Consumed_Points__c); every new Standard session must have ≥1 consume row whose total equals the lesson cost. Ask dev whether the OOP bulk path is all-or-nothing per (student, lesson).",
+      "negative_assertion": "See risk statement"
+    },
+    {
+      "id": "F-23",
+      "tag": "[LESSON-LEARNED RISK]",
+      "source_file": "knowledge/domain-knowledge/scheduling/lesson-learned/core.md",
+      "source_rule": "2026-04-13 Aso — Duplicate Student Sessions from Manual Assign + Auto Assign",
+      "ac_ref": "Ac 01.8",
+      "description": "For Nichibei a duplicate session also means a double charge: two consume records for the same lesson. OOP dedupe checks only students already in the lesson at query time, with no lock on the session side. Double-click on Assign, two staff assigning overlapping lessons, or Following/Next X overlapping with already-selected lessons in the same call could create duplicates and charge twice.",
+      "positive_assertion": "Test: (1) select L1 and L2 of the same chain with Following → each lesson assigned and charged once; (2) the student is already in some lessons → skipped, not charged; (3) double-click Assign or two tabs → no duplicate and no double charge. Ask whether the OOP path relies on Unique_Key__c / a duplicate rule.",
+      "negative_assertion": "See risk statement"
+    },
+    {
+      "id": "F-24",
+      "tag": "[LESSON-LEARNED RISK]",
+      "source_file": "knowledge/domain-knowledge/scheduling/lesson-learned/core.md",
+      "source_rule": "2026-06-18 Aso — Duplicate Students on Lesson Copy Due to Missing Unique_Key__c Backfill",
+      "ac_ref": "Ac 01.8 (Track B)",
+      "description": "On tenants or legacy sessions where Unique_Key__c is blank (pre-LT-104284 data, sessions created by older imports), multi-lesson assign could add the same student twice to a lesson.",
+      "positive_assertion": "Track B regression: assign a student who already has a session in one of the selected lessons (including an old or imported session) → no duplicate row. Confirm with dev that the LT-104284 backfill covers all tenants.",
+      "negative_assertion": "See risk statement"
+    },
+    {
+      "id": "F-25",
+      "tag": "[LESSON-LEARNED RISK]",
+      "source_file": "knowledge/domain-knowledge/scheduling/lesson-learned/core.md",
+      "source_rule": "2026-08-18 Renseikai — Published Lesson Missing Student Sessions Due to Salesforce 10,000-Record Bulk Write Limit",
+      "ac_ref": "Ac 01.1, 03.1 (volume)",
+      "description": "Large selections (for example 30 students × 10 lessons × Following of 40 lessons) could hit the DML, CPU or SOQL limits. In the OOP path this rolls back or fails part-way. Since the toast is fixed ('assigned successfully… applied shortly'), the user may see success while nothing or only part was assigned.",
+      "positive_assertion": "Add a volume case per track. Assert the session count and the points ledger after the toast. Ask for the max selection limit and for the error behaviour when a limit is hit.",
+      "negative_assertion": "See risk statement"
+    },
+    {
+      "id": "F-26",
+      "tag": "[LESSON-LEARNED RISK]",
+      "source_file": "knowledge/domain-knowledge/scheduling/lesson-learned/core.md",
+      "source_rule": "2026-08-19 Renseikai — Manually-Assigned Student Sessions Auto-Removed by Class-Assignment Re-Scan Logic",
+      "ac_ref": "Ac 01.11",
+      "description": "If a background flow deletes Nichibei sessions created by multi-assign, the points may stay consumed with no lesson. MANACS-2530 (open) shows that remove on the Nichibei calendar already behaves unexpectedly (duplicate lessons appeared).",
+      "positive_assertion": "Ask: which removal paths refund points (calendar remove, lesson detail remove, cancel lesson, LA update/archive, re-scan)? Test that refund goes to the original LA, split across several LAs exactly as charged.",
+      "negative_assertion": "See risk statement"
+    },
+    {
+      "id": "F-27",
+      "tag": "[LESSON-LEARNED RISK]",
+      "source_file": "knowledge/domain-knowledge/scheduling/lesson-learned/core.md",
+      "source_rule": "2026-09-21 Cross-Domain — Incident Prevention Patterns for Event, Calendar, Live Lesson, and Lesson-Learn Flows",
+      "ac_ref": "All",
+      "description": "Asserting only the UI toast would miss point leaks, duplicate sessions and partial assignment, because the success toast is fixed and processing is async.",
+      "positive_assertion": "Every multi-assign case asserts the downstream records: Student Session rows, Lesson_Consume_Point rows, LA Consumed/Remaining/Total Remaining (Nichibei), and LA assigned count / Over Assigned status (core). Also cover lessons created by import.",
+      "negative_assertion": "See risk statement"
+    },
+    {
+      "id": "F-28",
+      "tag": "[LESSON-LEARNED RISK]",
+      "source_file": "Jira MANACS-2530",
+      "source_rule": "2026-08-14 MANACS-2530 — Nichibei duplicate lessons after removing a student on Lesson Calendar (open incident, not yet in lesson-learned files)",
+      "ac_ref": "Ac 01.11",
+      "description": "An unresolved root cause in remove-from-calendar on Nichibei could mix with the multi-lesson refund flow, producing wrong refunds or duplicated lessons.",
+      "positive_assertion": "Ask for the status and root cause of MANACS-2530 before UAT. Include remove-after-multi-assign on the calendar in the regression run.",
+      "negative_assertion": "See risk statement"
+    }
+  ],
+  "e2e_scenario_impact": [
+    {
+      "scenario_id": "E2E-11",
+      "scenario_title": "Point Consumption (Nichibei) — Priority Chain & Edge Cases",
+      "impact": "Steps 1-10 model a single lesson and a single LA. New rules: multi-LA funding, skip-and-continue in a chain and across selected lessons, mixed-course costs, per-LA split refund.",
+      "action_needed": "update — add a multi-lesson calendar journey: select 3 lessons (mixed courses) + 2 students → verify ledger → remove one lesson → verify split refund"
+    },
+    {
+      "scenario_id": "NEW",
+      "scenario_title": "Core Multiple Lesson Assignment (non-point tenants) — session counting",
+      "impact": "No E2E scenario exists for LT-90473 core multi-assign",
+      "action_needed": "create — Renseikai-type journey: multi-lesson + Following/Next X → session count, LA assigned count / Over Assigned, no point records"
+    }
+  ],
+  "summary": {
+    "total_findings": 28,
+    "by_tag": {
+      "[MISSING BEHAVIOR]": 8,
+      "[CONFLICT]": 7,
+      "[REPLACED]": 1,
+      "[EXTENDED]": 1,
+      "[REGRESSION RISK]": 2,
+      "[UNDOCUMENTED IN AC]": 1,
+      "[ROLE GAP]": 1,
+      "[LESSON-LEARNED RISK]": 7
+    },
+    "zero_findings_acs": [],
+    "e2e_scenarios_to_update": [
+      "E2E-11"
+    ],
+    "e2e_scenarios_to_create": [
+      "Core multi-lesson assign session counting"
+    ]
+  }
+}

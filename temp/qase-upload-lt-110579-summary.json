@@ -1,0 +1,42 @@
+{
+  "project": "PX",
+  "parentSuiteId": 2717,
+  "parentSuiteUrl": "https://app.qase.io/project/PX?suite=2717",
+  "csvPath": "epics/calendar/LT-110579-bulk-publish-timezone/test-cases/bulk-publish-timezone-boundary.csv",
+  "createdSuites": [
+    {
+      "id": 3502,
+      "title": "Bulk Publish Lesson - Salesforce Timezone Boundary",
+      "parent_id": 2717
+    }
+  ],
+  "reusedSuites": [],
+  "created": [
+    {
+      "id": 27855,
+      "suite_id": 3502,
+      "suite": "Bulk Publish Lesson - Salesforce Timezone Boundary",
+      "title": "Bulk Publish Lesson - Single Local Date GMT+9 - All Lessons Within Salesforce Date Are Published"
+    },
+    {
+      "id": 27856,
+      "suite_id": 3502,
+      "suite": "Bulk Publish Lesson - Salesforce Timezone Boundary",
+      "title": "Bulk Publish Lesson - Single Local Date GMT+9 - Lessons On Next Salesforce Date Remain Draft"
+    },
+    {
+      "id": 27857,
+      "suite_id": 3502,
+      "suite": "Bulk Publish Lesson - Salesforce Timezone Boundary",
+      "title": "Bulk Publish Lesson - Exact GMT+9 Boundaries - Lower Inclusive And Upper Exclusive Rule Applied"
+    },
+    {
+      "id": 27858,
+      "suite_id": 3502,
+      "suite": "Bulk Publish Lesson - Salesforce Timezone Boundary",
+      "title": "Bulk Publish Lesson - Selected Students GMT+9 Range - Student And Timezone Scope Both Applied"
+    }
+  ],
+  "skippedDuplicates": [],
+  "failed": []
+}

@@ -1,0 +1,73 @@
+{
+ "run": {
+  "id": 3640,
+  "title": "Quoc Bao (use PT Teacher first)",
+  "description": null,
+  "status": 0,
+  "status_text": "in_progress",
+  "start_time": "2026-10-05T10:48:33+07:00",
+  "end_time": null,
+  "public": true,
+  "stats": {
+   "total": 30,
+   "statuses": {
+    "untested": 30
+   },
+   "untested": 30,
+   "passed": 0,
+   "failed": 0,
+   "blocked": 0,
+   "skipped": 0,
+   "retest": 0,
+   "in_progress": 0,
+   "invalid": 0
+  },
+  "time_spent": 0,
+  "elapsed_time": 0,
+  "user_id": 15,
+  "environment": null,
+  "milestone": null,
+  "custom_fields": [],
+  "tags": [],
+  "configurations": [],
+  "cases": [
+   1894,
+   1895,
+   1896,
+   1902,
+   1904,
+   3226,
+   9812,
+   9813,
+   9822,
+   9824,
+   9826,
+   10709,
+   13722,
+   13723,
+   13724,
+   13725,
+   13726,
+   13728,
+   13731,
+   13732,
+   13733,
+   13745,
+   13746,
+   13747,
+   13748,
+   19741,
+   19742,
+   25653,
+   29389,
+   29390
+  ],
+  "plan_id": 356
+ },
+ "results": {
+  "total": 100100,
+  "filtered": 0,
+  "count": 0,
+  "entities": []
+ }
+}

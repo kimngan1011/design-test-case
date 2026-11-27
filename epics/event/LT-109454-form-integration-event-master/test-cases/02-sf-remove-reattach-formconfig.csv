@@ -1,0 +1,106 @@
+v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+,,,,,,,,,,,,,,,,,,,,3824,3822,"Event Master – Required Forms – Remove, Re-attach & Form Status",1,,
+30868,Event Master – Remove Form – No participant data – Simple confirmation shown and form removed,AC-04 (Figma) — CRUD — Removing a form that no participant has opened shows the simple confirmation and removes the form.,"- Staff with Event Master edit access is logged in to Salesforce (language English).
+- Event Master EM-109454-21 has Health Survey Form 21 attached.
+- No participant has opened Health Survey Form 21.",,LT-109454;Core;Event Master;Required Forms,medium,minor,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff opens the Forms tab of EM-109454-21 and clicks Remove on Health Survey Form 21.""
+2. ""Staff clicks Remove.""
+3. ""Staff opens Web Form Config Health Survey Form 21.""","1. ""A dialog titled ""Remove Required Forms ?"" shows ""Are you sure you want to remove Health Survey Form 21 from this Event Master?"" with Cancel and Remove buttons.""
+2. ""The toast ""'Health Survey Form 21' was successfully deleted."" is shown and the list shows Required Forms (0).""
+3. ""The Web Form Alias is empty.""","1. ""form = Health Survey Form 21; submissions = 0""
+2. """"
+3. """"",,,3824,3822,"Event Master – Required Forms – Remove, Re-attach & Form Status",,,
+30869,Event Master – Remove Form – Participant data exists – Confirmation shows draft-delete message in English,"AC-04 — Component — When participant data exists, the remove confirmation shows the PRD message in English.","- Staff with Event Master edit access is logged in to Salesforce (language English).
+- Event Master EM-109454-22 has Health Survey Form 22 attached.
+- Participant student Student 22A has saved Health Survey Form 22 as Draft.",,LT-109454;Core;Event Master;Required Forms,medium,minor,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff opens the Forms tab of EM-109454-22 and clicks Remove on Health Survey Form 22.""","1. ""The dialog shows ""Removing this form deletes all draft form data. Submitted form data will be kept. Are you sure you want to continue?"" with Cancel and Remove buttons.""","1. ""language = English; Student 22A = Draft""",,,3824,3822,"Event Master – Required Forms – Remove, Re-attach & Form Status",,,
+30870,Event Master – Remove Form – Participant data exists – Confirmation shows draft-delete message in Japanese,"AC-04 / PRD §11 — Component — When participant data exists, the remove confirmation shows the PRD message in Japanese.","- Staff with Event Master edit access is logged in to Salesforce (language Japanese).
+- Event Master EM-109454-23 has Health Survey Form 23 attached.
+- Participant student Student 23A has saved Health Survey Form 23 as Draft.",,LT-109454;Core;Event Master;Required Forms,medium,minor,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff opens the フォーム (Forms) tab of EM-109454-23 and clicks 削除 (Remove) on Health Survey Form 23.""","1. ""The dialog shows ""このフォームを削除すると、下書き中のフォームデータはすべて削除されます。送信済みのフォームデータは保持されます。続行しますか？"".""","1. ""language = Japanese""",,,3824,3822,"Event Master – Required Forms – Remove, Re-attach & Form Status",,,
+30871,Event Master – Remove Form – Participant data exists – Cancel keeps the form and all form data,AC-04 — Negative — Clicking Cancel on the remove confirmation changes nothing.,"- Staff with Event Master edit access is logged in to Salesforce.
+- Event Master EM-109454-24 has Health Survey Form 24 attached.
+- Participant student Student 24A has a Draft and participant student Student 24B has submitted Health Survey Form 24.",,LT-109454;Core;Event Master;Required Forms,high,critical,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff opens the Forms tab of EM-109454-24, clicks Remove on Health Survey Form 24 and clicks Cancel.""
+2. ""Staff opens the Event Participant detail of Student 24A and of Student 24B.""","1. ""The dialog closes. Health Survey Form 24 is still listed under Required Forms (1).""
+2. ""The Form Submission section shows Health Survey Form 24 with Status Draft for Student 24A and Submitted for Student 24B.""","1. """"
+2. ""Student 24A = Draft; Student 24B = Submitted""",,,3824,3822,"Event Master – Required Forms – Remove, Re-attach & Form Status",,,
+30872,Event Master – Remove Form – Confirmed – Draft form data deleted,"AC-04 / AC-05 — Decision Table (status = Draft) — On confirm, a participant's Draft data for the removed form is deleted and is not restored after re-attaching.","- Staff with Event Master edit access is logged in to Salesforce.
+- Event Master EM-109454-25 has Health Survey Form 25 attached.
+- Participant student Student 25A has saved Health Survey Form 25 as Draft with Health Condition = Good.",,LT-109454;Core;Event Master;Required Forms,high,critical,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff removes Health Survey Form 25 from EM-109454-25 and confirms.""
+2. ""Staff opens the Web Form Submissions list and searches for Student 25A and Health Survey Form 25.""
+3. ""Staff attaches Health Survey Form 25 to EM-109454-25 again. Participant student Student 25A opens the form on the Learner App.""","1. ""The form is no longer listed on the Forms tab.""
+2. ""No Draft submission exists for Student 25A on Health Survey Form 25.""
+3. ""The form opens as a new form. Health Condition is not filled with Good.""","1. ""Student 25A Draft: Health Condition = Good""
+2. """"
+3. """"",,,3824,3822,"Event Master – Required Forms – Remove, Re-attach & Form Status",,,
+30873,Event Master – Remove Form – Confirmed – Submitted form data kept,"AC-04 — Decision Table (status = Submitted) — On confirm, a participant's Submitted form data is kept as-is.","- Staff with Event Master edit access is logged in to Salesforce.
+- Event Master EM-109454-26 has Health Survey Form 26 attached.
+- Participant student Student 26A has submitted Health Survey Form 26 and processing has not finished (status Submitted).",,LT-109454;Core;Event Master;Required Forms,high,critical,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff removes Health Survey Form 26 from EM-109454-26 and confirms.""
+2. ""Staff opens the Web Form Submissions list and searches for Student 26A and Health Survey Form 26.""","1. ""The form is no longer listed on the Forms tab.""
+2. ""The submission still exists with the same Form Data.""","1. ""Student 26A = Submitted""
+2. """"",,,3824,3822,"Event Master – Required Forms – Remove, Re-attach & Form Status",,,
+30874,Event Master – Remove Form – Confirmed – Completed form data and processed records kept,"AC-04 — Decision Table (status = Completed) — On confirm, a Completed submission and the Salesforce data already updated from it are kept as-is.","- Staff with Event Master edit access is logged in to Salesforce.
+- Event Master EM-109454-27 has Health Survey Form 27 attached.
+- Participant student Student 27A submitted Health Survey Form 27 with Allergy = Peanut, processing finished (status Completed) and the student's record shows Allergy Peanut.",,LT-109454;Core;Event Master;Required Forms,high,critical,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff removes Health Survey Form 27 from EM-109454-27 and confirms.""
+2. ""Staff opens the Web Form Submissions list and searches for Student 27A and Health Survey Form 27.""
+3. ""Staff opens the student record of Student 27A.""","1. ""The form is no longer listed on the Forms tab.""
+2. ""The submission still exists with Status Completed.""
+3. ""Allergy still shows Peanut.""","1. ""Student 27A = Completed; Allergy = Peanut""
+2. """"
+3. """"",,,3824,3822,"Event Master – Required Forms – Remove, Re-attach & Form Status",,,
+30875,Event Master – Remove Form – Confirmed – Form no longer shown to participants and on Participant detail,"AC-04 — Cross-system — After removal, the form disappears from the Learner App and from the Event Participant detail.","- Staff with Event Master edit access is logged in to Salesforce.
+- Event Master EM-109454-28 has Health Survey Form 28 and Consent Form 28 attached, with Activity Event AE-28 (End Date Time 2026-12-20 17:00 JST).
+- Participant student Student 28A has a Draft on Health Survey Form 28.",,LT-109454;Core;Event Master;Required Forms,high,critical,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff removes Health Survey Form 28 from EM-109454-28 and confirms.""
+2. ""Participant student Student 28A opens AE-28 on the Learner App.""
+3. ""Staff opens the Event Participant detail of Student 28A in AE-28.""","1. ""Only Consent Form 28 is listed on the Forms tab.""
+2. ""Submit Required Forms lists only Consent Form 28.""
+3. ""The Form Submission section lists only Consent Form 28.""","1. ""today = 2026-11-20""
+2. """"
+3. """"",,,3824,3822,"Event Master – Required Forms – Remove, Re-attach & Form Status",,,
+30876,Event Master – Re-attach Form – Participant had a Draft – Form shown as not started,"AC-05 — State Transition — After removal and re-attachment, a participant who had a Draft sees the form as not started.","- Staff with Event Master edit access is logged in to Salesforce.
+- Event Master EM-109454-29 has Health Survey Form 29 attached, with Activity Event AE-29 (End Date Time 2026-12-20 17:00 JST).
+- Participant student Student 29A has a Draft on Health Survey Form 29.",,LT-109454;Core;Event Master;Required Forms,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff removes Health Survey Form 29 and confirms, then attaches Health Survey Form 29 to EM-109454-29 again.""
+2. ""Participant student Student 29A opens AE-29 on the Learner App.""
+3. ""Staff opens the Event Participant detail of Student 29A.""","1. ""Health Survey Form 29 is listed under Required Forms (1).""
+2. ""Health Survey Form 29 shows no status tag and the Create Form button.""
+3. ""Health Survey Form 29 shows Status Form Sent.""","1. ""today = 2026-11-20""
+2. """"
+3. """"",,,3824,3822,"Event Master – Required Forms – Remove, Re-attach & Form Status",,,
+30877,Event Master – Re-attach Form – Participant had submitted – Previous submission not shown and fresh form opened,"AC-05 — State Transition — After removal and re-attachment, a participant who had submitted sees a fresh form and cannot view the previous submission in the app.","- Staff with Event Master edit access is logged in to Salesforce.
+- Event Master EM-109454-30 has Health Survey Form 30 attached, with Activity Event AE-30 (End Date Time 2026-12-20 17:00 JST).
+- Participant student Student 30A submitted Health Survey Form 30 (status Completed).",,LT-109454;Core;Event Master;Required Forms,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff removes Health Survey Form 30 and confirms, then attaches it to EM-109454-30 again.""
+2. ""Participant student Student 30A opens AE-30 on the Learner App.""
+3. ""Participant student Student 30A taps Health Survey Form 30.""
+4. ""Staff opens the Event Participant detail of Student 30A.""","1. ""Health Survey Form 30 is listed under Required Forms (1).""
+2. ""Health Survey Form 30 shows no Submitted tag and shows the Create Form button.""
+3. ""An editable new form opens. The previously submitted answers are not shown.""
+4. ""Health Survey Form 30 shows Status Form Sent.""","1. ""today = 2026-11-20""
+2. """"
+3. """"
+4. """"",,,3824,3822,"Event Master – Required Forms – Remove, Re-attach & Form Status",,,
+30878,Event Master – Remove Form – Form already removed by another Staff – Not-found message shown,"Label EventForm_Record_Not_Found — Negative — When a second Staff removes a form that the first Staff already removed, a not-found message is shown.","- Staff A and Staff B, both with Event Master edit access, are logged in to Salesforce in separate browsers (language English).
+- Event Master EM-109454-31 has Health Survey Form 31 attached.
+- Both Staff A and Staff B have the Forms tab of EM-109454-31 open.",,LT-109454;Core;Event Master;Required Forms,medium,minor,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff A clicks Remove on Health Survey Form 31 and confirms.""
+2. ""Staff B (page not refreshed) clicks Remove on Health Survey Form 31 and confirms.""
+3. ""Staff B refreshes the page.""","1. ""Staff A sees ""'Health Survey Form 31' was successfully deleted.""""
+2. ""Staff B sees ""This required form no longer exists. Refresh the page and try again.""""
+3. ""Health Survey Form 31 is not listed.""","1. """"
+2. """"
+3. """"",,,3824,3822,"Event Master – Required Forms – Remove, Re-attach & Form Status",,,
+30879,Event Master – Form Config set back to Draft – Form hidden on Learner App and submitted data kept,"AC-19 — State Transition — When the Web Form Config is set back to Draft, the form disappears for participants and existing Submitted / Completed data is kept.","- Staff with Event Master edit access is logged in to Salesforce.
+- Event Master EM-109454-32 has Health Survey Form 32 attached, with Activity Event AE-32 (End Date Time 2026-12-20 17:00 JST).
+- Participant student Student 32A submitted Health Survey Form 32 (status Completed).
+- Participant student Student 32B submitted Health Survey Form 32 (status Submitted).",,LT-109454;Core;Event Master;Required Forms,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff opens Web Form Config Health Survey Form 32 and changes Status to Draft.""
+2. ""Participant student Student 32A opens AE-32 on the Learner App.""
+3. ""Staff opens the Web Form Submissions list for Health Survey Form 32.""","1. ""The status is saved as Draft.""
+2. ""Health Survey Form 32 is not listed under Submit Required Forms.""
+3. ""The submission of Student 32A is still Completed and that of Student 32B is still Submitted, with unchanged Form Data.""","1. ""today = 2026-11-20""
+2. """"
+3. """"",,,3824,3822,"Event Master – Required Forms – Remove, Re-attach & Form Status",,,
+30880,[Assumption] Event Master – Form Config published again – Form shown again with its kept status,"AC-19 (inverse) — State Transition — After a Web Form Config is set back to Draft and then Published again, the form is shown again with the participant's kept status. Assumption: not stated in the PRD; record the actual result.","- Staff with Event Master edit access is logged in to Salesforce.
+- Event Master EM-109454-33 has Health Survey Form 33 attached, with Activity Event AE-33 (End Date Time 2026-12-20 17:00 JST).
+- Participant student Student 33A submitted Health Survey Form 33 (status Completed).
+- Web Form Config Health Survey Form 33 has been changed to Status Draft.",,LT-109454;Core;Event Master;Required Forms,medium,minor,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Staff changes Web Form Config Health Survey Form 33 back to Status Published.""
+2. ""Staff opens the Forms tab of EM-109454-33.""
+3. ""Participant student Student 33A opens AE-33 on the Learner App.""","1. ""The status is saved as Published.""
+2. ""Health Survey Form 33 is listed again.""
+3. ""Health Survey Form 33 is listed with the Submitted tag.""","1. ""today = 2026-11-20""
+2. """"
+3. """"",,,3824,3822,"Event Master – Required Forms – Remove, Re-attach & Form Status",,,

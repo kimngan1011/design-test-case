@@ -1,0 +1,191 @@
+v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+32681,"Lesson Detail – Add Student Popup – Student Course Status Filter – First open – Active and Not Started pre-selected, Inactive not selected",LT-113267 AC-01 – Component + Negative – The Add Student popup opens with Student Course Status = Active and Not Started; Inactive is not selected; the field is placed right after Type. (CS-01),"- Academic Year AY 2026 = 2026-04-01 → 2027-03-31
+- HQ or CM Staff is logged in to Salesforce and is affiliated with Location A
+- HQ or CM Staff's Salesforce Time Zone = (GMT+09:00) Japan Standard Time
+- Lesson L1 exists at Location A on 2026-12-03 10:00–11:00 (AY 2026), status Published, no student assigned",,LT-113267,high,major,functional,positive,manual,actual,no,e2e,classic,"1. HQ or CM Staff opens the Lesson Detail page of lesson L1
+2. HQ or CM Staff clicks Add Students in the Student Sessions section
+3. HQ or CM Staff clicks the filter (funnel) icon in the popup
+4. HQ or CM Staff opens the Student Course Status option list
+5. HQ or CM Staff repeats steps 1–4 logged in with the other role (HQ ↔ CM)","1. Lesson Detail page loads with the Student Sessions section
+2. The Add Student popup opens and shows the student list
+3. The filter popover shows the field Student Course Status right after the Type field, with two chips in this order: Active × and Not Started ×
+4. Options Active, Not Started, Inactive are listed; Active and Not Started are selected; Inactive is not selected
+5. Same result: Active and Not Started pre-selected, Inactive not selected","1. today = 2026-11-26 (JST); lesson L1 date = 2026-12-03; lesson AY = AY 2026
+2. 
+3. default_statuses = [Active, Not Started]
+4. options = [Active, Not Started, Inactive]
+5. role_2 = CM Staff (or HQ Staff)",,,3953,1648,Lesson Detail – Add Student Popup – Student Course Status Filter (LT-113267),,,no
+32682,Lesson Detail – Add Student Popup – Default Filter – Active and Not Started LAs listed – Inactive LA hidden,"LT-113267 AC-02 – Equivalence Partitioning – Without opening the filter, the popup lists LAs in the Active and Not Started partitions and hides the Inactive partition. (CS-02)","- Academic Year AY 2026 = 2026-04-01 → 2027-03-31
+- HQ or CM Staff is logged in to Salesforce and is affiliated with Location A
+- HQ or CM Staff's Salesforce Time Zone = (GMT+09:00) Japan Standard Time
+- Lesson L1 exists at Location A on 2026-12-03 10:00–11:00 (AY 2026), status Published, no student assigned
+- At Location A: Student A has LA Math 2026-04-01 → 2027-03-31 (Require Allocation = true)
+- At Location A: Student B has LA English 2026-12-01 → 2027-03-31 (Require Allocation = true)
+- At Location A: Student C has LA Science 2026-04-01 → 2026-10-31 (Require Allocation = true)",,LT-113267,high,major,functional,positive,manual,actual,no,e2e,classic,"1. HQ or CM Staff opens Lesson Detail of lesson L1 and clicks Add Students
+2. HQ or CM Staff looks for Student C in the list
+3. HQ or CM Staff types ""Student C"" in the student name search box
+4. HQ or CM Staff checks the Student Course Duration column of Student A and Student B","1. The popup lists Student A and Student B
+2. Student C is not listed
+3. No row is shown — the search applies on top of the default status filter
+4. Student A shows 2026/04/01 - 2027/03/31; Student B shows 2026/12/01 - 2027/03/31","1. today = 2026-11-26 (JST); lesson L1 date = 2026-12-03; lesson AY = AY 2026; A: start 2026-04-01 ≤ today ≤ end 2027-03-31 → Active; B: start 2026-12-01 > today → Not Started; C: end 2026-10-31 < today → Inactive
+2. C = Inactive → hidden by default
+3. keyword = Student C
+4. ",,,3953,1648,Lesson Detail – Add Student Popup – Student Course Status Filter (LT-113267),,,no
+32683,Lesson Detail – Add Student Popup – Student Course Status Filter – LA Start Date today vs tomorrow – Active and Not Started split at today,LT-113267 AC-02 – BVA – An LA starting today is Active and an LA starting tomorrow is Not Started; both are in the default list. (CS-03),"- Academic Year AY 2026 = 2026-04-01 → 2027-03-31
+- HQ or CM Staff is logged in to Salesforce and is affiliated with Location A
+- HQ or CM Staff's Salesforce Time Zone = (GMT+09:00) Japan Standard Time
+- Lesson L1 exists at Location A on 2026-12-03 10:00–11:00 (AY 2026), status Published, no student assigned
+- At Location A: Student D has LA Math 2026-11-26 → 2027-03-31
+- At Location A: Student E has LA Math 2026-11-27 → 2027-03-31",,LT-113267,high,major,functional,positive,manual,actual,no,e2e,classic,"1. HQ or CM Staff opens Lesson Detail of lesson L1 and clicks Add Students
+2. HQ or CM Staff opens the filter, removes Not Started (only Active selected) and clicks Save
+3. HQ or CM Staff opens the filter, removes Active, selects Not Started only and clicks Save","1. Student D and Student E are both listed
+2. Only Student D is listed
+3. Only Student E is listed","1. today = 2026-11-26 (JST); lesson L1 date = 2026-12-03; lesson AY = AY 2026; D.start = 2026-11-26; E.start = 2026-11-27
+2. D.start = today → Active; E.start = today+1 → not Active
+3. E.start > today → Not Started; D.start = today → not Not Started",,,3953,1648,Lesson Detail – Add Student Popup – Student Course Status Filter (LT-113267),,,no
+32684,"Lesson Detail – Add Student Popup – Student Course Status Filter – LA End Date today vs yesterday – Today listed as Active, yesterday hidden as Inactive",LT-113267 AC-02 – BVA + Negative – An LA ending today is still Active (listed); an LA that ended yesterday is Inactive (hidden by default). (CS-04),"- Academic Year AY 2026 = 2026-04-01 → 2027-03-31
+- HQ or CM Staff is logged in to Salesforce and is affiliated with Location A
+- HQ or CM Staff's Salesforce Time Zone = (GMT+09:00) Japan Standard Time
+- Lesson L1 exists at Location A on 2026-12-03 10:00–11:00 (AY 2026), status Published, no student assigned
+- At Location A: Student F has LA Math 2026-04-01 → 2026-11-26
+- At Location A: Student G has LA Math 2026-04-01 → 2026-11-25",,LT-113267,high,major,functional,positive,manual,actual,no,e2e,classic,"1. HQ or CM Staff opens Lesson Detail of lesson L1 and clicks Add Students
+2. HQ or CM Staff opens the filter, adds Inactive and clicks Save
+3. HQ or CM Staff opens the filter, keeps only Inactive and clicks Save","1. Student F is listed; Student G is not listed
+2. Student F and Student G are both listed
+3. Only Student G is listed","1. today = 2026-11-26 (JST); lesson L1 date = 2026-12-03; lesson AY = AY 2026; F.end = 2026-11-26 (= today → Active); G.end = 2026-11-25 (today−1 → Inactive)
+2. statuses = [Active, Not Started, Inactive]
+3. G.end < today → Inactive; F.end = today → not Inactive",,,3953,1648,Lesson Detail – Add Student Popup – Student Course Status Filter (LT-113267),,,no
+32685,[Nichibei] Lesson Detail – Add Student Popup – Student with old Inactive LA and current Active LA – Only the Active LA row shown by default,"LT-113267 AC-02 – Scenario (incident MANACS-2611) – A student with an old ended enrollment-fee LA and a current LA appears only through the current LA, so staff cannot pick the old LA by mistake. (CS-05)","- Academic Year AY 2026 = 2026-04-01 → 2027-03-31
+- HQ or CM Staff is logged in to Salesforce and is affiliated with Location A
+- HQ or CM Staff's Salesforce Time Zone = (GMT+09:00) Japan Standard Time
+- Lesson L1 exists at Location A on 2026-12-03 10:00–11:00 (AY 2026), status Published, no student assigned
+- At Location A: Student H has LA #1 入学金 (enrollment fee) course 2026-04-01 → 2026-09-30, all sessions allocated
+- At Location A: Student H has LA #2 regular course 2026-10-01 → 2027-03-31",,LT-113267,high,critical,functional,positive,manual,actual,no,e2e,classic,"1. HQ or CM Staff opens Lesson Detail of lesson L1 and clicks Add Students
+2. HQ or CM Staff opens the filter, adds Inactive and clicks Save","1. Student H is listed with exactly one row: course of LA #2, duration 2026/10/01 - 2027/03/31
+2. Student H now has two rows: LA #1 (2026/04/01 - 2026/09/30) and LA #2 (2026/10/01 - 2027/03/31)","1. today = 2026-11-26 (JST); lesson L1 date = 2026-12-03; lesson AY = AY 2026; LA#1.end 2026-09-30 < today → Inactive (hidden); LA#2 → Active (shown)
+2. statuses = [Active, Not Started, Inactive]",,,3953,1648,Lesson Detail – Add Student Popup – Student Course Status Filter (LT-113267),,,no
+32686,Lesson Detail – Add Student Popup – Student Course Status Filter – Selection changed – List matches every selected status,LT-113267 AC-03 – Decision Table – Each selection of statuses lists only LAs of the selected statuses (OR). (CS-06),"- Academic Year AY 2026 = 2026-04-01 → 2027-03-31
+- HQ or CM Staff is logged in to Salesforce and is affiliated with Location A
+- HQ or CM Staff's Salesforce Time Zone = (GMT+09:00) Japan Standard Time
+- Lesson L1 exists at Location A on 2026-12-03 10:00–11:00 (AY 2026), status Published, no student assigned
+- At Location A: Student A has LA Math 2026-04-01 → 2027-03-31
+- At Location A: Student B has LA English 2026-12-01 → 2027-03-31
+- At Location A: Student C has LA Science 2026-04-01 → 2026-10-31",,LT-113267,high,major,functional,positive,manual,actual,no,e2e,classic,"1. HQ or CM Staff opens Lesson Detail of lesson L1, clicks Add Students, opens the filter, selects only Active and clicks Save
+2. HQ or CM Staff selects only Not Started and clicks Save
+3. HQ or CM Staff selects only Inactive and clicks Save
+4. HQ or CM Staff selects Active and Inactive and clicks Save
+5. HQ or CM Staff selects Active, Not Started and Inactive and clicks Save","1. Only Student A is listed
+2. Only Student B is listed
+3. Only Student C is listed
+4. Student A and Student C are listed; Student B is not
+5. Student A, Student B and Student C are listed","1. today = 2026-11-26 (JST); lesson L1 date = 2026-12-03; lesson AY = AY 2026; A = Active; B = Not Started; C = Inactive
+2. [Not Started]
+3. [Inactive]
+4. [Active, Inactive]
+5. [Active, Not Started, Inactive]",,,3953,1648,Lesson Detail – Add Student Popup – Student Course Status Filter (LT-113267),,,no
+32687,Lesson Detail – Add Student Popup – Student Course Status Filter – All statuses removed – LAs of every status listed,"LT-113267 AC-03 – Negative – The filter is not mandatory; with no status selected, no status condition is applied. (CS-07)","- Academic Year AY 2026 = 2026-04-01 → 2027-03-31
+- HQ or CM Staff is logged in to Salesforce and is affiliated with Location A
+- HQ or CM Staff's Salesforce Time Zone = (GMT+09:00) Japan Standard Time
+- Lesson L1 exists at Location A on 2026-12-03 10:00–11:00 (AY 2026), status Published, no student assigned
+- At Location A: Student A has LA Math 2026-04-01 → 2027-03-31
+- At Location A: Student B has LA English 2026-12-01 → 2027-03-31
+- At Location A: Student C has LA Science 2026-04-01 → 2026-10-31",,LT-113267,medium,minor,functional,positive,manual,actual,no,e2e,classic,"1. HQ or CM Staff opens Lesson Detail of lesson L1, clicks Add Students and opens the filter
+2. HQ or CM Staff removes both chips and clicks Save","1. Student Course Status shows Active × and Not Started ×
+2. No error is shown; Student A, Student B and Student C are listed","1. today = 2026-11-26 (JST); lesson L1 date = 2026-12-03; lesson AY = AY 2026
+2. statuses = [] → no status condition",,,3953,1648,Lesson Detail – Add Student Popup – Student Course Status Filter (LT-113267),,,no
+32688,Lesson Detail – Add Student Popup – Student Course Status Filter – Combined with Course and name search – Only LAs matching all conditions listed,LT-113267 AC-03 – Pairwise – Student Course Status is combined (AND) with the other filters and the student name search. (CS-08),"- Academic Year AY 2026 = 2026-04-01 → 2027-03-31
+- HQ or CM Staff is logged in to Salesforce and is affiliated with Location A
+- HQ or CM Staff's Salesforce Time Zone = (GMT+09:00) Japan Standard Time
+- Lesson L1 exists at Location A on 2026-12-03 10:00–11:00 (AY 2026), status Published, no student assigned
+- At Location A: Student A has LA Math 2026-04-01 → 2027-03-31
+- At Location A: Student J has LA English 2026-04-01 → 2027-03-31
+- At Location A: Student K has LA Math 2026-04-01 → 2026-10-31",,LT-113267,medium,minor,functional,positive,manual,actual,no,e2e,classic,"1. HQ or CM Staff opens Lesson Detail of lesson L1, clicks Add Students, opens the filter, selects Course = Math and clicks Save
+2. HQ or CM Staff adds Inactive to Student Course Status and clicks Save
+3. HQ or CM Staff types ""Student K"" in the name search box
+4. HQ or CM Staff removes Inactive and clicks Save","1. Only Student A is listed (Student K is Math but Inactive; Student J is not Math)
+2. Student A and Student K are listed; Student J is not
+3. Only Student K is listed
+4. No row is shown","1. today = 2026-11-26 (JST); lesson L1 date = 2026-12-03; lesson AY = AY 2026; Course = Math; statuses = [Active, Not Started]
+2. Course = Math; statuses = [Active, Not Started, Inactive]
+3. keyword = Student K
+4. Student K = Inactive",,,3953,1648,Lesson Detail – Add Student Popup – Student Course Status Filter (LT-113267),,,no
+32689,Lesson Detail – Add Student Popup – Filter Reset – Student Course Status restored to Active and Not Started,"LT-113267 AC-01 (Slack confirmation: Reset restores every field to its default) – State – Reset puts Student Course Status back to Active + Not Started, not empty. (CS-09)","- Academic Year AY 2026 = 2026-04-01 → 2027-03-31
+- HQ or CM Staff is logged in to Salesforce and is affiliated with Location A
+- HQ or CM Staff's Salesforce Time Zone = (GMT+09:00) Japan Standard Time
+- Lesson L1 exists at Location A on 2026-12-03 10:00–11:00 (AY 2026), status Published, no student assigned
+- At Location A: Student A has LA Math 2026-04-01 → 2027-03-31
+- At Location A: Student C has LA Science 2026-04-01 → 2026-10-31",,LT-113267,medium,minor,functional,positive,manual,actual,no,e2e,classic,"1. HQ or CM Staff opens Lesson Detail of lesson L1, clicks Add Students, opens the filter, selects only Inactive and clicks Save
+2. HQ or CM Staff opens the filter and clicks Reset
+3. HQ or CM Staff clicks Save (if the list is not already refreshed)","1. Only Student C is listed
+2. Student Course Status shows Active × and Not Started ×; Academic Year shows AY 2026
+3. Student A is listed; Student C is not listed","1. today = 2026-11-26 (JST); lesson L1 date = 2026-12-03; lesson AY = AY 2026
+2. default after reset = [Active, Not Started]
+3. C = Inactive",,,3953,1648,Lesson Detail – Add Student Popup – Student Course Status Filter (LT-113267),,,no
+32690,Lesson Detail – Add Student Popup – Popup closed and reopened – Student Course Status default re-applied,LT-113267 AC-01 – State – A changed status selection is not kept after the popup is closed; reopening shows the default again. (CS-10),"- Academic Year AY 2026 = 2026-04-01 → 2027-03-31
+- HQ or CM Staff is logged in to Salesforce and is affiliated with Location A
+- HQ or CM Staff's Salesforce Time Zone = (GMT+09:00) Japan Standard Time
+- Lesson L1 exists at Location A on 2026-12-03 10:00–11:00 (AY 2026), status Published, no student assigned
+- At Location A: Student A has LA Math 2026-04-01 → 2027-03-31
+- At Location A: Student C has LA Science 2026-04-01 → 2026-10-31",,LT-113267,low,trivial,functional,positive,manual,actual,no,e2e,classic,"1. HQ or CM Staff opens Lesson Detail of lesson L1, clicks Add Students, adds Inactive to Student Course Status and clicks Save
+2. HQ or CM Staff closes the popup without adding a student and clicks Add Students again","1. Student A and Student C are listed
+2. The popup lists Student A only; the filter shows Active × and Not Started ×","1. today = 2026-11-26 (JST); lesson L1 date = 2026-12-03; lesson AY = AY 2026
+2. default re-applied",,,3953,1648,Lesson Detail – Add Student Popup – Student Course Status Filter (LT-113267),,,no
+32691,Lesson Detail – Add Student Popup – Past lesson – Student whose LA ended before today hidden by default and shown after Inactive is selected,"LT-113267 AC-02 / AC-03 – Scenario – Status is decided by today, not by the lesson date: for a past lesson the LA that covered the lesson date is Inactive. Expected result follows current code — PENDING PO answer Q1. (CS-11)","- Academic Year AY 2026 = 2026-04-01 → 2027-03-31
+- HQ or CM Staff is logged in to Salesforce and is affiliated with Location A
+- HQ or CM Staff's Salesforce Time Zone = (GMT+09:00) Japan Standard Time
+- Lesson L2 exists at Location A on 2026-09-16 10:00–11:00 (AY 2026), status Published, no student assigned
+- At Location A: Student X has only one LA Math 2026-04-01 → 2026-09-30",,LT-113267,high,major,functional,positive,manual,actual,no,e2e,classic,"1. HQ or CM Staff opens Lesson Detail of lesson L2 and clicks Add Students
+2. HQ or CM Staff opens the filter, adds Inactive and clicks Save
+3. HQ or CM Staff selects Student X and clicks Add","1. Student X is not listed
+2. Student X is listed with duration 2026/04/01 - 2026/09/30
+3. Student X is added to the Student Sessions of lesson L2 without error","1. today = 2026-11-26 (JST); lesson L2 date = 2026-09-16; LA 2026-04-01 → 2026-09-30 covers the lesson date; LA.end < today → Inactive
+2. statuses = [Active, Not Started, Inactive]
+3. ",,,3953,1648,Lesson Detail – Add Student Popup – Student Course Status Filter (LT-113267),,,no
+32692,Lesson Detail – Add Student Popup – Student added from Not Started and Inactive rows – Student Session linked to the selected LA,LT-113267 AC-03 – Scenario – Adding a student from the filtered list creates the Student Session on exactly the selected LA; the allocation count of that LA increases by 1. (CS-12),"- Academic Year AY 2026 = 2026-04-01 → 2027-03-31
+- HQ or CM Staff is logged in to Salesforce and is affiliated with Location A
+- HQ or CM Staff's Salesforce Time Zone = (GMT+09:00) Japan Standard Time
+- Lesson L1 exists at Location A on 2026-12-03 10:00–11:00 (AY 2026), status Published, no student assigned
+- At Location A: Student B has LA English 2026-12-01 → 2027-03-31, Lesson Allocated = 0
+- At Location A: Student H has LA #1 2026-04-01 → 2026-09-30 (Inactive) and LA #2 2026-10-01 → 2027-03-31 (Active), LA #2 Lesson Allocated = 2",,LT-113267,high,critical,functional,positive,manual,actual,no,e2e,classic,"1. HQ or CM Staff opens Lesson Detail of lesson L1 and clicks Add Students
+2. HQ or CM Staff selects Student B and Student H and clicks Add
+3. HQ or CM Staff opens the Student Session of Student H
+4. HQ or CM Staff opens LA English of Student B and LA #2 of Student H","1. Student B (LA English) and Student H (LA #2 only) are listed
+2. Student B and Student H appear in Student Sessions of lesson L1; no error toast
+3. The Lesson Allocation field shows LA #2 (not LA #1)
+4. Lesson Allocated: Student B LA = 1; Student H LA #2 = 3","1. today = 2026-11-26 (JST); lesson L1 date = 2026-12-03; lesson AY = AY 2026
+2. 
+3. LA #1 is Inactive → not offered
+4. B: 0 → 1; H LA#2: 2 → 3",,,3953,1648,Lesson Detail – Add Student Popup – Student Course Status Filter (LT-113267),,,no
+32693,Lesson Detail – Add Student Popup – Student Course Status Filter – Japanese language – Field and option labels in Japanese,"LT-113267 AC-01 – Component – With the Salesforce language set to Japanese, the new field and its options use the Japanese labels (same as Lesson Calendar). (CS-13)","- Academic Year AY 2026 = 2026-04-01 → 2027-03-31
+- HQ or CM Staff is logged in to Salesforce and is affiliated with Location A
+- HQ or CM Staff's Salesforce Time Zone = (GMT+09:00) Japan Standard Time
+- Lesson L1 exists at Location A on 2026-12-03 10:00–11:00 (AY 2026), status Published, no student assigned
+- HQ or CM Staff's Salesforce Language = 日本語 (open a new browser session after switching language)",,LT-113267,medium,minor,functional,positive,manual,actual,no,e2e,classic,"1. HQ or CM Staff opens Lesson Detail of lesson L1, clicks 生徒を追加 (Add Students) and opens the filter
+2. HQ or CM Staff opens the option list","1. The field label is 生徒コースのステータス with chips アクティブ × and 未来のコース ×
+2. Options アクティブ, 未来のコース, 過去のコース are shown; no English text is shown","1. today = 2026-11-26 (JST); lesson L1 date = 2026-12-03; lesson AY = AY 2026
+2. Active = アクティブ; Not Started = 未来のコース; Inactive = 過去のコース",,,3953,1648,Lesson Detail – Add Student Popup – Student Course Status Filter (LT-113267),,,no
+32694,Lesson Detail – Add Student Popup – Student Course Status Filter – User timezone JST vs ICT – Status decided by the logged-in user's date,"LT-113267 AC-02 – BVA (timezone) – Today is taken in the logged-in user's timezone; between 00:00 and 02:00 JST, a JST user and an ICT user see a different status for an LA starting on the JST date. (CS-14)","- Academic Year AY 2026 = 2026-04-01 → 2027-03-31
+- HQ or CM Staff is logged in to Salesforce and is affiliated with Location A
+- Lesson L1 exists at Location A on 2026-12-03 10:00–11:00 (AY 2026), status Published, no student assigned
+- At Location A: Student M has LA Math with Start Date 2026-11-27 → 2027-03-31
+- User 1 (HQ or CM Staff) Salesforce Time Zone = (GMT+09:00) Japan Standard Time
+- User 2 (HQ or CM Staff) Salesforce Time Zone = (GMT+07:00) Indochina Time
+- Test is run at 2026-11-27 00:30 JST (= 2026-11-26 22:30 ICT)",,LT-113267,medium,minor,functional,positive,manual,actual,no,e2e,classic,"1. User 1 opens Lesson Detail of lesson L1, clicks Add Students, keeps only Active and clicks Save
+2. User 2 opens Lesson Detail of lesson L1, clicks Add Students, keeps only Active and clicks Save
+3. User 2 selects only Not Started and clicks Save","1. Student M is listed
+2. Student M is not listed
+3. Student M is listed","1. today (JST) = 2026-11-27; M.start = 2026-11-27 = today → Active
+2. today (ICT) = 2026-11-26; M.start 2026-11-27 > today → Not Started
+3. Not Started for ICT user",,,3953,1648,Lesson Detail – Add Student Popup – Student Course Status Filter (LT-113267),,,no
+32695,[Nichibei] Lesson Detail – Add Student Popup – Old LA fully allocated but End Date not passed – Still listed as Active next to current LA (MANACS-2611),LT-113267 Incident MANACS-2611 – Scenario – The status filter uses dates only: an old 入学金 LA whose sessions are all used but whose End Date is not yet passed stays Active and is still offered next to the current LA. Expected result follows current code — PENDING PO answer Q2 (should a fully allocated LA be hidden?).,"- Academic Year AY 2026 = 2026-04-01 → 2027-03-31
+- HQ or CM Staff is logged in to Salesforce and is affiliated with Location A
+- HQ or CM Staff's Salesforce Time Zone = (GMT+09:00) Japan Standard Time
+- Lesson L1 exists at Location A on 2026-12-03 10:00–11:00 (AY 2026), status Published, no student assigned
+- At Location A: Student N has LA #1 入学金 (enrollment fee) course 2026-04-01 → 2027-03-31, Total Session Count = 2, Lesson Allocated = 2 (all sessions used)
+- At Location A: Student N has LA #2 regular course 2026-08-01 → 2027-03-31, Total Session Count = 32, Lesson Allocated = 16",,"LT-113267,MANACS-2611",high,critical,functional,positive,manual,actual,no,e2e,classic,"1. HQ or CM Staff opens Lesson Detail of lesson L1 and clicks Add Students
+2. HQ or CM Staff opens the filter, keeps only Active and clicks Save
+3. HQ or CM Staff selects the LA #2 row of Student N and clicks Add","1. Student N is listed with two rows: LA #1 (入学金, 2026/04/01 - 2027/03/31, Allocation Count shows all 2 sessions allocated) and LA #2 (2026/08/01 - 2027/03/31)
+2. Both rows of Student N are still listed
+3. Student N is added to lesson L1; the Student Session's Lesson Allocation = LA #2; LA #2 Lesson Allocated = 17","1. today = 2026-11-26 (JST); lesson L1 date = 2026-12-03; LA#1 start ≤ today ≤ end → Active although fully allocated; LA#2 → Active
+2. status uses dates only, not remaining sessions
+3. 16 → 17",,,3953,1648,Lesson Detail – Add Student Popup – Student Course Status Filter (LT-113267),,,no

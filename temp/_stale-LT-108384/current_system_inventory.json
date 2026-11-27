@@ -1,0 +1,140 @@
+{
+  "keywords_searched": [
+    "multiple lesson",
+    "multi-lesson",
+    "LT-90473",
+    "point consumption",
+    "Apply to Next",
+    "consumed point",
+    "remaining point",
+    "Enable_Enhance_Lesson_V2"
+  ],
+  "search_summary": {
+    "total_files_found": 9,
+    "files_read_in_full": 3,
+    "files_recorded_only": 6
+  },
+  "files_read": [
+    {
+      "path": "knowledge/domain-knowledge/scheduling/partner-rules/nichibei-lesson-allocation.md",
+      "relevance_score": 10,
+      "key_business_rules": [
+        "4-step priority chain (single Point LA)",
+        "refund to original LA",
+        "recurring: may show error when points run out"
+      ],
+      "related_acs": [
+        "Ac 01.5",
+        "Ac 01.6",
+        "Ac 01.11"
+      ],
+      "test_assertions": []
+    },
+    {
+      "path": "epics/OOP/nichibei/LT-XXXX-nichibei-assign-student/test-cases/nichibei-assign-student-lesson-number.md",
+      "relevance_score": 9,
+      "key_business_rules": [
+        "Next X input validation",
+        "Calendar SF multi students × multi lessons with remaining >,=,< X (TC-14963..14966, 15585)",
+        "existing student not duplicated (TC-14968, steps TBD)",
+        "skip Completed/Cancelled (TC-15571, steps TBD)"
+      ],
+      "related_acs": [
+        "Ac 01.3",
+        "Ac 01.8"
+      ],
+      "test_assertions": [
+        "TC-14950: confirmation alert 'There are fewer remaining lessons…' (superseded by 2026-03-12 static hint)"
+      ]
+    },
+    {
+      "path": "erp-salesforce origin/develop: splitViewRightManaCalendarMultipleAssign.js + LessonMiddlewareHandler.cls + LessonRepo.cls",
+      "relevance_score": 10,
+      "key_business_rules": [
+        "OOP route when Use_Custom_Assign_Unassign_Student__c",
+        "teacher and student calls run in parallel (Promise.all)",
+        "lesson scope for Following/Next X merged in one SOQL ORDER BY Start_Date_Time__c ASC; Only-this has no ORDER BY",
+        "Completed/Cancelled excluded",
+        "fixed toast 'You have assigned students to lesson successfully. Changes will be applied shortly'"
+      ],
+      "related_acs": [
+        "Ac 01.1",
+        "Ac 01.2",
+        "Ac 01.8",
+        "Ac 03.1",
+        "Ac 03.2"
+      ],
+      "test_assertions": []
+    }
+  ],
+  "files_noted_only": [
+    {
+      "path": "epics/lesson/LT-90306-lesson-allocation-soft-delete/test-cases/oop/nichibei-point-consumption-calendar-archive-gap.csv",
+      "relevance_score": 6
+    },
+    {
+      "path": "epics/lesson/LT-90306-lesson-allocation-soft-delete/test-cases/oop/nichibei-apply-next-x-lessons-archive-gap.csv",
+      "relevance_score": 6
+    },
+    {
+      "path": "epics/lesson/LT-90306-lesson-allocation-soft-delete/test-cases/oop/lesson-point-consumption-report-archive-gap.csv",
+      "relevance_score": 5
+    },
+    {
+      "path": "epics/cross-domain/LT-XXXX-cross-org-account-switching/test-cases/04-point-consumption-cross-org.md",
+      "relevance_score": 3
+    },
+    {
+      "path": "epics/cross-domain/LT-99546-deduplicate-student-teacher-assignments/spec.md",
+      "relevance_score": 5
+    },
+    {
+      "path": "knowledge/domain-knowledge/scheduling/calendar/calendar-sf.md",
+      "relevance_score": 5
+    }
+  ],
+  "field_behavior_registry": [
+    {
+      "field": "Consumed Points",
+      "behavior": "auto-calculated on assign",
+      "condition": "points taken",
+      "source": "PRD 1303183374 AC 03.4",
+      "ac_ref": "Ac 01.9"
+    },
+    {
+      "field": "Remaining Points",
+      "behavior": "auto-calculated = Purchased − Consumed",
+      "condition": "always",
+      "source": "PRD 1303183374 AC 03.4",
+      "ac_ref": "Ac 01.9"
+    },
+    {
+      "field": "Total Remaining",
+      "behavior": "auto-calculated over active LAs",
+      "condition": "after allocation",
+      "source": "PRD 1303183374 AC 03.4",
+      "ac_ref": "Ac 01.9"
+    },
+    {
+      "field": "Apply to Next X input",
+      "behavior": "required positive integer, static hint",
+      "condition": "recurring + Enable_Assigning_Students_To_Next_Lesson__c",
+      "source": "PRD 2142994434 AC 01.1/02.3",
+      "ac_ref": "Ac 01.3"
+    }
+  ],
+  "qase_inventory": {
+    "multi_lesson_point_cases": "none found — no Qase case covers point consumption in multi-lesson select mode",
+    "core_multi_lesson_LT90473_cases": "not found by title search (only PX-550 teachers bulk, PX-21241 right panel pre-population)",
+    "single_lesson_point_cases": "suite 624 (Calendar) 16 cases, suite 373 (Lesson detail) 15 cases, suite 2198 9 cases",
+    "next_x_cases": "suites 2193/2194/2195 (PX-15512..15562)"
+  },
+  "e2e_scenarios_relevant": [
+    {
+      "id": "E2E-11",
+      "title": "Point Consumption (Nichibei) — Priority Chain & Edge Cases",
+      "relevant_steps": "1-10 (single-lesson priority chain)",
+      "reason": "Same engine; no multi-lesson / multi-LA funding / skip-and-continue steps"
+    }
+  ]
+}

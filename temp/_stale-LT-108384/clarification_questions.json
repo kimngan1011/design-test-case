@@ -1,0 +1,174 @@
+{
+  "ticket_id": "LT-108384",
+  "total_questions": 21,
+  "questions": [
+    {
+      "id": 1,
+      "tag": "[MISSING BEHAVIOR]",
+      "ac_ref": "Ac 01.1–01.11",
+      "priority": 0,
+      "question": "BLOCKER: core LessonMiddlewareHandler.lwcBulkAssignStudentsToLessonsOOP (LT-108386) calls StudentSessionHandlerOutSide.assignStudentsToLessons, but on nichibei-preprod that class (last deployed 2026-10-27) only handles assignStudentToLesson / unassignStudentToLesson / assignStudentToLessonV2. Where is the OOP point logic for the multi-lesson flow, which org has it deployed for QA, and which ticket tracks it? Until then, what does the user see? A null return currently risks a success toast with nothing assigned, as in LT-94021.",
+      "evidence": "nichibei-preprod ApexClass StudentSessionHandlerOutSide.execute() — no 'assignStudentsToLessons' branch; manabie-com/erp-nichibei last push 2026-01-14"
+    },
+    {
+      "id": 2,
+      "tag": "[CONFLICT]",
+      "ac_ref": "Ac 01.2",
+      "priority": 1,
+      "question": "Ac 01.2 says the selected lessons are processed in the order the user selected them, not in date order. In code, LessonRepo builds one lesson list for all selected lessons: ordered by Start_Date_Time__c for This and following / Next X, and in no defined order for Only this lesson. So the selection order is lost before the point logic runs. When a student has points for only 1 of 2 selected lessons, which lesson should be funded: the first selected, or the earliest date?",
+      "evidence": "erp-salesforce develop LessonRepo.findLessonScopeAssigningFollowingLessons (ORDER BY Start_Date_Time__c ASC) / findLessonScopeAssigningOnlyThisLessons (no ORDER BY) vs PRD 2791538751 Ac 01.2"
+    },
+    {
+      "id": 3,
+      "tag": "[CONFLICT]",
+      "ac_ref": "Ac 01.1 / Ac 02.1",
+      "priority": 1,
+      "question": "Ac 01.1 says all students are processed before any teacher, and Ac 02.1 says teachers are still assigned when students are skipped. The LWC sends the teacher call and the student call at the same time (Promise.all). If the student call fails, the user sees only an error toast, although the teachers may already be assigned. Is parallel processing accepted? In that case, what message should the user see?",
+      "evidence": "splitViewRightManaCalendarMultipleAssign.js — tasks.push(teacher), tasks.push(student), await Promise.all(tasks)"
+    },
+    {
+      "id": 4,
+      "tag": "[CONFLICT]",
+      "ac_ref": "Ac 03.1",
+      "priority": 1,
+      "question": "Ac 03.1 expects 'Assign student to lesson successfully!' / 授業に生徒を配置しました, and 'There is no available course/points…' when no student could be assigned. The code shows a fixed toast 'You have assigned students to lesson successfully. Changes will be applied shortly' / 生徒を授業に配置完了しました。変更はすぐに反映されます. Which text is final? And is processing async? If so, can the 'no available course/points' error still be shown when 0 students are assigned, or will the user always see success?",
+      "evidence": "LWC label assignedSuccessStudentsToLessonShortly vs PRD Ac 03.1; Figma PQ0TNO 9283:58909 shows only success toasts"
+    },
+    {
+      "id": 5,
+      "tag": "[CONFLICT]",
+      "ac_ref": "Ac 01.6 / 01.7 / 01.9",
+      "priority": 1,
+      "question": "Ac 01.6/01.7/01.9 say: when one lesson cannot be funded, or its course has no Course Category, skip only that lesson and continue with the other lessons and students. The current OOP recurring logic stops the whole call with 'There is no available course/points…' in two cases: when the first lesson has no active LA for a student, and when the Course Category is missing. Will the multi-lesson OOP method skip and continue instead (per student, per lesson)?",
+      "evidence": "StudentSessionHandlerOutSide.assignStudentToRecurringLesson — throw HandledException for firstLesson with no active LA / Course_Category__r == null"
+    },
+    {
+      "id": 6,
+      "tag": "[CONFLICT]",
+      "ac_ref": "Ac 01.5",
+      "priority": 1,
+      "question": "Ac 01.5: when 2 LAs have the same point type, the order is start_date → end_date → fewer remaining → created_at. The OOP LessonAllocationComparator sorts by end_date → fewer remaining → created date, and does not use start_date. Should start_date be added, or should the AC be updated?",
+      "evidence": "StudentSessionHandlerOutSide.LessonAllocationComparator vs PRD Ac 01.5"
+    },
+    {
+      "id": 7,
+      "tag": "[CONFLICT]",
+      "ac_ref": "Ac 01.10",
+      "priority": 1,
+      "question": "Ac 01.10 says the over-assignment alert (Ac 02.4) stays unchanged. LT-94029 decided that the over-assigned confirmation popup is NOT shown on Calendar/BO, while Qase PX-14964/14965 still expect the alert on Calendar multi-assign. For Nichibei multi-lesson assign, which applies: show the alert, or assign without an alert and set the LA status to Over Assigned?",
+      "evidence": "Jira LT-94029; Qase PX-14964, PX-14965 (suite 2124); PRD Ac 01.10"
+    },
+    {
+      "id": 8,
+      "tag": "[CONFLICT]",
+      "ac_ref": "Feature Configuration",
+      "priority": 1,
+      "question": "The gate is described in 3 different ways. PRD: 'Nichibei only'. Release note: 'no config, same flag as core MLA'. Code: Use_Custom_Assign_Unassign_Student__c (OOP point route) + Enable_Enhance_Lesson_V2__c (multi-select) + Enable_Assigning_Students_To_Next_Lesson__c (Next X). Please confirm the exact settings for Nichibei and for the other tenants. Also: is a Nichibei org with Use_Custom_Assign_Unassign_Student__c OFF a supported setup, or must it always be ON?",
+      "evidence": "PRD 2791538751 Feature Configuration; release note; LessonFeatureToggles.isEnableCustomAssignUnassignStudent"
+    },
+    {
+      "id": 9,
+      "tag": "[LESSON-LEARNED RISK]",
+      "ac_ref": "Ac 01.9 / 01.11",
+      "priority": 2,
+      "question": "Based on the 2026-03-04 Nichibei incident (sessions without LA → points not deducted): the current OOP code updates LA Consumed_Points__c before inserting the student sessions, and the insert allows partial failure (allOrNone=false). Consume records are created only for sessions that were inserted. If a session insert fails, the points are taken with no session and no consume record, and the refund logic (which sums the consume records) can never return them. Is the multi-lesson OOP write all-or-nothing per (student, lesson)?",
+      "evidence": "lesson-learned/oop.md 2026-03-04; StudentSessionHandlerOutSide.assignStudentToRecurringLesson — Database.update(LA) then Database.insert(sessions, false)"
+    },
+    {
+      "id": 10,
+      "tag": "[LESSON-LEARNED RISK]",
+      "ac_ref": "Ac 01.8",
+      "priority": 2,
+      "question": "Based on the 2026-04-13 Aso incident (duplicate student sessions from 2 assign paths) and LT-99228 (duplicate from the background duplicate check): with the async 'applied shortly' processing, how is a duplicate session (= double charge for Nichibei) prevented in these cases: double-click on Assign, two staff assigning the same student, and selected lessons whose Following ranges overlap? Does the OOP path rely on Unique_Key__c, a duplicate rule, or only on the in-memory check?",
+      "evidence": "lesson-learned/core.md 2026-04-13; Jira LT-99228; StudentSessionHandlerOutSide getStudentIdsByLessonId (query-time check only)"
+    },
+    {
+      "id": 11,
+      "tag": "[LESSON-LEARNED RISK]",
+      "ac_ref": "Ac 01.1 / 03.1",
+      "priority": 2,
+      "question": "Based on the 2026-08-18 Renseikai incident (10,000-record bulk write limit, failed silently): multi-lesson × multi-student × Following can create many sessions, LA updates and consume rows (one per LA split). Is there a limit on students × expanded lessons per action? What does the user see if a governor limit is hit after the success toast?",
+      "evidence": "lesson-learned/core.md 2026-08-18; core StudentSessionsHandler doBatchInsert(50, allOrNone=false)"
+    },
+    {
+      "id": 12,
+      "tag": "[LESSON-LEARNED RISK]",
+      "ac_ref": "Ac 01.11",
+      "priority": 2,
+      "question": "Based on the 2026-08-19 Renseikai incident (manual sessions removed by the class re-scan) and the open incident MANACS-2530 (Nichibei duplicate lessons after removing a student on the Lesson Calendar): Ac 01.11 covers only 'remove student'. Do these other paths also refund each source LA the original amount: lesson cancel/delete, recurring chain edit/delete, LA archive, system re-scan removal? Also, what is the status of MANACS-2530? Today revertConsumedPoints silently skips an LA when the refund would make Consumed < 0. Is that accepted?",
+      "evidence": "lesson-learned/core.md 2026-08-19; Jira MANACS-2530; StudentSessionHandlerOutSide.revertConsumedPoints"
+    },
+    {
+      "id": 13,
+      "tag": "[REGRESSION RISK]",
+      "ac_ref": "Ac 01.3",
+      "priority": 3,
+      "question": "LT-108386 changed the shared lesson-scope query (lessonCount) and the LWC now sends lessonCount = X + 1. For 'Apply to Next X Lessons', does X include the selected lesson (selected + X−1) or exclude it (selected + X)? Existing Qase PX-14934 expects 'Selected lesson and exactly X lessons'. Non-Nichibei tenants (core path) use the same query, so the answer also changes their regression expectations.",
+      "evidence": "LessonRepo.findLessonScopeForAssigningByLessonIds(lessonIds, savingMethod, lessonCount); LWC lessonCount = result.lessonCount + 1; Qase PX-14934"
+    },
+    {
+      "id": 14,
+      "tag": "[REGRESSION RISK]",
+      "ac_ref": "Feature Configuration (non-point tenants)",
+      "priority": 3,
+      "question": "For non-point tenants, LT-108386 touches the shared core multi-assign (LT-90473 / PBT-2048): the LWC, the scope query and the toasts. Can you confirm their behaviour is unchanged: LA usage counted by student sessions (assigned count / Over Assigned), no point records, and the LT-90473 bug fixes still in place (LT-94066, LT-94051, LT-93550, LT-93534, LT-93485, LT-111900)? Is there an existing LT-90473 test suite QA should re-run, other than the Google Sheet? Also, based on the 2026-06-18 Aso incident (duplicates because legacy sessions had no Unique_Key__c): the core bulk path removes duplicates only by Unique_Key__c. Does the LT-104284 backfill cover every tenant, so that assigning a student who already has an old or imported session never creates a duplicate?",
+      "evidence": "StudentSessionsHandler.bulkAssignStudentsToLessons; no Qase/local suite found for LT-90473; lesson-learned/core.md 2026-06-18"
+    },
+    {
+      "id": 15,
+      "tag": "[UNDOCUMENTED IN AC]",
+      "ac_ref": "Ac 02.1 / 03.1",
+      "priority": 4,
+      "question": "Figma (PQ0TNO 9283:58909) and the code show a separate teacher toast 'You have assigned teacher to lesson successfully!'. For an action with both students and teachers, which toasts should appear, and in which order? For example: student success + teacher success, or student error + teacher success.",
+      "evidence": "Figma PQ0TNO 9283:58909; LWC teacher/student toasts"
+    },
+    {
+      "id": 16,
+      "tag": "[MISSING BEHAVIOR]",
+      "ac_ref": "Ac 03.2",
+      "priority": 5,
+      "question": "Ac 03.2 (partial result: which lessons were skipped per student, and why) is marked PROPOSED. There is no Figma design and no code for it. Is it in scope for the 2026-11-30 release? If not, should QA confirm that partial skips are visible only through the records?",
+      "evidence": "PRD 2791538751 Ac 03.2 [PROPOSED]; Figma PQ0TNO 9283:43165 has no partial-result UI"
+    },
+    {
+      "id": 17,
+      "tag": "[MISSING BEHAVIOR]",
+      "ac_ref": "Ac 01.1 / 01.9",
+      "priority": 5,
+      "question": "Ac 01.1/01.9 mention capacity, location, enrollment-status, require-allocation-LA, clash and already-assigned checks. Which of these does the multi-lesson path actually run? The core bulk path has none of them, and LT-93485 showed the clash popup missing. What is 'capacity' for Nichibei (which field)?",
+      "evidence": "PRD Ac 01.1 (capacity), Ac 01.9; StudentSessionsHandler.bulkAssignStudentsToLessons; Jira LT-93485"
+    },
+    {
+      "id": 18,
+      "tag": "[MISSING BEHAVIOR]",
+      "ac_ref": "Ac 01.1 / 01.7",
+      "priority": 5,
+      "question": "The calendar Student list shows one row per LA. If a student with 2 RA=True LAs (2 courses) is selected through both rows: should one session per lesson be created, or two? Which LA holds the session and gets the assigned count? Today the code keeps only the last LA per student.",
+      "evidence": "StudentSessionHandlerOutSide lessonAllocationIdMap.put(studentId, laId)"
+    },
+    {
+      "id": 19,
+      "tag": "[MISSING BEHAVIOR]",
+      "ac_ref": "Ac 01.3 / 01.8",
+      "priority": 5,
+      "question": "The rules exclude Completed/Cancelled lessons inside the expanded range. What should happen when a selected lesson is itself Draft, Completed or Cancelled (see LT-94051)? Are Draft lessons in the chain assigned and charged?",
+      "evidence": "PRD Ac 01.3; Jira LT-94051"
+    },
+    {
+      "id": 20,
+      "tag": "[MISSING BEHAVIOR]",
+      "ac_ref": "Out of scope (Trial)",
+      "priority": 5,
+      "question": "Trial LA is out of scope. If a Trial LA student is selected in Nichibei multi-select mode, what should happen: blocked from selection, assigned as Trial without points (core behaviour, LT-93550), or an error?",
+      "evidence": "PRD scope-out; StudentSessionsHandler Trial session type"
+    },
+    {
+      "id": 21,
+      "tag": "[ROLE GAP]",
+      "ac_ref": "Permissions & Location",
+      "priority": 6,
+      "question": "For a CM restricted to certain locations: can they select lessons or students of other locations in multi-select mode (see LT-111900, LT-112275)? Are Nichibei teacher or centre-staff users who can open the Lesson Calendar allowed to use multi-assign?",
+      "evidence": "PRD Permissions & Location; Jira LT-111900, LT-112275"
+    }
+  ]
+}

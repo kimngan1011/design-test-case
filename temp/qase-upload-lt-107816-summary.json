@@ -1,0 +1,47 @@
+{
+  "project": "PX",
+  "parentSuiteId": 2717,
+  "parentSuiteUrl": "https://app.qase.io/project/PX?suite=2717",
+  "suite": {
+    "id": 3550,
+    "url": "https://app.qase.io/project/PX?suite=3550",
+    "created": true
+  },
+  "csvPath": "epics/calendar/LT-107816-bookable-flag-lesson-calendar-detail/test-cases/bookable-flag-calendar-detail.csv",
+  "totalCases": 5,
+  "created": [
+    {
+      "id": 28567,
+      "title": "[Support] Lesson Calendar Detail - Bookable Flag ON shows check icon",
+      "suite_id": 3550
+    },
+    {
+      "id": 28568,
+      "title": "[Support] Lesson Calendar Detail - Bookable Flag OFF shows dash",
+      "suite_id": 3550
+    },
+    {
+      "id": 28569,
+      "title": "[Support] Lesson Calendar Detail - Lesson Booking setting disabled hides Bookable Flag row",
+      "suite_id": 3550
+    },
+    {
+      "id": 28570,
+      "title": "[Support] Lesson Calendar Detail - Bookable Flag refreshes after edit",
+      "suite_id": 3550
+    },
+    {
+      "id": 28571,
+      "title": "[Support] Lesson Calendar Collapsible Detail - Bookable Flag value uses same mapping",
+      "suite_id": 3550
+    }
+  ],
+  "skippedDuplicates": [],
+  "caseIds": [
+    28567,
+    28568,
+    28569,
+    28570,
+    28571
+  ]
+}

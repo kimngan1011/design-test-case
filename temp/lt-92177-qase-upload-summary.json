@@ -1,0 +1,208 @@
+{
+  "date": "2026-08-11T03:41:47.927Z",
+  "project": "PX",
+  "runId": 3115,
+  "suiteId": 3296,
+  "updatedCount": 31,
+  "createdCount": 18,
+  "updated": [
+    {
+      "id": 25981,
+      "title": "[Koyu2] Activity Event – Multi-day form – Event Master has no schedule fields"
+    },
+    {
+      "id": 25982,
+      "title": "[Koyu2] Activity Event – Multi-day create – Three-day event saved as one Activity Event"
+    },
+    {
+      "id": 25983,
+      "title": "[Koyu2] Activity Event – Multi-day create – Two-day overnight event saved"
+    },
+    {
+      "id": 25984,
+      "title": "[Koyu2] Activity Event – Multi-day create – Same-date event still saved"
+    },
+    {
+      "id": 25985,
+      "title": "[Koyu2] Activity Event – Start Date later than End Date – Validation blocks save"
+    },
+    {
+      "id": 25986,
+      "title": "[Koyu2] Activity Event – Same datetime – Validation blocks save"
+    },
+    {
+      "id": 25987,
+      "title": "[Koyu2] Activity Event – Same date with end time before start time – Validation blocks save"
+    },
+    {
+      "id": 25988,
+      "title": "[Koyu2] Activity Event – End Date cleared – Required validation blocks save"
+    },
+    {
+      "id": 25989,
+      "title": "[Koyu2] Activity Event – End Time cleared – Required validation blocks save"
+    },
+    {
+      "id": 25990,
+      "title": "[Koyu2] Activity Event – Start Date changed – End Date stays user-selected"
+    },
+    {
+      "id": 25991,
+      "title": "[Koyu2] Activity Event – Feature disabled – Legacy one-day form remains"
+    },
+    {
+      "id": 25992,
+      "title": "[Koyu2] Activity Event – Edit existing multi-day event – Date range prefilled"
+    },
+    {
+      "id": 25993,
+      "title": "[Koyu2] Activity Event – Edit multi-day to longer range – Detail updates"
+    },
+    {
+      "id": 25994,
+      "title": "[Koyu2] Activity Event – Duplicate multi-day event – Date range copied"
+    },
+    {
+      "id": 25995,
+      "title": "[Koyu2] Activity Event – Related Activity Events – Sort by Start Date then End Date"
+    },
+    {
+      "id": 25996,
+      "title": "[Koyu2] SF Calendar – Weekly view – Multi-day activity spans each day column"
+    },
+    {
+      "id": 25997,
+      "title": "[Koyu2] SF Calendar – Daily view – Multi-day banner appears on middle day"
+    },
+    {
+      "id": 25998,
+      "title": "[Koyu2] SF Calendar – Range time filter – Multi-day event remains visible"
+    },
+    {
+      "id": 25999,
+      "title": "[Koyu2] SF Calendar – Teacher filter – Assigned staff sees multi-day event"
+    },
+    {
+      "id": 26000,
+      "title": "[Koyu2] SF Calendar – Event filter off – Multi-day event hidden"
+    },
+    {
+      "id": 26001,
+      "title": "[Koyu2] SF Calendar – Draft event setting off – Draft multi-day event hidden"
+    },
+    {
+      "id": 26002,
+      "title": "[Koyu2] SF Calendar – Draft event setting on – Draft multi-day event visible"
+    },
+    {
+      "id": 26003,
+      "title": "[Koyu2] BO Calendar – Weekly view – Multi-day feature flag enabled"
+    },
+    {
+      "id": 26004,
+      "title": "[Koyu2] BO Calendar – Feature flag disabled – Legacy display does not show multi-day band"
+    },
+    {
+      "id": 26005,
+      "title": "[Koyu2] BO Calendar – Daily view – Middle-day multi-day event visible"
+    },
+    {
+      "id": 26006,
+      "title": "[Koyu2] Activity Event Detail – Salesforce – Multi-day label is Date Range"
+    },
+    {
+      "id": 26007,
+      "title": "[Koyu2] Activity Event Detail – Back Office – Multi-day label is Date Range"
+    },
+    {
+      "id": 26008,
+      "title": "[Koyu2] Activity Event Detail – One-day event – Label remains Event Date"
+    },
+    {
+      "id": 26009,
+      "title": "[Koyu2] Learner App Calendar – Student sees event dot on every spanned day"
+    },
+    {
+      "id": 26010,
+      "title": "[Koyu2] Learner App Event Detail – Multi-day range displayed"
+    },
+    {
+      "id": 26011,
+      "title": "[Koyu2] Learner App Response – Accept multi-day event once"
+    }
+  ],
+  "created": [
+    {
+      "id": 26037,
+      "title": "[Koyu2] Booking System – Event list – Multi-day activity shown under matching Event Master"
+    },
+    {
+      "id": 26038,
+      "title": "[Koyu2] Booking System – Reserve – One participant record created"
+    },
+    {
+      "id": 26039,
+      "title": "[Koyu2] Booking System – Search by middle date – Multi-day activity remains discoverable"
+    },
+    {
+      "id": 26040,
+      "title": "[Koyu2] Booking System – Capacity – Multi-day reservation consumes one seat"
+    },
+    {
+      "id": 26041,
+      "title": "[Koyu2] Booking System – Cancellation deadline – Uses Activity Event start datetime"
+    },
+    {
+      "id": 26042,
+      "title": "[Koyu2] Auto Create Application – Multi-day reservation – Application linked once"
+    },
+    {
+      "id": 26043,
+      "title": "[Koyu2] Get Event API – Full date range – Multi-day activity returned"
+    },
+    {
+      "id": 26044,
+      "title": "[Koyu2] Get Event API – Partial overlap at request start – Activity excluded"
+    },
+    {
+      "id": 26045,
+      "title": "[Koyu2] Get Event API – Partial overlap at request end – Activity excluded"
+    },
+    {
+      "id": 26046,
+      "title": "[Koyu2] Get Event API – Invalid range – Error returned"
+    },
+    {
+      "id": 26047,
+      "title": "[Koyu2] Activity Event API – Assigned student date range – Multi-day event returned"
+    },
+    {
+      "id": 26048,
+      "title": "[Koyu2] Attendance – Multi-day activity – One attendance list for the event"
+    },
+    {
+      "id": 26049,
+      "title": "[Koyu2] Participant CSV – Multi-day activity – Export contains full date range"
+    },
+    {
+      "id": 26050,
+      "title": "[Koyu2] Calendar – Multi-day event crossing week boundary – Weekly band clamps to visible week"
+    },
+    {
+      "id": 26051,
+      "title": "[Koyu2] Calendar – Overlapping multi-day events – Bars stack without overlap"
+    },
+    {
+      "id": 26052,
+      "title": "[Koyu2] Calendar – Multi-day event with lessons – Lessons remain visible"
+    },
+    {
+      "id": 26053,
+      "title": "[Koyu2] Activity Event – Paid multi-day event – Product Offering remains required"
+    },
+    {
+      "id": 26054,
+      "title": "[Koyu2] Activity Event – Extra participants – Multi-day event keeps participant setting validation"
+    }
+  ]
+}

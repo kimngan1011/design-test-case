@@ -1,0 +1,214 @@
+{
+  "ticket_id": "LT-98075",
+  "findings": [
+    {
+      "id": "F-01",
+      "tag": "[CONFLICT]",
+      "source_file": "Confluence 2687959044 Additional Fields",
+      "source_rule": "Event Participant.Mandatory cancellation fee: Text(8) Unique case-insensitive vs remark 'used to apply 0 yen fee'",
+      "ac_ref": "AC3",
+      "description": "Unique constraint means only ONE participant in the org can hold '0' (or any amount). Remark implies the same value on many participants. Figma 67:810 also shows currency '¥2,300'.",
+      "positive_assertion": "Saving a unique new value succeeds; blank allowed on many records",
+      "negative_assertion": "2nd participant with same value (incl. '0', case variant) rejected with duplicate error"
+    },
+    {
+      "id": "F-02",
+      "tag": "[CONFLICT]",
+      "source_file": "Confluence 2474934351 Outdoor Event",
+      "source_rule": "Outdoor PRD 2-2: up to 6 preference fields (1st-round 1st choice, 1st-round 2nd choice, 2nd-round 1st choice…)",
+      "ac_ref": "AC2",
+      "description": "Additional Fields PRD defines only 3 'Lottery Winning Course' fields (winning result, not preferences). Preference fields for daily upsert are missing or out of scope.",
+      "positive_assertion": "3 winning-course fields exist and are editable/importable",
+      "negative_assertion": "No preference fields present — gap vs Outdoor flow"
+    },
+    {
+      "id": "F-03",
+      "tag": "[CONFLICT]",
+      "source_file": "Figma MGTsX8TzwApFMOOvpxKkXf 67:1073",
+      "source_rule": "Staff Cancel Date / Confirmed Training Date = Date/Time in PRD",
+      "ac_ref": "AC2",
+      "description": "Figma shows date only (2026/03/16, 2026/02/13). PRD remark on Staff Cancel Date still TBC.",
+      "positive_assertion": "Field stores and shows per implemented type",
+      "negative_assertion": "Time component shown/required unexpectedly"
+    },
+    {
+      "id": "F-04",
+      "tag": "[MISSING BEHAVIOR]",
+      "source_file": "Confluence 2687959044 Additional Fields",
+      "source_rule": "Cancel-related OOP fields",
+      "ac_ref": "AC1",
+      "description": "Participant 'Canceled Date' (manual) vs core Cancellation_Request_Date__c + Koyu cancel flow (PBT-3047 Note4, LT-94674); Staff Cancel Date vs Event Staff Status; AE Cancelled Flag/Date/Reason vs Event_Status__c=Cancelled. No rule whether they sync or stay independent.",
+      "positive_assertion": "OOP cancel fields independent; core cancel flow unchanged",
+      "negative_assertion": "Core cancel does/doesn't fill OOP field — undefined"
+    },
+    {
+      "id": "F-05",
+      "tag": "[MISSING BEHAVIOR]",
+      "source_file": "Confluence 2687959044 Additional Fields",
+      "source_rule": "Picklists without values",
+      "ac_ref": "AC3",
+      "description": "Values not defined for: Staff Departure Point, Staff Rental Sleeping Bag, Staff Additional Rental (multi), Staff Ski Level, Training Candidate Dates (multi), Grade at Participation. Information Sheet (Google) not accessible.",
+      "positive_assertion": "Picklist shows agreed values EN/JP",
+      "negative_assertion": "Cannot verify value list"
+    },
+    {
+      "id": "F-06",
+      "tag": "[MISSING BEHAVIOR]",
+      "source_file": "Confluence 2687959044 Additional Fields",
+      "source_rule": "Number(2,1) Staff Weight / Staff Shoe Size; Number(3) Height",
+      "ac_ref": "AC3",
+      "description": "Notation ambiguous: SF Number(2,1) = 2 integer + 1 decimal → max 99.9. Staff weight ≥100 kg cannot be stored.",
+      "positive_assertion": "62 / 28 / 26.5 saved",
+      "negative_assertion": "100 rejected; 2 decimals rejected/rounded"
+    },
+    {
+      "id": "F-07",
+      "tag": "[MISSING BEHAVIOR]",
+      "source_file": "Confluence 2687959044 Additional Fields",
+      "source_rule": "Event Master + Activity Event new fields",
+      "ac_ref": "AC2/AC3",
+      "description": "No Figma/detail-page placement for EM fields (Direct Debit Date, Cancellation Fee Date) and AE fields (Course Code, Lottery Status, Departure Point, Staffing Capacity, Inn Name, Cancelled *). AE Figma 67:380 does not show them. Lottery Status values '抽選予定/－' EN unclear.",
+      "positive_assertion": "Fields visible + editable on EM/AE record page (Details)",
+      "negative_assertion": "Fields missing from layout"
+    },
+    {
+      "id": "F-08",
+      "tag": "[UNDOCUMENTED IN AC]",
+      "source_file": "Figma MGTsX8TzwApFMOOvpxKkXf 67:810",
+      "source_rule": "Invoice No lookup shown without edit pencil",
+      "ac_ref": "AC3",
+      "description": "AC3 says all fields editable; Figma shows Invoice No as read-only link. Necessity of Invoice No is also TBC in PRD.",
+      "positive_assertion": "Invoice No lookup selectable / or read-only per decision",
+      "negative_assertion": "Edit allowed/blocked contrary to decision"
+    },
+    {
+      "id": "F-09",
+      "tag": "[UNDOCUMENTED IN AC]",
+      "source_file": "Confluence 2687959044 Additional Fields",
+      "source_rule": "Group Number remark: 'group roster output list … (no screen)'",
+      "ac_ref": "AC2",
+      "description": "How roster is produced is undefined (report? Download Participant CSV?). Download Participant CSV (LT-101737, PX-3785) may need new columns.",
+      "positive_assertion": "Group Number available in export/report",
+      "negative_assertion": "Not exportable"
+    },
+    {
+      "id": "F-10",
+      "tag": "[ROLE GAP]",
+      "source_file": "scheduling-feature-permission-matrix.csv",
+      "source_rule": "No row for view/edit new fields",
+      "ac_ref": "AC2/AC3",
+      "description": "FLS for 61 fields per PSG (full_access, center_level_edit, bo_teacher) undefined; staff role sensitive data (allergy, emergency phone, weight) may need restriction.",
+      "positive_assertion": "Event editor PSG can view+edit",
+      "negative_assertion": "Teacher / read-only user sees/edits sensitive staff fields"
+    },
+    {
+      "id": "F-11",
+      "tag": "[REGRESSION RISK]",
+      "source_file": "epics/OOP/koyu/LT-101735-event-participant-detail-page/test-cases/LT-101735-event-participant-detail-page.md",
+      "source_rule": "[Koyu2] Event Participant Detail - Koyu OOP fields - Field set appears and values are correct (suite 3185)",
+      "ac_ref": "AC2",
+      "description": "Existing TC is generic; layout now inserts 'Event Participation Info' between Order Info and Form Submission. Form Submission section (LT-109454 06-sf-participant-detail-status) must still render.",
+      "positive_assertion": "All 11 fields in section; Form Submission still present",
+      "negative_assertion": "Section order broken / Form Submission missing"
+    },
+    {
+      "id": "F-12",
+      "tag": "[REGRESSION RISK]",
+      "source_file": "epics/OOP/koyu/LT-101737-event-participant-staff-csv-import/test-cases/event-participant-staff-csv-import.md",
+      "source_rule": "Event Participant daily upsert / lottery move / Staff overwrite (PX-28145..28162)",
+      "ac_ref": "AC4",
+      "description": "New Unique field + 61 new columns in import; existing import TCs only use core columns. Row failure on unique field blocks core column updates in the same row.",
+      "positive_assertion": "Core-only CSV still imports as before",
+      "negative_assertion": "Row with OOP duplicate fails whole row"
+    },
+    {
+      "id": "F-13",
+      "tag": "[EXTENDED]",
+      "source_file": "Confluence 2474934351 Outdoor Event",
+      "source_rule": "Lottery move = update Activity_Event__c on same participant",
+      "ac_ref": "AC1",
+      "description": "OOP values on participant must survive AE move (Loss → Win AE) via UI and CSV.",
+      "positive_assertion": "All OOP values unchanged after move",
+      "negative_assertion": "Values cleared/reset"
+    },
+    {
+      "id": "F-14",
+      "tag": "[EXTENDED]",
+      "source_file": "Figma MGTsX8TzwApFMOOvpxKkXf 67:1073",
+      "source_rule": "Event Staff Detail page layout",
+      "ac_ref": "AC2",
+      "description": "Header: Staff Name, Working Time, Activity Event, Master Event; buttons Edit, View on Backoffice; sections Event Participation Info (40 fields), Form Info, System Info; opened from 'Staff Detail' column on AE Event Staffs list.",
+      "positive_assertion": "Page renders per Figma",
+      "negative_assertion": "Missing fields/sections"
+    },
+    {
+      "id": "F-15",
+      "tag": "[EXTENDED]",
+      "source_file": "PBT-1837 comment",
+      "source_rule": "No validation between Has Food/Animal Allergy checkbox and text; Staffing Capacity not enforced",
+      "ac_ref": "AC1",
+      "description": "Information-only fields.",
+      "positive_assertion": "Unchecked + text saved; staff count > capacity allowed",
+      "negative_assertion": "Validation blocks save"
+    },
+    {
+      "id": "F-16",
+      "tag": "[MISSING BEHAVIOR]",
+      "source_file": "PBT-3542 (Core) vs LT-98075 (OOP)",
+      "source_rule": "Event Staff Detail page is Core; OOP fields only on Koyu",
+      "ac_ref": "AC1",
+      "description": "Behavior on non-Koyu orgs undefined: does Staff Detail show an empty 'Event Participation Info' section?",
+      "positive_assertion": "Non-Koyu org: Staff/Participant detail has no OOP section",
+      "negative_assertion": "Empty/broken section on other partners"
+    },
+    {
+      "id": "F-17",
+      "tag": "[LESSON-LEARNED RISK]",
+      "source_file": "knowledge/domain-knowledge/scheduling/lesson-learned/core.md",
+      "source_rule": "2026-06-18 Aso — Duplicate Students on Lesson Copy (Unique_Key)",
+      "ac_ref": "AC4",
+      "description": "Unique fee field on bulk-upserted participants → daily upsert/lottery-move rows rejected.",
+      "positive_assertion": "Only duplicate rows fail; error visible",
+      "negative_assertion": "Partial save / silent loss"
+    },
+    {
+      "id": "F-18",
+      "tag": "[LESSON-LEARNED RISK]",
+      "source_file": "knowledge/domain-knowledge/scheduling/lesson-learned/core.md",
+      "source_rule": "2026-09-21 Cross-Domain Incident Prevention (Event CSV update/idempotency)",
+      "ac_ref": "AC4",
+      "description": "Re-import / blank cells may wipe OOP values or duplicate participants.",
+      "positive_assertion": "Re-import idempotent; blank handling per setting",
+      "negative_assertion": "Values wiped / duplicates"
+    }
+  ],
+  "e2e_scenario_impact": [
+    {
+      "scenario_id": "E2E-07",
+      "scenario_title": "Event Master — Booking, Mobile Interaction & Status",
+      "impact": "Step 7 participant detail now has Event Participation Info section",
+      "action_needed": "UPDATE (add check of OOP section, Koyu only)"
+    },
+    {
+      "scenario_id": "E2E-NEW",
+      "scenario_title": "Koyu Outdoor Event — import, lottery move, OOP info maintenance",
+      "impact": "No scenario covers Koyu outdoor flow: CSV upsert → lottery move → staff/participant OOP info edit",
+      "action_needed": "CREATE"
+    }
+  ],
+  "summary": {
+    "total_findings": 18,
+    "by_tag": {
+      "[CONFLICT]": 3,
+      "[MISSING BEHAVIOR]": 5,
+      "[UNDOCUMENTED IN AC]": 2,
+      "[ROLE GAP]": 1,
+      "[REGRESSION RISK]": 2,
+      "[EXTENDED]": 3,
+      "[LESSON-LEARNED RISK]": 2
+    },
+    "zero_findings_acs": [],
+    "e2e_scenarios_to_update": 1,
+    "e2e_scenarios_to_create": 1
+  }
+}

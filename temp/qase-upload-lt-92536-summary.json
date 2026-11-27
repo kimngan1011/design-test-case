@@ -1,0 +1,199 @@
+{
+  "project": "PX",
+  "suiteId": 2717,
+  "suiteUrl": "https://app.qase.io/project/PX?suite=2717",
+  "csvPath": "epics/calendar/LT-92536-daily-timetable-print/test-cases/daily-timetable-print.csv",
+  "created": [
+    {
+      "id": 26940,
+      "title": "[Core] Daily Timetable Print - Daily view shows Print Out action"
+    },
+    {
+      "id": 26941,
+      "title": "[Core] Daily Timetable Print - Weekly and Monthly views do not allow Print Out"
+    },
+    {
+      "id": 26942,
+      "title": "[Core] Daily Timetable Print - Teacher and Classroom daily views allow Print Out"
+    },
+    {
+      "id": 26943,
+      "title": "[Core] Daily Timetable Print - Dialog opens with Individual selected by default"
+    },
+    {
+      "id": 26944,
+      "title": "[Core] Daily Timetable Print - Cancel dialog keeps calendar state unchanged"
+    },
+    {
+      "id": 26945,
+      "title": "[Core] Daily Timetable Print - Individual flag enabled opens new timetable PDF tab"
+    },
+    {
+      "id": 26946,
+      "title": "[Core] Daily Timetable Print - Individual flag disabled falls back to legacy PDF"
+    },
+    {
+      "id": 26947,
+      "title": "[Core] Daily Timetable Print - Group selection remains legacy print flow"
+    },
+    {
+      "id": 26948,
+      "title": "[Core] Daily Timetable Print - PDF filename uses selected lesson date"
+    },
+    {
+      "id": 26949,
+      "title": "[Core] Daily Timetable Print - PDF header shows location, lesson date, printing date, page number"
+    },
+    {
+      "id": 26950,
+      "title": "[Core] Daily Timetable Print - PDF uses A3 landscape and stamp rectangle"
+    },
+    {
+      "id": 26951,
+      "title": "[Core] Daily Timetable Print - Published Individual lessons are included"
+    },
+    {
+      "id": 26952,
+      "title": "[Core] Daily Timetable Print - Completed Individual lessons are excluded"
+    },
+    {
+      "id": 26953,
+      "title": "[Core] Daily Timetable Print - Draft and Cancelled Individual lessons are excluded"
+    },
+    {
+      "id": 26954,
+      "title": "[Core] Daily Timetable Print - Group lessons are excluded from Individual PDF"
+    },
+    {
+      "id": 26955,
+      "title": "[Core] Daily Timetable Print - Other date and other location lessons are excluded"
+    },
+    {
+      "id": 26956,
+      "title": "[Core] Daily Timetable Print - Timeslot mode header uses active timeslot name and time"
+    },
+    {
+      "id": 26957,
+      "title": "[Core] Daily Timetable Print - Timeslot blocks are ordered by sequence"
+    },
+    {
+      "id": 26958,
+      "title": "[Core] Daily Timetable Print - AM timeslot pages render before PM pages"
+    },
+    {
+      "id": 26959,
+      "title": "[Core] Daily Timetable Print - More than four AM timeslots creates next AM page"
+    },
+    {
+      "id": 26960,
+      "title": "[Core] Daily Timetable Print - Less than four blocks pads blank headers"
+    },
+    {
+      "id": 26961,
+      "title": "[Core] Daily Timetable Print - Unused active timeslots still appear as empty blocks"
+    },
+    {
+      "id": 26962,
+      "title": "[Core] Daily Timetable Print - Lesson without timeslot in timeslot mode is handled safely"
+    },
+    {
+      "id": 26963,
+      "title": "[Core] Daily Timetable Print - Manual mode groups by start and end time"
+    },
+    {
+      "id": 26964,
+      "title": "[Core] Daily Timetable Print - Manual mode sorts start time then end time"
+    },
+    {
+      "id": 26965,
+      "title": "[Core] Daily Timetable Print - Manual mode splits AM and PM pages"
+    },
+    {
+      "id": 26966,
+      "title": "[Core] Daily Timetable Print - Manual mode more than four time ranges paginates"
+    },
+    {
+      "id": 26967,
+      "title": "[Core] Daily Timetable Print - All classrooms appear even without lessons"
+    },
+    {
+      "id": 26968,
+      "title": "[Core] Daily Timetable Print - Classroom rows sort by sequence then name"
+    },
+    {
+      "id": 26969,
+      "title": "[Core] Daily Timetable Print - Multiple classrooms on one lesson appear in each classroom row"
+    },
+    {
+      "id": 26970,
+      "title": "[Core] Daily Timetable Print - Student, grade, course, subject, teacher columns are populated"
+    },
+    {
+      "id": 26971,
+      "title": "[Core] Daily Timetable Print - Multiple students and teachers are comma-separated"
+    },
+    {
+      "id": 26972,
+      "title": "[Core] Daily Timetable Print - Seasonal student course displays star marker"
+    },
+    {
+      "id": 26973,
+      "title": "[Core] Daily Timetable Print - Remarks show other timeslots for same student"
+    },
+    {
+      "id": 26974,
+      "title": "[Core] Daily Timetable Print - Empty date still generates classroom-only timetable"
+    },
+    {
+      "id": 26975,
+      "title": "[Core] Daily Timetable Print - No classroom master data does not crash PDF"
+    },
+    {
+      "id": 26976,
+      "title": "[Core] Daily Timetable Print - Missing locationId or lessonDate returns error message"
+    },
+    {
+      "id": 26977,
+      "title": "[Core] Daily Timetable Print - Long JP and Latin text wraps inside fixed columns"
+    },
+    {
+      "id": 26978,
+      "title": "[Core] Daily Timetable Print - Table borders and header bar match production PDF style"
+    },
+    {
+      "id": 26979,
+      "title": "[Core] Daily Timetable Print - Multi-page row chunking repeats headers"
+    },
+    {
+      "id": 26980,
+      "title": "[Core] Daily Timetable Print - Dialog note does not contradict Published-only rule"
+    },
+    {
+      "id": 26981,
+      "title": "[Core] Daily Timetable Print - Permissioned CM can open Individual PDF"
+    },
+    {
+      "id": 26982,
+      "title": "[Core] Daily Timetable Print - Unauthorized or inaccessible location is blocked"
+    },
+    {
+      "id": 26983,
+      "title": "[Core] Daily Timetable Print - Calendar date selection is passed to PDF"
+    },
+    {
+      "id": 26984,
+      "title": "[Core] Daily Timetable Print - Calendar location selection is passed to PDF"
+    },
+    {
+      "id": 26985,
+      "title": "[Core] Daily Timetable Print - Direct Apex URL respects feature flag"
+    }
+  ],
+  "skippedDuplicates": [],
+  "run": {
+    "id": 3389,
+    "title": "LT-92536 - Core - Daily Timetable Print Functionality",
+    "url": "https://app.qase.io/run/PX/dashboard/3389",
+    "caseCount": 46
+  }
+}

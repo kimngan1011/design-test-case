@@ -1,0 +1,18 @@
+[
+  {
+    "id": 26055,
+    "title": "[Koyu2] SF Bulk Import – Activity Event multi-day row imports successfully"
+  },
+  {
+    "id": 26056,
+    "title": "[Koyu2] SF Bulk Import – Single-day Activity Event row still imports after multi-day change"
+  },
+  {
+    "id": 26057,
+    "title": "[Koyu2] SF Bulk Import – Invalid multi-day row with End Date before Start Date is rejected"
+  },
+  {
+    "id": 26058,
+    "title": "[Koyu2] SF Bulk Import – Mixed valid and invalid rows only create valid Activity Events"
+  }
+]

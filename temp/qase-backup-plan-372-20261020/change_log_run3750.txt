@@ -1,0 +1,6 @@
+2026-10-22 Added 35 cases to run 3750 via Qase UI (Edit run > Select cases > Update run). Verified via API: total 35, all untested.
+Cases: 29539,19106,19107,19108,19110,21525,28146,28148,19075,19079,29534,19503,29532,29538,29537,29536,21591,18946,18929,18984,18962,3778,4909,3785,19081,19058,19054,21464,3917,21907,4938,19016,29687,19127,19112
+Revert: Edit run > Select cases > untick these 35 (run was empty before, see run-3750-before-20261022.json).
+2026-10-22 (before this change) run had 34 cases: user removed 21525 manually.
+2026-10-22 Created new cases PX-30158 (suite 408), PX-30159, PX-30160 (suite 3700); linked to Jira LT-113643 (jira-cloud external issue). Added all 3 to run 3750 via UI. Verified via API: total 37, untested.
+Revert: untick 30158/30159/30160 in the run; delete the 3 cases if not needed.

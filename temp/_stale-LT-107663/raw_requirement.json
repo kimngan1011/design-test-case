@@ -1,0 +1,39 @@
+{
+  "ticket_id": "LT-107663",
+  "ticket_url": "https://manabie.atlassian.net/browse/LT-107663",
+  "qa_ticket": "LT-112369",
+  "feature_name": "Allow adding staff without SF user to Event",
+  "module": "event",
+  "keywords": ["event staff", "master staff", "Add Master Staff", "Assign To Event", "Assign Staff", "non-Salesforce user", "Salesforce user", "Working Status", "Affiliation", "standard Event", "EventRelation", "unassign staff", "Event Staff CSV import", "send notification to event staff"],
+  "roles": ["HQ Staff (full_access)", "Centre Manager / Centre Staff (center_level_edit)", "Staff contact without Salesforce user (temporary staff, volunteer, help staff)", "Staff contact with inactive Salesforce user", "Staff contact with active Salesforce user"],
+  "sources": {
+    "jira_epic": "LT-107663 (Ready for QA, fixVersion v2026.11.30, Internal/External UAT 2026-10-19, PROD 2026-11-30)",
+    "jira_stories": ["LT-107668 [SF] Allow non-Salesforce users to be assigned as event staff (Done, no description; commit aa10bd4423 2026-09-07)", "LT-107667 [SF] Check logic related to assigning and unassigning event staff (Done, no description, no commit)"],
+    "jira_related": ["LT-113636 [QA] v2026.11.02 exclusion check: feature kept out of 2 Nov build; PROD removed via hotfix RMP-1496", "PBT-3072 (Polaris)"],
+    "slack": ["manabiebiz C0BNPCH3605 thread 1793348220.424959 — Bao's eligibility conditions (2026-10-30)"],
+    "slack_unreachable": ["manabie.slack.com C089FBYDND7 p1776322615399979 — PS requirement confirmation (channel_not_found from this Slack app)"],
+    "confluence": [],
+    "figma": [],
+    "code": ["erp-salesforce origin/develop d0b672d043 (2026-11-09): EventStaffHandler.getStaffByFilter, EventStaffControllerExt, EventHandler.createEventsFromActivityEvents / unassignUserFromEvent, EventStaffHandler.getEventStaffForNotification, LessonUtils.resolveEmailableRecipients"]
+  },
+  "user_stories": [
+    {"id": "US 01", "title": "Add a staff without Salesforce user to Master Staff and Activity Event", "acceptance_criteria": [
+      "AC 01.1 Staff contact without Salesforce user (e.g. temporary staff, volunteer) is listed in Add Master Staff popup and can be added to Master Staff List",
+      "AC 01.2 Such staff is listed in Assign To Event (staff) popup once in Master Staff List and can be assigned to an Activity Event",
+      "AC 01.3 Eligibility to be listed: Contact Record Type = Staff, Working_Status__c = Available, at least 1 Affiliation, Contact visible to current user; Salesforce user NOT required (Slack, Bao 2026-10-30)"]},
+    {"id": "US 02", "title": "Skip standard Salesforce Event assignment for non-Salesforce users", "acceptance_criteria": [
+      "AC 02.1 Assigning non-user staff to Activity Event must not fail and must not add a User invitee to the standard Event",
+      "AC 02.2 Assign / unassign for staff with active SF user keeps current behaviour (event on staff's SF calendar)",
+      "AC 02.3 Unassigning non-user staff works without error (LT-107667)"]}
+  ],
+  "figma_discrepancies": [],
+  "qase_coverage": [
+    {"suite": "408 Add Master Staff under Event Master", "title": "PX-3498..3505 Add Master Staff; PX-3510, 3511 Remove Master Staff"},
+    {"suite": "412 Assign to Event under Event Master", "title": "PX-3512..3517, PX-3772..3775 assign staff/student, no duplicate"},
+    {"suite": "431 Remove Staff in Activity Event", "title": "PX-3776"},
+    {"suite": "2616 Add master staff (15 cases)", "title": "PX-19077..19079, PX-21448..21456, PX-21553, PX-21591, PX-29125 — no case on SF user eligibility"},
+    {"suite": "2607 Assign to Event (SF) (38 cases)", "title": "PX-21457..21465 staff popup, PX-29126 — no case on SF user"},
+    {"suite": "3530 Event Participant and Staff CSV Import", "title": "PX-28155..28157 staff import, PX-28160 no duplicate"},
+    {"suite": "526", "title": "PX-4938 send notification under activity event"}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "domain": "scheduling",
+  "keywords_used": ["event staff", "master staff", "Assign To Event", "Affiliation", "standard Event", "notification"],
+  "files_read": [
+    "knowledge/domain-knowledge/scheduling/overview.md",
+    "knowledge/domain-knowledge/scheduling/scheduling-feature-permission-matrix.csv",
+    "knowledge/domain-knowledge/scheduling/event/event-master.md",
+    "knowledge/domain-knowledge/scheduling/event/activity-event.md",
+    "knowledge/domain-knowledge/scheduling/event/events-on-calendar.md",
+    "knowledge/domain-knowledge/scheduling/lesson-learned/core.md (staff/event entries)"
+  ],
+  "entities": [
+    {"name": "Contact (Staff)", "key_fields": ["RecordType=Staff", "Working_Status__c", "Working_Type__c", "Salesforce_User__c", "Email"], "field_behaviors": {"Salesforce_User__c": "optional after LT-107668", "Working_Status__c": "must be Available to be selectable"}, "status_transitions": [], "crud_rules": ["Staff linked to locations via Affiliation__c"], "platform": "SF"},
+    {"name": "Event_Staff__c", "key_fields": ["Staff__c", "Event_Master__c", "Activity_Event__c", "Working_Type__c", "Status__c"], "field_behaviors": {"Activity_Event__c": "null = Master Staff only; set = assigned to AE"}, "status_transitions": [], "crud_rules": ["Add Master Staff -> insert (Event Master only)", "Assign To Event -> set Activity_Event__c", "Delete -> unassignUserFromEvent removes EventRelation"], "platform": "SF"},
+    {"name": "Activity Event + standard Event", "key_fields": ["Event.WhatId = Activity Event", "EventRelation (Contact / User)"], "field_behaviors": {"EventRelation": "max 50 invitees per standard Event; extra Event created"}, "status_transitions": [], "crud_rules": ["Assign staff -> Contact relation + User relation (active user only)"], "platform": "SF"}
+  ],
+  "data_relationships": ["Location -> Teacher/Staff via Affiliation", "Event Master -> Master Staff (Event_Staff__c) -> Activity Event", "Activity Event -> standard Event (EventRelation) -> staff SF Calendar"],
+  "platform_specific_behaviors": ["Staff assigned to events see them on their SF Calendar (needs SF user)", "Non-user staff cannot log in to SF/BO -> no calendar view for them"],
+  "non_obvious_edge_cases": [
+    "Add Master Staff / Assign Staff popups: max ~2,050 / ~2,100 rows by scroll (OFFSET 2000), search still works (core.md 2026-09-29)",
+    "Feature settings change query shape: Lesson_Staff_Working_Hour flag controls Working Hours filter (core.md)",
+    "Add Master Staff moved to event-ext package (LT-104435) — call path EventStaffControllerExt -> EventStaffHandler.findStaffByFilterJson",
+    "Renseikai: Location filter pre-populated from Target Location (LT-96178)"
+  ],
+  "permission_matrix": {
+    "source": "knowledge/domain-knowledge/scheduling/scheduling-feature-permission-matrix.csv",
+    "role_columns": ["full_access", "center_level_edit", "bo_teacher"],
+    "relevant_features": [
+      {"feature": "View Master Staff List", "full_access": true, "center_level_edit": true, "bo_teacher": false},
+      {"feature": "Edit Event Master (Add Master Staff)", "full_access": true, "center_level_edit": true, "bo_teacher": false},
+      {"feature": "Edit Activity Event (Assign staff)", "full_access": true, "center_level_edit": true, "bo_teacher": false},
+      {"feature": "View Event on Calendar", "full_access": true, "center_level_edit": true, "bo_teacher": true}
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+,,,,,,,,,,,,,,,,,,,,,,Calendar – Daily View – Other-location Lesson Detail,1,,
+,Calendar – Daily View – Other-location card – Flag ON – Click opens Lesson Detail in right panel,PBT-3937 AC 3.1.1. Lesson Custom Settings.Enable Other Location Lesson Detail = ON.,"- CM Staff is affiliated to Location A and Location B.
+- Teacher TE-01 has lesson LS-B01 at Location B on the date.",,LT-112274;EEA;Core;Calendar,high,critical,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Open Lesson Calendar for Location A › Day › Time View › Teacher View.""
+2. ""Hover the card.""
+3. ""Click the card.""","1. ""LS-B01 shows as a grey card with time and Location B.""
+2. ""Tooltip ""Click to view lesson detail"" (no ""drag to move"").""
+3. ""Right panel opens Lesson Detail of LS-B01 (Location B).""","1. """"
+2. """"
+3. """"",,,,,Calendar – Daily View – Other-location Lesson Detail,,,
+,"Calendar – Daily View – Other-location detail – View only – Actions disabled, title link kept",Grooming 2026-10-06/08 (view only).,- Lesson Detail of LS-B01 is open from Location A calendar (flag ON).,,LT-112274;EEA;Core;Calendar,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Check the ⋯ menu, teacher remove (x) and CM Notes edit.""
+2. ""Click the lesson title link.""
+3. ""Check Related List and CM Notes tabs.""","1. ""All are disabled.""
+2. ""Lesson record LS-B01 opens.""
+3. ""Per grooming they are hidden (current build shows them) — confirm with PO.""","1. """"
+2. """"
+3. """"",,,,,Calendar – Daily View – Other-location Lesson Detail,,,
+,Calendar – Daily View – TimeSlot View – Other-location card – Click opens Lesson Detail,Scope: Daily view (TimeSlot + Time).,"- Same data, flag ON.",,LT-112274;EEA;Core;Calendar,medium,minor,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Switch to TimeSlot View and click a Location B card.""","1. ""Right panel opens the lesson detail (view only).""","1. """"",,,,,Calendar – Daily View – Other-location Lesson Detail,,,
+,Calendar – Daily View – Other-location card – Drag – Lesson is not moved,Other-location lessons cannot be edited.,"- Same data, flag ON.",,LT-112274;EEA;Core;Calendar,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Drag LS-B01 card one hour later and drop.""","1. ""No move dialog; LS-B01 start time unchanged.""","1. """"",,,,,Calendar – Daily View – Other-location Lesson Detail,,,
+,Calendar – Daily View – Own-location lesson – Flag ON – Full actions still available,Regression.,"- Lesson LS-A01 at Location A, flag ON.",,LT-112274;EEA;Core;Calendar,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Open LS-A01 detail from Location A calendar.""","1. ""⋯ menu is enabled with Cancel/Complete/Edit/Delete/Duplicate/Change Lesson.""","1. """"",,,,,Calendar – Daily View – Other-location Lesson Detail,,,

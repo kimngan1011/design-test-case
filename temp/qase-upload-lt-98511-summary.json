@@ -1,0 +1,31 @@
+{
+  "suite": {
+    "id": 3570,
+    "title": "Adjust Lesson Duration by Course (LT-98511)",
+    "url": "https://app.qase.io/project/PX?suite=3570"
+  },
+  "created": [
+    {
+      "id": 28788,
+      "title": "[Riso] Lesson creation - Tenant without Timeslot feature still applies Location Course duration"
+    }
+  ],
+  "existing": [],
+  "caseIds": [
+    28780,
+    28781,
+    28782,
+    28783,
+    28784,
+    28785,
+    28786,
+    28787,
+    28788
+  ],
+  "run": {
+    "id": 3579,
+    "title": "LT-98511 - Riso Adjust Lesson Duration by Course",
+    "url": "https://app.qase.io/run/PX/dashboard/3579",
+    "caseCount": 9
+  }
+}

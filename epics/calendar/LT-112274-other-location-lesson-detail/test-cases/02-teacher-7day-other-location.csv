@@ -1,0 +1,12 @@
+v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+,,,,,,,,,,,,,,,,,,,,,,7-Day Teacher Schedule View – Other-location Lessons,1,,
+,Calendar 7-Day View – Other-location lesson – Select – Detail opens and card gets lighter orange border,PBT-4033.,"- Enable Teacher Week View = ON, flag ON.
+- Teacher TE-01 has lessons at Location A and Location B this week.",,LT-112274;EEA;Core;Calendar,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Location A calendar › select TE-01 › 7-Day View.""
+2. ""Click a Location B card.""","1. ""Location B lessons show as grey cards.""
+2. ""Card gets a lighter orange border than a normal selected card; detail opens (view only).""","1. """"
+2. """"",,,,,7-Day Teacher Schedule View – Other-location Lessons,,,
+,Calendar 7-Day View – Only other-location lessons selected – Assign shows (0) and is disabled,"PBT-4033. Current build: Assign enabled, no count.",- Same as previous case.,,LT-112274;EEA;Core;Calendar,high,critical,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Select only Location B lessons.""","1. ""Assign button shows (0) and is disabled.""","1. """"",,,,,7-Day Teacher Schedule View – Other-location Lessons,,,
+,"Calendar 7-Day View – Mixed selection – Selected Lesson counts all, Assign counts own location only",PBT-4033 counts and 10-lesson limit.,- Same as previous case.,,LT-112274;EEA;Core;Calendar,high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Select 1 Location A lesson and 2 Location B lessons.""
+2. ""Select 10 Location A lessons plus Location B lessons.""","1. ""Selected Lesson = 3; Assign to lesson (1).""
+2. ""10-lesson limit counts only Location A lessons.""","1. """"
+2. """"",,,,,7-Day Teacher Schedule View – Other-location Lessons,,,

@@ -1,0 +1,363 @@
+{
+  "project": "PX",
+  "parentSuiteId": 3231,
+  "parentSuiteUrl": "https://app.qase.io/project/PX?suite=3231",
+  "csvPaths": [
+    "epics/OOP/riso/LT-98512-classroom-reassignment-student/test-cases/scope-and-config.csv",
+    "epics/OOP/riso/LT-98512-classroom-reassignment-student/test-cases/manual-follow-up.csv",
+    "epics/OOP/riso/LT-98512-classroom-reassignment-student/test-cases/action-and-summary.csv",
+    "epics/OOP/riso/LT-98512-classroom-reassignment-student/test-cases/clash-and-failure-handling.csv",
+    "epics/OOP/riso/LT-98512-classroom-reassignment-student/test-cases/assignment-rules.csv",
+    "epics/OOP/riso/LT-98512-classroom-reassignment-student/test-cases/concurrency-and-performance.csv"
+  ],
+  "totalCases": 49,
+  "created": [
+    {
+      "id": 28126,
+      "suiteId": 3232,
+      "suiteName": "Scope Isolation and Riso Configuration",
+      "title": "[LT-109420] [Riso] Classroom Adjustment – Processing scope – Cancelled lesson releases classroom for active lesson"
+    }
+  ],
+  "skippedDuplicates": [
+    {
+      "id": 25202,
+      "suiteId": 3232,
+      "suiteName": "Scope Isolation and Riso Configuration",
+      "title": "[Riso] Classroom Adjustment – Tenant configuration – Riso setting enabled – Action is available"
+    },
+    {
+      "id": 25203,
+      "suiteId": 3232,
+      "suiteName": "Scope Isolation and Riso Configuration",
+      "title": "[Riso] Classroom Adjustment – Tenant configuration – Riso setting disabled – Action is unavailable"
+    },
+    {
+      "id": 25205,
+      "suiteId": 3232,
+      "suiteName": "Scope Isolation and Riso Configuration",
+      "title": "[Riso] Classroom Adjustment – Tenant configuration – Non-Riso tenant – Riso action is unavailable"
+    },
+    {
+      "id": 25204,
+      "suiteId": 3232,
+      "suiteName": "Scope Isolation and Riso Configuration",
+      "title": "[Riso] Classroom Adjustment – Processing scope – Selected Location and date – Only eligible lessons change"
+    },
+    {
+      "id": 25206,
+      "suiteId": 3232,
+      "suiteName": "Scope Isolation and Riso Configuration",
+      "title": "[Riso] Classroom Adjustment – Processing scope – JST and UTC date boundary – Selected Japanese lesson date is isolated"
+    },
+    {
+      "id": 25207,
+      "suiteId": 3232,
+      "suiteName": "Scope Isolation and Riso Configuration",
+      "title": "[Riso] Classroom Adjustment – Processing scope – Group lesson – Classroom remains unchanged"
+    },
+    {
+      "id": 25208,
+      "suiteId": 3232,
+      "suiteName": "Scope Isolation and Riso Configuration",
+      "title": "[Riso] Classroom Adjustment – Processing scope – No Individual lessons – No classroom writes occur"
+    },
+    {
+      "id": 25209,
+      "suiteId": 3232,
+      "suiteName": "Scope Isolation and Riso Configuration",
+      "title": "[Riso] Classroom Adjustment – Processing scope – Different selected locations – Each run preserves the other location"
+    },
+    {
+      "id": 25233,
+      "suiteId": 3233,
+      "suiteName": "Manual Follow-up",
+      "title": "[Riso] Classroom Adjustment – Manual follow-up – Completed run – Classroom remains editable"
+    },
+    {
+      "id": 25232,
+      "suiteId": 3233,
+      "suiteName": "Manual Follow-up",
+      "title": "[Riso] Classroom Adjustment – Manual follow-up – Conflicting room choice – Existing clash safeguard remains active"
+    },
+    {
+      "id": 25231,
+      "suiteId": 3233,
+      "suiteName": "Manual Follow-up",
+      "title": "[Riso] Classroom Adjustment – Manual follow-up – Corrected room – Print Out reflects the staff change"
+    },
+    {
+      "id": 25196,
+      "suiteId": 3234,
+      "suiteName": "Daily Action and Result Summary",
+      "title": "[Riso] Classroom Adjustment – Daily View menu – Flag enabled – Action appears above Print Out"
+    },
+    {
+      "id": 25197,
+      "suiteId": 3234,
+      "suiteName": "Daily Action and Result Summary",
+      "title": "[Riso] Classroom Adjustment – Calendar views – Non-Daily View – Action remains hidden"
+    },
+    {
+      "id": 25198,
+      "suiteId": 3234,
+      "suiteName": "Daily Action and Result Summary",
+      "title": "[Riso] Classroom Adjustment – Completion summary – One reassignment – Required message and counters appear"
+    },
+    {
+      "id": 25199,
+      "suiteId": 3234,
+      "suiteName": "Daily Action and Result Summary",
+      "title": "[Riso] Classroom Adjustment – Completion summary – No eligible lessons – Zero-update result appears"
+    },
+    {
+      "id": 25200,
+      "suiteId": 3234,
+      "suiteName": "Daily Action and Result Summary",
+      "title": "[Riso] Classroom Adjustment – Print flow – Completed reassignment – Print Out remains available"
+    },
+    {
+      "id": 25201,
+      "suiteId": 3234,
+      "suiteName": "Daily Action and Result Summary",
+      "title": "[Riso] Classroom Adjustment – Completion summary – Pre-existing clash resolved – Clash result is surfaced"
+    },
+    {
+      "id": 26986,
+      "suiteId": 3234,
+      "suiteName": "Daily Action and Result Summary",
+      "title": "[Riso] Classroom Adjustment – Invalid trigger payload – Missing location or lesson date – Apex is not called"
+    },
+    {
+      "id": 25220,
+      "suiteId": 3235,
+      "suiteName": "Clash, Skip, and Failure Handling",
+      "title": "[Riso] Classroom Adjustment – Classroom clash – Partial time overlap – Overlapping room is excluded"
+    },
+    {
+      "id": 25221,
+      "suiteId": 3235,
+      "suiteName": "Clash, Skip, and Failure Handling",
+      "title": "[Riso] Classroom Adjustment – Per-lesson failure – No room for middle lesson – Later lessons continue"
+    },
+    {
+      "id": 25222,
+      "suiteId": 3235,
+      "suiteName": "Clash, Skip, and Failure Handling",
+      "title": "[Riso] Classroom Adjustment – No-room outcome – Rule 1 and Rule 2 unavailable – Current classroom is retained"
+    },
+    {
+      "id": 25223,
+      "suiteId": 3235,
+      "suiteName": "Clash, Skip, and Failure Handling",
+      "title": "[Riso] Classroom Adjustment – Two-student lesson – Mixed scope – Two-student classroom is retained"
+    },
+    {
+      "id": 25224,
+      "suiteId": 3235,
+      "suiteName": "Clash, Skip, and Failure Handling",
+      "title": "[Riso] Classroom Adjustment – Pre-existing clash – One duplicate can move – Lowest sequence replacement is used"
+    },
+    {
+      "id": 25225,
+      "suiteId": 3235,
+      "suiteName": "Clash, Skip, and Failure Handling",
+      "title": "[Riso] Classroom Adjustment – Pre-existing clash – No replacement room – Duplicate remains unresolved and processing continues"
+    },
+    {
+      "id": 25226,
+      "suiteId": 3235,
+      "suiteName": "Clash, Skip, and Failure Handling",
+      "title": "[Riso] Classroom Adjustment – Duplicate priority – Different start times – Earlier lesson remains in original room"
+    },
+    {
+      "id": 25227,
+      "suiteId": 3235,
+      "suiteName": "Clash, Skip, and Failure Handling",
+      "title": "[Riso] Classroom Adjustment – Duplicate priority – Equal start times – Earlier Lesson ID remains in original room"
+    },
+    {
+      "id": 25228,
+      "suiteId": 3235,
+      "suiteName": "Clash, Skip, and Failure Handling",
+      "title": "[Riso] Classroom Adjustment – Availability – Rule 1 candidate becomes occupied – Rule 2 prevents a clash"
+    },
+    {
+      "id": 25229,
+      "suiteId": 3235,
+      "suiteName": "Clash, Skip, and Failure Handling",
+      "title": "[Riso] Classroom Adjustment – Independent students – One student's failure – Other student remains eligible"
+    },
+    {
+      "id": 25230,
+      "suiteId": 3235,
+      "suiteName": "Clash, Skip, and Failure Handling",
+      "title": "[Riso] Classroom Adjustment – Result counters – Two-student skip – Skipped outcome is recorded"
+    },
+    {
+      "id": 25210,
+      "suiteId": 3236,
+      "suiteName": "Student Ordering and Assignment Rules",
+      "title": "[Riso] Classroom Adjustment – Student grouping – Separate students – Each student uses an independent room history"
+    },
+    {
+      "id": 25211,
+      "suiteId": 3236,
+      "suiteName": "Student Ordering and Assignment Rules",
+      "title": "[Riso] Classroom Adjustment – Processing order – Different start times – Earlier lesson supplies Rule 1 candidate"
+    },
+    {
+      "id": 25212,
+      "suiteId": 3236,
+      "suiteName": "Student Ordering and Assignment Rules",
+      "title": "[Riso] Classroom Adjustment – Processing order – Same start time – Earlier Lesson ID is processed first"
+    },
+    {
+      "id": 25213,
+      "suiteId": 3236,
+      "suiteName": "Student Ordering and Assignment Rules",
+      "title": "[Riso] Classroom Adjustment – Rule 1 – Previous room available – Later lesson keeps the room"
+    },
+    {
+      "id": 25214,
+      "suiteId": 3236,
+      "suiteName": "Student Ordering and Assignment Rules",
+      "title": "[Riso] Classroom Adjustment – Rule 1 history – Rule 2 replacement – Later lesson uses replacement room"
+    },
+    {
+      "id": 25215,
+      "suiteId": 3236,
+      "suiteName": "Student Ordering and Assignment Rules",
+      "title": "[Riso] Classroom Adjustment – Rule 1 fallback – Previous room occupied – Lowest sequence room is selected"
+    },
+    {
+      "id": 25219,
+      "suiteId": 3236,
+      "suiteName": "Student Ordering and Assignment Rules",
+      "title": "[Riso] Classroom Adjustment – Rule 2 ordering – Multiple eligible rooms – Lowest Classroom Sequence wins"
+    },
+    {
+      "id": 26987,
+      "suiteId": 3236,
+      "suiteName": "Student Ordering and Assignment Rules",
+      "title": "[Riso] Classroom Adjustment – Eligibility – Foreign location and non-Private rooms – PRD ineligible rooms are excluded"
+    },
+    {
+      "id": 25218,
+      "suiteId": 3236,
+      "suiteName": "Student Ordering and Assignment Rules",
+      "title": "[Riso] Classroom Adjustment – Eligibility – Room occupied in target slot – Occupied room is excluded"
+    },
+    {
+      "id": 25217,
+      "suiteId": 3236,
+      "suiteName": "Student Ordering and Assignment Rules",
+      "title": "[Riso] Classroom Adjustment – Repeated evaluation – Four lessons – Each chronological lesson receives a rule outcome"
+    },
+    {
+      "id": 26988,
+      "suiteId": 3236,
+      "suiteName": "Student Ordering and Assignment Rules",
+      "title": "[Riso] Classroom Adjustment – Rule 2 ordering – Null sequence rooms are considered last"
+    },
+    {
+      "id": 26989,
+      "suiteId": 3236,
+      "suiteName": "Student Ordering and Assignment Rules",
+      "title": "[Riso] Classroom Adjustment – Rule 2 ordering – Same or null sequence – Name and CreatedDate tie-break are deterministic"
+    },
+    {
+      "id": 26990,
+      "suiteId": 3236,
+      "suiteName": "Student Ordering and Assignment Rules",
+      "title": "[Riso] Classroom Adjustment – Roomless eligible lesson – Available room creates classroom assignment"
+    },
+    {
+      "id": 25235,
+      "suiteId": 3237,
+      "suiteName": "Concurrency and Performance",
+      "title": "[Riso] Classroom Adjustment – Concurrent run – Same Location and date – One consistent final assignment set"
+    },
+    {
+      "id": 25234,
+      "suiteId": 3237,
+      "suiteName": "Concurrency and Performance",
+      "title": "[Riso] Classroom Adjustment – Rapid trigger – Double click – Exactly one adjustment result is applied"
+    },
+    {
+      "id": 25236,
+      "suiteId": 3237,
+      "suiteName": "Concurrency and Performance",
+      "title": "[Riso] Classroom Adjustment – Concurrent edit – Staff changes room during run – Final state is explainable"
+    },
+    {
+      "id": 25237,
+      "suiteId": 3237,
+      "suiteName": "Concurrency and Performance",
+      "title": "[Riso] Classroom Adjustment – Concurrent runs – Different locations – Each scope remains isolated"
+    },
+    {
+      "id": 25238,
+      "suiteId": 3237,
+      "suiteName": "Concurrency and Performance",
+      "title": "[Riso] Classroom Adjustment – Performance workload – 400 daily lessons – Run records complete results"
+    },
+    {
+      "id": 25239,
+      "suiteId": 3237,
+      "suiteName": "Concurrency and Performance",
+      "title": "[Riso] Classroom Adjustment – Performance failure – Runtime threshold exceeded – Scope remains consistent"
+    }
+  ],
+  "caseIds": [
+    25196,
+    25197,
+    25198,
+    25199,
+    25200,
+    25201,
+    25202,
+    25203,
+    25204,
+    25205,
+    25206,
+    25207,
+    25208,
+    25209,
+    25210,
+    25211,
+    25212,
+    25213,
+    25214,
+    25215,
+    25217,
+    25218,
+    25219,
+    25220,
+    25221,
+    25222,
+    25223,
+    25224,
+    25225,
+    25226,
+    25227,
+    25228,
+    25229,
+    25230,
+    25231,
+    25232,
+    25233,
+    25234,
+    25235,
+    25236,
+    25237,
+    25238,
+    25239,
+    26986,
+    26987,
+    26988,
+    26989,
+    26990,
+    28126
+  ]
+}

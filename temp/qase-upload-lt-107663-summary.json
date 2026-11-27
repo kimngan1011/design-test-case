@@ -1,0 +1,185 @@
+{
+  "suites": {
+    "Add master staff – Staff without Salesforce user (LT-107663)": "https://app.qase.io/project/PX?suite=3926",
+    "Assign staff – Staff without Salesforce user (LT-107663)": "https://app.qase.io/project/PX?suite=3927",
+    "Unassign staff – Staff without Salesforce user (LT-107663)": "https://app.qase.io/project/PX?suite=3928",
+    "Event Staff without Salesforce user – Side effects (LT-107663)": "https://app.qase.io/project/PX?suite=3929"
+  },
+  "cases": [
+    {
+      "id": "PX-32236",
+      "suite": 3926,
+      "skipped": true,
+      "verified": true,
+      "title": "Event Master – Add Master Staff – Staff without Salesforce user – Listed in popup"
+    },
+    {
+      "id": "PX-32237",
+      "suite": 3926,
+      "skipped": true,
+      "verified": true,
+      "title": "Event Master – Add Master Staff – Staff without Salesforce user – Added to Master Staff List"
+    },
+    {
+      "id": "PX-32238",
+      "suite": 3926,
+      "skipped": true,
+      "verified": true,
+      "title": "Event Master – Add Master Staff – Staff with inactive Salesforce user – Listed and can be added"
+    },
+    {
+      "id": "PX-32239",
+      "suite": 3926,
+      "skipped": true,
+      "verified": true,
+      "title": "Event Master – Add Master Staff – Staff with active Salesforce user – Still listed and can be added"
+    },
+    {
+      "id": "PX-32240",
+      "suite": 3926,
+      "skipped": true,
+      "verified": true,
+      "title": "Event Master – Add Master Staff – Staff without Salesforce user and without Affiliation – Not listed"
+    },
+    {
+      "id": "PX-32241",
+      "suite": 3926,
+      "skipped": true,
+      "verified": true,
+      "title": "Event Master – Add Master Staff – Staff without Salesforce user, Working Status not Available – Not listed"
+    },
+    {
+      "id": "PX-32242",
+      "suite": 3926,
+      "skipped": true,
+      "verified": true,
+      "title": "Event Master – Add Master Staff – Student and Parent contacts without Salesforce user – Not listed"
+    },
+    {
+      "id": "PX-32243",
+      "suite": 3926,
+      "skipped": true,
+      "verified": true,
+      "title": "Event Master – Add Master Staff – CM Staff of another location – Non-user staff not visible is not listed"
+    },
+    {
+      "id": "PX-32244",
+      "suite": 3926,
+      "skipped": false,
+      "verified": true,
+      "title": "Event Master – Add Master Staff – Filters – Non-user staff filtered the same as user staff"
+    },
+    {
+      "id": "PX-32245",
+      "suite": 3926,
+      "skipped": false,
+      "verified": true,
+      "title": "Event Master – Add Master Staff – Non-user staff already in Master Staff List – Not listed again"
+    },
+    {
+      "id": "PX-32246",
+      "suite": 3926,
+      "skipped": false,
+      "verified": true,
+      "title": "Event Master – Master Staff List – Remove non-user staff – Removed without error"
+    },
+    {
+      "id": "PX-32247",
+      "suite": 3927,
+      "skipped": false,
+      "verified": true,
+      "title": "Event Master – Assign To Event – Non-user master staff – Listed in staff popup"
+    },
+    {
+      "id": "PX-32248",
+      "suite": 3927,
+      "skipped": false,
+      "verified": true,
+      "title": "Activity Event – Assign staff – Non-user staff – Assigned without error"
+    },
+    {
+      "id": "PX-32249",
+      "suite": 3927,
+      "skipped": false,
+      "verified": true,
+      "title": "Activity Event – Assign staff – Non-user staff – Only contact added as invitee to the Salesforce calendar event"
+    },
+    {
+      "id": "PX-32250",
+      "suite": 3927,
+      "skipped": false,
+      "verified": true,
+      "title": "Activity Event – Assign staff – Staff with inactive Salesforce user – Assigned without error, no user invitee"
+    },
+    {
+      "id": "PX-32251",
+      "suite": 3927,
+      "skipped": false,
+      "verified": true,
+      "title": "Activity Event – Assign staff – Staff with active Salesforce user – Event shown on that user's Salesforce calendar"
+    },
+    {
+      "id": "PX-32252",
+      "suite": 3927,
+      "skipped": false,
+      "verified": true,
+      "title": "Activity Event – Assign staff – User and non-user staff in one save – Each gets the right invitees"
+    },
+    {
+      "id": "PX-32253",
+      "suite": 3927,
+      "skipped": false,
+      "verified": true,
+      "title": "Event Master – Assign To Event – Non-user staff already assigned – Cannot be assigned twice"
+    },
+    {
+      "id": "PX-32254",
+      "suite": 3927,
+      "skipped": false,
+      "verified": true,
+      "title": "Event Master – Assign To Event – Non-user master staff becomes Unavailable – Not listed in staff popup"
+    },
+    {
+      "id": "PX-32255",
+      "suite": 3928,
+      "skipped": false,
+      "verified": true,
+      "title": "Activity Event – Unassign staff – Non-user staff – Removed without error"
+    },
+    {
+      "id": "PX-32256",
+      "suite": 3928,
+      "skipped": false,
+      "verified": true,
+      "title": "Activity Event – Unassign staff – Staff with active Salesforce user – Event removed from that user's calendar"
+    },
+    {
+      "id": "PX-32257",
+      "suite": 3928,
+      "skipped": false,
+      "verified": true,
+      "title": "Activity Event – Unassign staff – Mixed list, remove only the non-user staff – User staff keeps calendar event"
+    },
+    {
+      "id": "PX-32258",
+      "suite": 3929,
+      "skipped": false,
+      "verified": true,
+      "title": "Activity Event – Send Notification to staff – Non-user staff with email – Email sent to contact email"
+    },
+    {
+      "id": "PX-32259",
+      "suite": 3929,
+      "skipped": false,
+      "verified": true,
+      "title": "Activity Event – Send Notification to staff – Non-user staff without email – Skipped, others still notified"
+    },
+    {
+      "id": "PX-32260",
+      "suite": 3929,
+      "skipped": false,
+      "verified": true,
+      "title": "Event Master – Event Staff CSV import – Non-user staff row – Imported into Master Staff List"
+    }
+  ]
+}

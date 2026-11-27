@@ -1,0 +1,311 @@
+{
+  "ticket_id": "LT-108384",
+  "ticket_url": "https://manabie.atlassian.net/browse/LT-108384",
+  "feature_name": "[Nichibei] Multiple Lesson Assignment with Point Consumption (SF Lesson Calendar)",
+  "module": "lesson-management",
+  "status": "Ready for QA",
+  "internal_uat_date": "2026-11-16",
+  "production_release_date": "2026-11-30",
+  "sources": {
+    "jira": [
+      "LT-108384 (epic, thin description)",
+      "PBT-2355 (implements, links 2 PRDs)",
+      "PBT-2048 (core MLA, Renseikai, LT-90473)",
+      "PBT-1405 (Apply to Next X, LT-92191)",
+      "LT-108385 [SF] Create API (Done)",
+      "LT-108386 [SF] Modify API (Done)",
+      "LT-114796 [QA] task (New, Linh)"
+    ],
+    "confluence": [
+      "2791538751 Nichibei | Customized Feature | Multiple Lesson Assignment with Point Consumption (DRAFT v4, 2026-08-11)",
+      "2791342128 Business Rules — Multiple Lesson Assignment with Point Consumption (v2, BR-01..14, T-01..16)",
+      "1303183374 Nichibei | Customized Feature | Lesson Point Consumption (base, AC 03.1..03.10)",
+      "2142994434 Nichibei | Core | Apply specific lesson number (AC 01.1..02.8, update 2026-03-12)"
+    ],
+    "figma": [
+      "PQ0TNOtuOiqlvJrYdcHHVG node 9283-43165 (multi-lesson select, 'as current') — not fetched: PRD states no UI change",
+      "MX4KunRlKe4jneEZGgTqmR node 7051-269 (Apply to Next X, 'as current') — not fetched: PRD states no UI change"
+    ],
+    "code": "erp-salesforce origin/develop db2764f565 (2026-11-13): commit fbd642e7d9 [LT-108386] — LWC splitViewRightManaCalendarMultipleAssign routes to LessonMiddlewareHandler.lwcBulkAssignStudentsToLessonsOOP when Lesson_Custom_Settings__c.Use_Custom_Assign_Unassign_Student__c = true; OOP logic in StudentSessionHandlerOutSide.assignStudentsToLessons (invoked dynamically, not in repo)",
+    "figma_read": [
+      "PQ0TNO 9283:43165 'Assign Multiple Lesson' (14 frames, core LT-90473): only success toast 'You have assigned teacher to lesson successfully!'; no point, error or partial-result UI",
+      "MX4Kun 7051:269 (Apply Next X): SF Lesson / SF Calendar (+Multi Assign row) / BO Lesson. Edit Recurring Lessons popup = Only this / This and following / Apply to next [n] lessons; Confirm 'There are fewer remaining lessons than the number you selected…' (superseded by 2026-03-12 static hint)"
+    ]
+  },
+  "keywords": [
+    "Multiple Lesson Assignment",
+    "multi-lesson select mode",
+    "Lesson Calendar",
+    "assign student",
+    "assign teacher",
+    "Point Consumption",
+    "Lesson Allocation",
+    "Consumed Points",
+    "Remaining Points",
+    "Total Remaining",
+    "Priority",
+    "Special",
+    "General",
+    "Course Category",
+    "Course Master",
+    "Apply to Next X Lessons",
+    "This and the following lessons",
+    "Only this lesson",
+    "recurring",
+    "skip and continue",
+    "partial assignment",
+    "refund",
+    "overlapping ranges",
+    "Nichibei"
+  ],
+  "roles": [
+    "HQ",
+    "CM (Center Manager)",
+    "Teacher (assignee, no points)",
+    "Student (assignee, point wallet)"
+  ],
+  "user_stories": [
+    {
+      "id": "US 01",
+      "title": "Assign students to multiple lessons with point consumption",
+      "acceptance_criteria": [
+        "Ac 01.1 [CONFIRM] Students processed first (in selection order, each student to all selected lessons before next), then teachers. Order matters for capacity.",
+        "Ac 01.2 [CONFIRM] Selected lessons processed in selection order (not date order); inside one recurring selection, target lessons by start date-time.",
+        "Ac 01.3 [IMPLEMENTED] Target lessons: one-time → that lesson; Only this → that lesson; This and following → all remaining in chain; Next X → min(X, remaining). Fewer than X → no message after assignment (static hint in pop-up). Same option/X for every selected lesson, each own remaining count.",
+        "Ac 01.4 [IMPLEMENTED] Cost per lesson = Course Master → Course Category → Point Consumption; no batch total; different selected lessons may differ.",
+        "Ac 01.5 [IMPLEMENTED] Eligible LA: active on lesson date, remaining > 0, course rule allows (Special only own course). Priority: Special&Priority → Priority&General → Special → General; tie-break start_date → end_date → fewer remaining → created_at. One lesson may be funded by several LAs; sufficiency on total; never partly funded.",
+        "Ac 01.6 [IMPLEMENTED] Skip and continue: unfundable lesson skipped with no points taken; continue between selected lessons and inside a chain.",
+        "Ac 01.7 [IMPLEMENTED] Each student independent; error message only if no student assigned to anything.",
+        "Ac 01.8 [CONFIRM] No double assignment and no double charge on overlapping ranges / already-assigned; same-date different records assigned independently.",
+        "Ac 01.9 [CONFIRM] Validation order: non-point validations → course category → sufficient points → assign + take points; failure at 1–2 leaves balances untouched.",
+        "Ac 01.10 [IMPLEMENTED] Existing failure cases (Ac 03.6/03.7) and over-assignment alert (Ac 02.4) unchanged.",
+        "Ac 01.11 [IMPLEMENTED] Removal refunds exact points taken, to each source LA; original value if category point changed; removing one lesson refunds only that lesson."
+      ]
+    },
+    {
+      "id": "US 02",
+      "title": "Assign teachers in the same action",
+      "acceptance_criteria": [
+        "Ac 02.1 [IMPLEMENTED] Teachers consume no points; existing validations (working hours, clash, permissions); independent of student result."
+      ]
+    },
+    {
+      "id": "US 03",
+      "title": "See what was assigned and what was skipped",
+      "acceptance_criteria": [
+        "Ac 03.1 [IMPLEMENTED] ≥1 assignment succeeded → 'Assign student to lesson successfully!' (授業に生徒を配置しました); none → 'There is no available course/points to be assigned for selected students' (選択された生徒には授業登録に必要なポイントまたはコースがありません。); fewer than X → no extra message.",
+        "Ac 03.2 [NEW — PROPOSED, open question] Partial-result summary + per-student skipped lessons with reason (insufficient points, no active LA for date, no LA matches course, already assigned, capacity, location, enrollment status, clash)."
+      ]
+    }
+  ],
+  "scope": {
+    "in": [
+      "SF > Lesson Calendar multi-lesson select mode",
+      "max 10 lessons per action",
+      "one-time, recurring, mixed",
+      "Only this / This and following / Apply to Next X",
+      "multiple students (points per student)",
+      "multiple teachers (no points)"
+    ],
+    "out": [
+      "Reallocated students (excluded from multi-select, LT-90473)",
+      "Removing students from multiple lessons in one action",
+      "Reallocation with point consumption",
+      "Trial Lesson Allocation",
+      "BO"
+    ]
+  },
+  "configuration": {
+    "prd": "Partner config — Nichibei only; multi-select gated by Enable_Enhance_Lesson_V2__c; non-point clients unchanged",
+    "release_note": "No config (OOP improvement only). Uses the same flag as Multiple Lesson Assignment in core.",
+    "code": "OOP route gated by Lesson_Custom_Settings__c.Use_Custom_Assign_Unassign_Student__c; Apply-to-Next-X gated by Enable_Assigning_Students_To_Next_Lesson__c"
+  },
+  "figma_discrepancies": [],
+  "qase_coverage": [
+    {
+      "suite": "372 Point Consumption > 624 Calendar",
+      "title": "PX-6778..6793, PX-8540 — single-lesson point taking on Calendar (priority, duration, remaining, created_at, recurring, failures, remove/delete)"
+    },
+    {
+      "suite": "372 Point Consumption > 373 Lesson detail",
+      "title": "PX-2793..2811, PX-6493 — same rules via Lesson detail"
+    },
+    {
+      "suite": "372 > 2196 Apply specific lesson number > 2195 Calendar SF",
+      "title": "PX-15526..15536 — single-lesson Next X on Calendar"
+    },
+    {
+      "suite": "372 > 2196 > 2193 UI & Input Validation",
+      "title": "PX-15516..15534 — Next X input + hint + translation"
+    },
+    {
+      "suite": "485 Calendar on SF > Student list > Assign/Unassign Student",
+      "title": "PX-4661..11539 — core single-lesson assign/unassign"
+    },
+    {
+      "suite": "85",
+      "title": "PX-550 Bulk assignment of teachers to multiple lessons"
+    },
+    {
+      "suite": "2813",
+      "title": "PX-21241 SF Calendar - Popup Pre-population - Selected students and teachers listed in right panel"
+    }
+  ],
+  "related_tickets": [
+    {
+      "key": "LT-90473",
+      "type": "Epic (Done, prod 2026-02-03)",
+      "relevance": "Core multi-lesson select mode: auto-switch on selecting student/teacher, max 10 lessons, collapsed cards, only 1 expanded, no actions on multi-selected lessons, reset selection after assign; reallocated students excluded (Linh comment 2026-01-12); Linh test plan + stress test 30 students x 2 teachers x 10 lessons"
+    },
+    {
+      "key": "LT-90474",
+      "type": "Feature (Done)",
+      "relevance": "Core bulk assign API StudentSessionsHandler.lwcBulkAssignStudentsToLessons / LessonTeacherHandler.lwcBulkAssignTeachersToLessons"
+    },
+    {
+      "key": "LT-92134 / RMP-43",
+      "type": "Hotfix",
+      "relevance": "Multi-assign flag = Lesson_Custom_Settings__c.Enable_Enhance_Lesson_V2__c (matches PRD)"
+    },
+    {
+      "key": "LT-93456",
+      "type": "Feature (Done)",
+      "relevance": "Keep validation (completed lesson) for multi assign; spec in Slack thread C037409QQ4S/1768365771.307569 — NOT readable (channel_not_found)"
+    },
+    {
+      "key": "LT-93461 / LT-93462",
+      "type": "Bug (Closed)",
+      "relevance": "Bulk publish / bulk cancel errored in multi-lesson mode — regression"
+    },
+    {
+      "key": "LT-93463",
+      "type": "Bug (Closed)",
+      "relevance": "Yellow highlight vs right panel inconsistency after refresh — regression"
+    },
+    {
+      "key": "LT-93485",
+      "type": "Bug (Closed)",
+      "relevance": "Clash alert popup missing in multi-lesson mode — regression (teacher validations Ac 02.1)"
+    },
+    {
+      "key": "LT-93534",
+      "type": "Bug (Closed)",
+      "relevance": "Selected student list not reset after successful assign — regression"
+    },
+    {
+      "key": "LT-93550",
+      "type": "Bug (Closed)",
+      "relevance": "Trial LA session created as Standard from Calendar multi-assign — regression (Trial out of scope for points)"
+    },
+    {
+      "key": "LT-93422",
+      "type": "Bug (Closed)",
+      "relevance": "Reallocated student row info after clearing location"
+    },
+    {
+      "key": "LT-92191",
+      "type": "Epic (Done, prod 2026-02-02)",
+      "relevance": "Core Apply to Next X; flags SF Enable_Assigning_Students_To_Next_Lesson__c, BO Unleash Lesson_BackOffice_SpecificNumberInAssignLesson; tested on Nichibei + Renseikai"
+    },
+    {
+      "key": "LT-92195",
+      "type": "Feature (Done)",
+      "relevance": "Handle Next X in multiple lesson assign"
+    },
+    {
+      "key": "LT-92197",
+      "type": "Feature (Done 2026-01-26)",
+      "relevance": "[SF] Handle logic check points consumption for Nichibei only — no description/commit in erp-salesforce (OOP package)"
+    },
+    {
+      "key": "LT-94066",
+      "type": "Bug (Closed) + RMP-185",
+      "relevance": "Multi assign with Next X=16 assigned the whole chain to teachers+students — regression for Next X in multi flow"
+    },
+    {
+      "key": "LT-94051",
+      "type": "Bug (Closed)",
+      "relevance": "Completed/Cancelled lessons not skipped with Next X — regression"
+    },
+    {
+      "key": "LT-94021",
+      "type": "Bug (Closed)",
+      "relevance": "[Nichibei] manual lesson in chain not auto-assigned; note: success message shown when student has no LA to take points from"
+    },
+    {
+      "key": "LT-94029",
+      "type": "Bug (Closed)",
+      "relevance": "Do NOT show over-assigned confirmation popup on Calendar and BO Lesson detail — conflicts with PRD Ac 01.10 'over-assignment alert (Ac 02.4) unchanged'"
+    },
+    {
+      "key": "LT-94028 / LT-94038",
+      "type": "Bug (Closed)",
+      "relevance": "JP translation of Next X pop-up"
+    },
+    {
+      "key": "LT-99228",
+      "type": "Bug (Closed 2026-04-14)",
+      "relevance": "Teacher/Student added to same lesson twice on Calendar because duplicate check runs in a background job — same async root cause as 'Changes will be applied shortly'; risk for no-double-assign/no-double-charge (Ac 01.8)"
+    },
+    {
+      "key": "MANACS-2530",
+      "type": "Incident (Investigating, 2026-08-14)",
+      "relevance": "[Nichibei] ~4 duplicate lessons created after removing a student from one lesson on Lesson Calendar — open incident on the removal/refund path (Ac 01.11)"
+    },
+    {
+      "key": "LT-112275",
+      "type": "Feature (commit f9ce407189)",
+      "relevance": "Teacher weekly view: view lessons of other locations from multiple assign — location rule in multi-assign"
+    },
+    {
+      "key": "LT-111900",
+      "type": "Bug (Closed)",
+      "relevance": "Duplicate lesson allowed in Multiple Assign mode after switching location"
+    }
+  ],
+  "qase_prior_run": {
+    "run": 1922,
+    "title": "Core | [Nichibei] [#3] Apply specific lesson number when assigning selected lessons onwards",
+    "status": "in_progress, 39/39 untested in API (public report in LT-92191 comment 148606 shows results on another run hash)",
+    "cases": "PX-14934..14980, suites 2122 (UI/input), 2123 (Lesson detail SF), 2124 (Calendar SF), 2125 (BO), 2126 (integration/perf)",
+    "relevant": [
+      "PX-14963/14964/14965/14966 Calendar SF multi students x multi lessons (no point assertions)",
+      "PX-14968 duplicate not created",
+      "PX-14941/14951/14961/14964 over-assign alert (conflicts with LT-94029 decision)",
+      "PX-14975/14976 performance 500 lessons, 30 students x 2 teachers x 10 lessons",
+      "PX-14978/14979/14980 unassign"
+    ]
+  },
+  "oop_code": {
+    "org": "nichibei-preprod",
+    "class": "StudentSessionHandlerOutSide (LastModified 2026-10-27), LessonAllocationOutsideHandler (2026-10-15)",
+    "repo": "manabie-com/erp-nichibei last push 2026-01-14 (stale, not source of truth)",
+    "findings": [
+      "BLOCKER: execute() dispatcher handles only assignStudentToLesson / unassignStudentToLesson / assignStudentToLessonV2. No 'assignStudentsToLessons' which core LessonMiddlewareHandler.lwcBulkAssignStudentsToLessonsOOP (LT-108386) invokes. It returns null, so the OOP multi-lesson part is not deployed on preprod and has no Jira ticket.",
+      "Existing recurring logic (assignStudentToRecurringLesson): cost read from FIRST lesson's Course Category only, applied to all lessons. Multi-lesson across different courses needs a per-lesson cost.",
+      "Multi-LA funding implemented: loops priority 1..4, Math.min(remaining, cost) per LA; lesson skipped if not fully funded (no partial). Matches Ac 01.5 / skip-and-continue inside the chain.",
+      "Priority: 1 Priority & matching course, 2 Priority & General, 3 matching course, 4 General. An LA that matches neither the course nor General is ignored.",
+      "Tie-break comparator = End_Date → Remaining_Points (fewer first) → CreatedDate. PRD says start_date → end_date → fewer remaining → created_at: start_date is MISSING.",
+      "LA date window: LA start ≤ lesson date ≤ LA end (date part).",
+      "First lesson of chain with no active LA → throws 'There is no available course/points…' for the whole call (not skip). Course Category null → throws. No sessions created at all → throws same label.",
+      "Point pool query: Require_Allocation__c = FALSE, not archived, WITH USER_MODE FOR UPDATE (row lock → concurrency).",
+      "LA Consumed_Points updated BEFORE student-session insert. Insert uses allOrNone=false, so a failed session insert leaves the points deducted with no session/consume record: points leak.",
+      "Duplicate guard = students already in lesson at query time only (no lock on the session side) → LT-99228 risk under parallel/async calls.",
+      "Session created against the student's LA from the request (lessonAllocationIdMap keyed by student; with several RA LAs per student the last one wins). Lesson_Consume_Point__c rows per (session, LA) record the split.",
+      "Refund revertConsumedPoints: SUM(Lesson_Consume_Point) per LA of removed sessions, subtract from Consumed_Points; skips Reallocate sessions; if the result is < 0 the LA is silently skipped.",
+      "Trial LA: separate path, no points."
+    ]
+  },
+  "scope_decision_user": {
+    "date": "2026-11-13",
+    "rule": "Epic must cover BOTH counting models in multi-lesson assign: (A) Nichibei = point consumption via OOP (Use_Custom_Assign_Unassign_Student__c=ON); (B) other tenants = student-session counting via core StudentSessionsHandler.bulkAssignStudentsToLessons (flag OFF) — regression of LT-90473 (PBT-2048, Renseikai) because LT-108386 changed the shared LWC + LessonRepo scope (lessonCount, ordering).",
+    "core_path_facts": [
+      "no points; LA consumption = count of Student Sessions (Assigned/Allocated rollup, Over Assigned status)",
+      "dedupe by Unique_Key lesson_student (existing non-deleted, non-archived sessions)",
+      "Trial LA → Trial session type (LT-93550 fix)",
+      "BaseBatchDML.doBatchInsert size 50, allOrNone=false → silent partial failure",
+      "no over-assign alert on Calendar/BO (LT-94029)",
+      "no local spec/test cases or Qase cases for LT-90473 found by title search"
+    ]
+  }
+}

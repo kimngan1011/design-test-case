@@ -1,0 +1,135 @@
+{
+  "project": "PX",
+  "suiteId": 2717,
+  "suiteUrl": "https://app.qase.io/project/PX?suite=2717",
+  "csvPath": "epics/calendar/LT-103775-show-draft-events-sf-calendar/test-cases/sf-calendar-draft-events.csv",
+  "created": [
+    {
+      "id": 26123,
+      "title": "[Core] SF Calendar - Draft Activity Event - Weekly view shows draft card when feature is enabled"
+    },
+    {
+      "id": 26124,
+      "title": "[Core] SF Calendar - Draft Activity Event - Feature disabled hides draft card"
+    },
+    {
+      "id": 26125,
+      "title": "[Core] SF Calendar - Draft Activity Event - Non-SF calendar hides draft card"
+    },
+    {
+      "id": 26126,
+      "title": "[Core] SF Calendar - Draft Activity Event - Card uses draft event green outline"
+    },
+    {
+      "id": 26127,
+      "title": "[Core] SF Calendar - Draft Activity Event - Daily view shows draft card in correct time slot"
+    },
+    {
+      "id": 26128,
+      "title": "[Core] SF Calendar - Draft Activity Event - Multi-day draft event shows in weekly band"
+    },
+    {
+      "id": 26129,
+      "title": "[Core] SF Calendar - Draft Activity Event - Click opens Activity Event detail drawer"
+    },
+    {
+      "id": 26130,
+      "title": "[Core] SF Calendar - Draft Activity Event - Detail drawer shows event fields"
+    },
+    {
+      "id": 26131,
+      "title": "[Core] SF Calendar - Status filter - Draft shows draft lessons and draft events"
+    },
+    {
+      "id": 26132,
+      "title": "[Core] SF Calendar - Status filter - Published hides draft event"
+    },
+    {
+      "id": 26133,
+      "title": "[Core] SF Calendar - Status filter - Draft plus Published shows both statuses"
+    },
+    {
+      "id": 26134,
+      "title": "[Core] SF Calendar - Default Status filter - Draft event hidden until Draft selected"
+    },
+    {
+      "id": 26135,
+      "title": "[Core] SF Calendar - Event type filter - Events off hides draft event"
+    },
+    {
+      "id": 26136,
+      "title": "[Core] SF Calendar - Event type filter - Lessons off still shows draft event"
+    },
+    {
+      "id": 26137,
+      "title": "[Core] SF Calendar - Teacher filter - Assigned staff sees matching draft event"
+    },
+    {
+      "id": 26138,
+      "title": "[Core] SF Calendar - Capacity filter - Draft event respects capacity status"
+    },
+    {
+      "id": 26139,
+      "title": "[Core] SF Calendar - Range time filter - Single-day draft event outside range hidden"
+    },
+    {
+      "id": 26140,
+      "title": "[Core] SF Calendar - Drag Draft Event - Edit Event UI opens with dropped time"
+    },
+    {
+      "id": 26141,
+      "title": "[Core] SF Calendar - Drag Draft Event - Save moves card to drop area"
+    },
+    {
+      "id": 26142,
+      "title": "[Core] SF Calendar - Drag Draft Event - Cancel edit keeps original schedule"
+    },
+    {
+      "id": 26143,
+      "title": "[Core] SF Calendar - Drag Published Event - Edit Event UI opens with dropped time"
+    },
+    {
+      "id": 26144,
+      "title": "[Core] SF Calendar - Drag Completed Event - Dragging is not allowed"
+    },
+    {
+      "id": 26145,
+      "title": "[Core] SF Calendar - Drag Cancelled Event - Dragging is not allowed"
+    },
+    {
+      "id": 26146,
+      "title": "[Core] SF Calendar - Drag Multi-day Draft Event - Dragging is not allowed"
+    },
+    {
+      "id": 26147,
+      "title": "[Core] SF Calendar - Drag Draft Event in timeslot mode - Uses timeslot master start and end"
+    },
+    {
+      "id": 26148,
+      "title": "[Core] SF Calendar - Drag Draft Event in classroom view - Classroom changes to target classroom"
+    },
+    {
+      "id": 26149,
+      "title": "[Core] SF Calendar - Drag Draft Event to no-classroom row - Classroom is cleared"
+    },
+    {
+      "id": 26150,
+      "title": "[Core] Learner App Calendar - Draft Activity Event remains hidden"
+    },
+    {
+      "id": 26151,
+      "title": "[Core] Booking System - Draft Activity Event remains hidden"
+    },
+    {
+      "id": 26152,
+      "title": "[Core] Get Event API - Draft Activity Event excluded from public event response"
+    }
+  ],
+  "skippedDuplicates": [],
+  "run": {
+    "id": 3235,
+    "title": "LT-103775 - Core - Show Draft Events in SF Lesson Calendar",
+    "url": "https://app.qase.io/run/PX/dashboard/3235",
+    "caseCount": 30
+  }
+}

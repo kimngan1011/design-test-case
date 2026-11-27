@@ -1,0 +1,10 @@
+{
+  "id": 3535,
+  "title": "LT-109420 / LT-109754 - direct regression",
+  "url": "https://app.qase.io/run/PX/dashboard/3535",
+  "cases": [
+    28126,
+    27313
+  ],
+  "caseCount": 2
+}

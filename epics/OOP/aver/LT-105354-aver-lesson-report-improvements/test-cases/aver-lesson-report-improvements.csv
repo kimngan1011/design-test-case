@@ -155,27 +155,29 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 3. ""Years `2026` and `2027` are not shown in the homework date range.""","1. ""lesson = LSN-105354-26; locale = ja""
 2. ""start_date = 2026-12-28; end_date = 2027-01-04""
 3. ""forbidden_text = 2026, 2027""",,,3441,251,[Aver] Lesson Report Improvements - Edit Restrictions and Date Format,,,
-27382,[Aver] Student App PDF - Second lesson in month - Title shows monthly count,AC 05.1 / AC 05.2 - Boundary Value Analysis - Student App PDF title shows the lesson's monthly sequence.,"- Student A can log in to Learner App for the Aver tenant.
-- Student A has published lesson reports on 2026-06-03, 2026-06-10, and 2026-06-24.
-- The 2026-06-10 report is the second lesson report by lesson date in June.",,"LT-105354,Aver,Lesson Report",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Student A opens Learner App and opens the lesson report for 2026-06-10.""
+27382,[Aver] Student App PDF - Second lesson in month - Title shows monthly count,AC 05.1 / AC 05.2 - Boundary Value Analysis - Student App PDF title shows the lesson's monthly sequence within the same Lesson Schedule (updated by PBT-4165).,"- Student A can log in to Learner App for the Aver tenant.
+- Student A is assigned to lessons on 2026-06-03, 2026-06-10, and 2026-06-24, all in Lesson Schedule LS-105354-A.
+- The 2026-06-10 lesson is the second lesson by lesson date in June within LS-105354-A.
+- The 2026-06-10 lesson report is published.",,"LT-105354,Aver,Lesson Report",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Student A opens Learner App and opens the lesson report for 2026-06-10.""
 2. ""Student A downloads or opens the student PDF report.""
 3. ""Student A checks the PDF title.""","1. ""Published lesson report opens.""
 2. ""Student PDF report opens.""
 3. ""PDF title displays `指導簿 【生徒用・6月2回目】`.""","1. ""student = Student A; lesson_date = 2026-06-10""
 2. ""output = student_pdf""
-3. ""June lessons = 2026-06-03, 2026-06-10, 2026-06-24""",,,3442,251,[Aver] Lesson Report Improvements - Student App PDF Monthly Count,,,
-27383,[Aver] Student App PDF - First lesson of next month - Monthly count resets,AC 05.3 - Boundary Value Analysis - Monthly count resets when the lesson month changes.,"- Student A can log in to Learner App for the Aver tenant.
-- Student A has published lesson reports on 2026-06-24 and 2026-07-01.
-- The 2026-07-01 report is the first lesson report by lesson date in July.",,"LT-105354,Aver,Lesson Report",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Student A opens Learner App and opens the lesson report for 2026-07-01.""
+3. ""LS-105354-A June lessons = 2026-06-03, 2026-06-10, 2026-06-24""",,,3442,251,[Aver] Lesson Report Improvements - Student App PDF Monthly Count,,,
+27383,[Aver] Student App PDF - First lesson of next month - Monthly count resets,AC 05.3 - Boundary Value Analysis - Monthly count resets when the lesson month changes within the same Lesson Schedule (updated by PBT-4165).,"- Student A can log in to Learner App for the Aver tenant.
+- Student A is assigned to lessons on 2026-06-24 and 2026-07-01, both in Lesson Schedule LS-105354-A.
+- The 2026-07-01 lesson is the first lesson by lesson date in July within LS-105354-A.
+- The 2026-07-01 lesson report is published.",,"LT-105354,Aver,Lesson Report",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Student A opens Learner App and opens the lesson report for 2026-07-01.""
 2. ""Student A opens the student PDF report.""
 3. ""Student A checks the PDF title.""","1. ""Published lesson report opens.""
 2. ""Student PDF report opens.""
 3. ""PDF title displays `指導簿 【生徒用・7月1回目】`.""","1. ""student = Student A; lesson_date = 2026-07-01""
 2. ""output = student_pdf""
-3. ""July lessons = 2026-07-01""",,,3442,251,[Aver] Lesson Report Improvements - Student App PDF Monthly Count,,,
-27384,[Aver] Student App PDF - Same date multiple students - Monthly count calculated per student,AC 05.2 - Data Integrity - Monthly count is calculated separately for each student.,"- Student A and Student B can log in to Learner App for the Aver tenant.
-- Student A has lessons on 2026-06-03 and 2026-06-10.
-- Student B has only one lesson on 2026-06-10.
+3. ""LS-105354-A July lessons = 2026-07-01""",,,3442,251,[Aver] Lesson Report Improvements - Student App PDF Monthly Count,,,
+27384,[Aver] Student App PDF - Same date multiple students - Monthly count calculated per student,AC 05.2 - Data Integrity - Monthly count is calculated separately for each student in the same Lesson Schedule (updated by PBT-4165).,"- Student A and Student B can log in to Learner App for the Aver tenant.
+- Student A is assigned to lessons on 2026-06-03 and 2026-06-10 in Lesson Schedule LS-105354-A.
+- Student B is assigned only to the 2026-06-10 lesson in Lesson Schedule LS-105354-A.
 - Both 2026-06-10 lesson reports are published.",,"LT-105354,Aver,Lesson Report",high,major,functional,undefined,is-not-automated,draft,no,unknown,classic,"1. ""Student A opens the student PDF report for 2026-06-10.""
 2. ""Student A checks the PDF title.""
 3. ""Student B opens the student PDF report for 2026-06-10.""

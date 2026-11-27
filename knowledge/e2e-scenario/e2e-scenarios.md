@@ -195,9 +195,10 @@ Each E2E scenario is a numbered sequence of user actions across platforms:
 | 3   | [SF]     | Staff adds **Master Participants** based on target segments                    |
 | 4   | [SF]     | Staff adds **Master Staff** to the event                                       |
 | 5   | [SF]     | Staff creates an **Activity Event** from the Event Master                      |
-| 6   | [SF]     | Staff verifies event appears on **SF Calendar**                                |
-| 7   | [SF]     | Assigned staff sees the event on their **SF Calendar**                         |
-| 8   | [SF]     | Staff **assigns students** to the event via "Assign to Event"                  |
+| 6   | [SF]     | Staff attaches **Required Forms** on the Event Master **Forms** tab            |
+| 7   | [SF]     | Staff verifies event appears on **SF Calendar**                                |
+| 8   | [SF]     | Assigned staff sees the event on their **SF Calendar**                         |
+| 9   | [SF]     | Staff **assigns students** to the event via "Assign to Event"                  |
 
 **Features covered:**
 
@@ -208,6 +209,7 @@ Each E2E scenario is a numbered sequence of user actions across platforms:
 - Event Master > Activity Event > Creating (22 cases)
 - Calendar SF > Events (51 cases)
 - Event Master > SF Calendar > Show Events for Assigned Staff (7 cases)
+- Event Master > Record details > Forms tab / Required Forms (LT-109454)
 
 ---
 
@@ -222,15 +224,18 @@ Each E2E scenario is a numbered sequence of user actions across platforms:
 | 3   | [Mobile] | Student sees **Activity Card** on Learner App               |
 | 4   | [Mobile] | Student **Accepts** the event invitation                    |
 | 5   | [SF]     | Staff views updated response/attendance on Activity Event   |
-| 6   | [SF]     | Staff edits **event status** (status change)                |
-| 7   | [SF]     | Staff **downloads participant list**                        |
-| 8   | [BO]     | Teacher/CM views the event on **BO Calendar**               |
+| 6   | [Mobile] | Student/parent opens **Submit Required Forms**, saves draft, then submits (tag **Submitted**) |
+| 7   | [SF]     | Staff checks **Form Submission** status on Event Participant detail |
+| 8   | [SF]     | Staff edits **event status** (status change)                |
+| 9   | [SF]     | Staff **downloads participant list**                        |
+| 10  | [BO]     | Teacher/CM views the event on **BO Calendar**               |
 
 **Features covered:**
 
 - Event Master > Booking System > Internal Booking (93 cases)
 - Event Master > Activity Event > Status changes (7 cases)
 - Event Master > Activity Event > Learner App Card (14 cases)
+- Event Master > Required Forms > Learner App submit + Participant detail status (LT-109454)
 - Calendar BO > Events (51 cases)
 
 ---

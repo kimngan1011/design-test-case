@@ -1,0 +1,79 @@
+{
+  "ticket_id": "LT-98075",
+  "assessment_date": "2026-11-13",
+  "incidents_checked": 10,
+  "relevant_incidents": [
+    {
+      "incident_title": "Aso — Duplicate Students on Lesson Copy Due to Missing Unique_Key__c Backfill",
+      "incident_date": "2026-06-18",
+      "source_file": "knowledge/domain-knowledge/scheduling/lesson-learned/core.md",
+      "entity_overlap": [
+        "unique key field on existing records"
+      ],
+      "operation_overlap": [
+        "import/upsert",
+        "dedupe by unique field"
+      ],
+      "relevance_reason": "New Event Participant field 'Mandatory cancellation fee' is Unique (case-insensitive) and is written by daily CSV upsert. Same pattern: a new uniqueness rule added onto a flow that bulk-writes existing records.",
+      "risk_statement": "Daily participant upsert / lottery-move CSV (LT-101737) rows carrying a duplicate fee value (e.g. '0' for 2 participants) are rejected as a whole row → the participant's Activity Event / preference data in that row is NOT updated, and staff may miss it in the Data Importer error result.",
+      "guardrail_recommendation": "Test CSV upsert with duplicate fee within file and vs existing record; verify only those rows fail, other columns of the failed row are not partially saved, and the error is visible. Ask PO whether Unique is really intended.",
+      "tag": "[LESSON-LEARNED RISK]"
+    },
+    {
+      "incident_title": "Cross-Domain — Incident Prevention Patterns for Event, Calendar, Live Lesson, and Lesson-Learn Flows",
+      "incident_date": "2026-09-21",
+      "source_file": "knowledge/domain-knowledge/scheduling/lesson-learned/core.md",
+      "entity_overlap": [
+        "Event Participant",
+        "Activity Event"
+      ],
+      "operation_overlap": [
+        "CSV update",
+        "idempotency"
+      ],
+      "relevance_reason": "Lesson notes 'CSV update behavior' and 'participant idempotency' as repeated escape patterns in event flows; this ticket adds 61 fields that are maintained mainly via CSV upsert.",
+      "risk_statement": "Re-importing the same CSV, or a CSV with blank OOP columns, may wipe previously entered values (Data Importer blank handling) or create duplicates if Salesforce ID is missing.",
+      "guardrail_recommendation": "Test: re-import same file twice → no change/duplicate; import with blank OOP cells → values kept or cleared per importer setting (confirm expected); import without Id → create path, not duplicate on existing participant.",
+      "tag": "[LESSON-LEARNED RISK]"
+    }
+  ],
+  "no_match_incidents": [
+    {
+      "incident_title": "Aso — Duplicate Student Sessions from Manual Assign + Auto Assign",
+      "reason_not_relevant": "Student session dual-trigger; this ticket adds no automation/trigger."
+    },
+    {
+      "incident_title": "Renseikai — Published Lesson Missing Student Sessions (10k bulk write)",
+      "reason_not_relevant": "Lesson publish bulk DML; no bulk automation here."
+    },
+    {
+      "incident_title": "Renseikai — Manually-Assigned Student Sessions Auto-Removed by Re-Scan",
+      "reason_not_relevant": "Class assignment logic; unrelated."
+    },
+    {
+      "incident_title": "Core — Teacher List Filter SOQL semi-join limit",
+      "reason_not_relevant": "Teacher filter; unrelated."
+    },
+    {
+      "incident_title": "Core — Calendar Grid 50k query rows",
+      "reason_not_relevant": "Calendar; unrelated."
+    },
+    {
+      "incident_title": "Core — BO Lesson List Filter Chain",
+      "reason_not_relevant": "BO lesson list; unrelated."
+    },
+    {
+      "incident_title": "Core — Paged lists stop at ~2,000 rows",
+      "reason_not_relevant": "Event Staff/Participant related lists are per AE, far below 2,000; no new list."
+    },
+    {
+      "incident_title": "Nichibei — Student Sessions Missing LA → Points Not Deducted",
+      "reason_not_relevant": "Points/LA; unrelated."
+    },
+    {
+      "incident_title": "Aver — Lesson Report PDF homework order",
+      "reason_not_relevant": "Lesson report PDF; unrelated."
+    }
+  ],
+  "summary": "2 relevant: (1) new Unique field on bulk-upserted participant records may make daily upsert/lottery-move rows fail; (2) CSV re-import / blank-cell behavior for 61 OOP fields must be idempotent."
+}

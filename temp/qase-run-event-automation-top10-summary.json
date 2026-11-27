@@ -1,0 +1,73 @@
+{
+  "project": "PX",
+  "title": "Event Automation Priority - Top 10 Critical Booking & Eligibility",
+  "caseIds": [
+    19018,
+    19148,
+    19154,
+    19044,
+    19004,
+    19045,
+    18998,
+    19000,
+    19001,
+    19002
+  ],
+  "cases": [
+    {
+      "id": 19018,
+      "title": "Booking System – Two Students Reserve Last Slot Simultaneously – Only one reservation succeeds",
+      "url": "https://app.qase.io/case/PX-19018"
+    },
+    {
+      "id": 19148,
+      "title": "Event Capacity – Submit when event reaches full capacity – Error popup (LT-76858)",
+      "url": "https://app.qase.io/case/PX-19148"
+    },
+    {
+      "id": 19154,
+      "title": "Duplicate prevention – Same student cannot reserve same event twice (LT-93855)",
+      "url": "https://app.qase.io/case/PX-19154"
+    },
+    {
+      "id": 19044,
+      "title": "Target Segment – Post-Booking Auto-Add – Student added to Event Master and Activity Event participant after booking",
+      "url": "https://app.qase.io/case/PX-19044"
+    },
+    {
+      "id": 19004,
+      "title": "Booking Link – Student reserves via direct link – Added to event participant records",
+      "url": "https://app.qase.io/case/PX-19004"
+    },
+    {
+      "id": 19045,
+      "title": "Target Segment – Direct Booking Link – Segment validation skipped; any logged-in student can reserve",
+      "url": "https://app.qase.io/case/PX-19045"
+    },
+    {
+      "id": 18998,
+      "title": "Booking System – Target Segment SET, student in master participant but not in segment – Event master visible",
+      "url": "https://app.qase.io/case/PX-18998"
+    },
+    {
+      "id": 19000,
+      "title": "Booking System – No target segment, no master participant – No event master shown to any student",
+      "url": "https://app.qase.io/case/PX-19000"
+    },
+    {
+      "id": 19001,
+      "title": "Booking System – Who Can Reserve = Student Only – Parent cannot see event master",
+      "url": "https://app.qase.io/case/PX-19001"
+    },
+    {
+      "id": 19002,
+      "title": "Booking System – Who Can Reserve = Parent Only – Student cannot see event master",
+      "url": "https://app.qase.io/case/PX-19002"
+    }
+  ],
+  "run": {
+    "id": 3556,
+    "url": "https://app.qase.io/run/PX/dashboard/3556",
+    "caseCount": 10
+  }
+}

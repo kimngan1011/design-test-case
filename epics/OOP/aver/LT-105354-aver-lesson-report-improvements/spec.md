@@ -52,7 +52,7 @@ The linked Google Sheet cannot be read with the current Google Drive permission,
 ### US 05 - Student App PDF report title shows monthly lesson count
 
 - AC 05.1: Student App PDF title uses the format `指導簿 【生徒用・MM月X回目】`.
-- AC 05.2: `X` is calculated as the lesson's order within the same month for that student, sorted by lesson date.
+- AC 05.2: `X` is calculated as the lesson's order within the same month for that student **in the same Lesson Schedule**, sorted by lesson date, counting lessons of all statuses (updated by PBT-4165; previously counted per student LA).
 - AC 05.3: The monthly count resets when the lesson month changes.
 
 ### US 06 - Previous Week Homework is read-only in Edit Lesson Report mode

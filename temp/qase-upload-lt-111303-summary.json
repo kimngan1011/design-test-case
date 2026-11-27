@@ -1,0 +1,52 @@
+{
+  "project": "PX",
+  "parentSuiteId": 2717,
+  "suite": {
+    "id": 3561,
+    "url": "https://app.qase.io/project/PX?suite=3561",
+    "created": true
+  },
+  "csvPath": "epics/calendar/LT-111303-static-student-panel-divider/test-cases/static-student-panel-divider.csv",
+  "totalCases": 5,
+  "created": [
+    {
+      "id": 28684,
+      "title": "[Core] Lesson Calendar divider - Dragging blue divider does not resize panels",
+      "suite_id": 3561
+    },
+    {
+      "id": 28685,
+      "title": "[Core] Lesson Calendar divider - Pointer and touch drag on divider has no resize side effects",
+      "suite_id": 3561
+    },
+    {
+      "id": 28686,
+      "title": "[Core] Lesson Calendar divider - Arrow toggle remains the only collapse and expand control",
+      "suite_id": 3561
+    },
+    {
+      "id": 28687,
+      "title": "[Core] Lesson Calendar divider - Calendar view filters and detail drawer remain stable",
+      "suite_id": 3561
+    },
+    {
+      "id": 28688,
+      "title": "[Core] Lesson Calendar divider - Layout remains aligned after browser resize and zoom",
+      "suite_id": 3561
+    }
+  ],
+  "skippedDuplicates": [],
+  "caseIds": [
+    28684,
+    28685,
+    28686,
+    28687,
+    28688
+  ],
+  "run": {
+    "id": 3561,
+    "title": "LT-111303 - Static Student Panel Divider on Lesson Calendar",
+    "url": "https://app.qase.io/run/PX/dashboard/3561",
+    "caseCount": 5
+  }
+}
